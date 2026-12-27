@@ -1,0 +1,97 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.data.link
+
+import de.schnebeck.photoframe.data.db.PhotoRepository
+import de.schnebeck.photoframe.data.settings.SettingsRepository
+import de.schnebeck.photoframe.domain.model.FrameSettings
+import de.schnebeck.photoframe.domain.model.FrameSources
+import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.link.ClientRole
+import de.schnebeck.photoframe.link.DavFolder
+import de.schnebeck.photoframe.link.FrameControl
+import de.schnebeck.photoframe.link.FrameFolder
+import de.schnebeck.photoframe.link.FrameState
+import de.schnebeck.photoframe.link.LinkJson
+import de.schnebeck.photoframe.link.LinkLayout
+import java.time.Instant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+
+/** What the device can do and how the clients reach it. */
+data class FrameFacts(
+    val hasLightSensor: Boolean = false,
+    val canSwitchOff: Boolean = false,
+    /** Whether the cloud reports changes to the frame. */
+    val isReported: Boolean = true,
+    val restsUntil: Instant? = null,
+)
+
+/** Tells every client the state of the frame, each one only what its role may know. */
+class StatePublisher(
+    settings: SettingsRepository,
+    clients: ClientStore,
+    photos: PhotoRepository,
+    facts: Flow<FrameFacts>,
+) {
+    private val written = HashMap<String, String>()
+
+    /** State documents by the ids of the clients. */
+    val documents: Flow<Map<String, String>> = combine(
+        settings.settings,
+        settings.sources,
+        clients.config,
+        photos.photos,
+        facts,
+    ) { current, sources, config, list, device ->
+        config.active.associate { client ->
+            val state = stateFor(client, config, current, sources, list, device)
+            client.id to LinkJson.encode(FrameState.serializer(), state)
+        }
+    }.distinctUntilChanged()
+
+    /** Writes the documents that differ from those of the last time. */
+    suspend fun publish(folder: DavFolder, documents: Map<String, String>) {
+        for ((client, document) in documents) {
+            if (written[client] != document) {
+                folder.writeText("${LinkLayout.clientFolder(client)}/${LinkLayout.STATE_FILE}", document)
+                written[client] = document
+            }
+        }
+    }
+
+    companion object {
+        fun stateFor(
+            client: ClientRecord,
+            config: LinkConfig,
+            settings: FrameSettings,
+            sources: FrameSources,
+            photos: List<Photo>,
+            facts: FrameFacts,
+        ): FrameState {
+            val folders = foldersOf(config, sources, photos)
+            val control = FrameControl(settings, folders, facts.hasLightSensor, facts.canSwitchOff)
+            return FrameState(
+                frame = config.frameName,
+                client = client.name,
+                role = client.role,
+                control = control.takeIf { client.role == ClientRole.MANAGER },
+                looksEveryMinutes = settings.syncIntervalMinutes.takeIf { !facts.isReported },
+                restsUntil = facts.restsUntil?.epochSecond,
+            )
+        }
+
+        private fun foldersOf(config: LinkConfig, sources: FrameSources, photos: List<Photo>): List<FrameFolder> {
+            val counts = photos.groupingBy { it.folder }.eachCount()
+            val own = sources.folders.map { FrameFolder(it, counts[it] ?: 0) }
+            val fromClients = config.photoFolders
+                .filterKeys { it in counts }
+                .map { (path, name) -> FrameFolder(path, counts.getValue(path), name) }
+            return own + fromClients + FrameFolder(LinkLayout.FAVORITES, photos.count { it.isFavorite })
+        }
+    }
+}

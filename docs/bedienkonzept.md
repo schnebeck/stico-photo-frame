@@ -1,0 +1,159 @@
+# Bedienkonzept
+
+Der Rahmen steht im Wohnzimmer. Wer ihn benutzt, ist oft über 80 Jahre alt, sieht schlechter, trifft
+kleine Flächen nicht sicher und hat keine Anleitung zur Hand. Dieses Dokument beschreibt, wie die
+Bedienung darauf eingeht und warum. Es gilt für die laufende Anwendung. Einrichtung und Einstellungen
+richten sich an die Person, die das Gerät betreut, und bleiben kompakt.
+
+## Eine Regel
+
+**Antippen, was man größer sehen will.** Was auf dem Rahmen klein steht, öffnet sich beim Antippen groß.
+Diese Regel erklärt sich beim ersten Versuch selbst und braucht keine Symbole, die man kennen muss.
+
+| Tippen auf | Es öffnet sich |
+| --- | --- |
+| Wetter | Wetterseite |
+| Tag im Kalender | Kalenderblatt dieses Tages |
+| Monat oder Uhrzeit | Überblick |
+| nächstes Ereignis | Kalenderblatt seines Tages |
+| Foto | Fotoansicht |
+
+Es genügt ein einfacher Tipp. Langes Drücken, Wischen und Doppeltippen kommen nicht vor, weil sie
+unsichtbar sind und eine ruhige Hand verlangen.
+
+## Der Rückweg
+
+- Jede Seite hat unten rechts oder über die ganze Breite denselben messingfarbenen Knopf *Zurück zum
+  Foto*. Kein anderer Knopf hat diese Farbe.
+- Jede Seite schließt sich ohne Berührung von selbst. Niemand kann den Rahmen in einem falschen Zustand
+  zurücklassen. Voreingestellt sind 45 Sekunden. Wetter und Listen bleiben nach einem Tippen doppelt so
+  lange, weil es dort mehr zu lesen gibt. Jede Berührung beginnt die Zeit von vorn.
+- Ein Tipp neben einen Knopf bewirkt nichts. Ein Fehlgriff schließt also keine Seite.
+- In den ersten 450 Millisekunden nimmt eine Seite keine Berührung an. Ein zitternder oder doppelter
+  Tipp löst so nicht aus, was gerade erst unter dem Finger erschienen ist.
+- Ein Knopf, der gerade nirgends hinführt, fehlt. Sein Platz bleibt frei, damit kein anderer Knopf unter
+  den Finger rückt.
+
+## Größen und Farben
+
+Die Maße gelten für ein Tablet mit 10 Zoll und wachsen mit dem Bildschirm.
+
+| Merkmal | Wert | Grund |
+| --- | --- | --- |
+| Höhe eines Knopfes | 20 mm | Die Treffsicherheit älterer Menschen steigt bis etwa 20 mm, darüber kaum noch. |
+| Kontrast des Textes | mindestens 7:1 | Stufe AAA der WCAG, gedacht für Menschen mit deutlich verringertem Sehvermögen |
+| Beschriftung | Wort, das Symbol nur dazu | Ein Symbol allein muss man gelernt haben. |
+| Schriftgröße | folgt dem Bildschirm, nicht der Systemeinstellung | Die Seiten sind bereits groß gesetzt; eine weitere Vergrößerung würde Text abschneiden. |
+
+Ein Tag im Kalender ist kleiner als ein Knopf. Trifft der Finger einen Tag ohne Eintrag dicht neben einem
+Geburtstag oder Feiertag, öffnet sich deshalb der Tag mit dem Eintrag. Der heutige Tag öffnet sich immer
+selbst: Der rote Rahmen macht ihn zu einem eigenen Ziel. Vom geöffneten Blatt führen *Davor* und *Danach*
+zum benachbarten Eintrag, ohne dass man den Kalender noch einmal treffen muss.
+
+## Fotokalender
+
+Das Foto ist die Hauptsache. Was dauerhaft daneben steht, muss seinen Platz wert sein.
+
+- **Tagesleiste**: ein Streifen von etwa einem Sechstel der Höhe eines Tablets im Querformat. Eine
+  Titelzeile nennt Monat, Wochentag und Uhrzeit, darunter stehen alle Tage. Wetter und Ereignisse ändern
+  sich selten und haben ihren Platz auf der Seite *Überblick*, dort dafür groß.
+- **Monatsblatt**: aufgebaut wie ein Wandkalender. Uhrzeit und Wetter stehen oben, der Monat nimmt die
+  ganze Breite ein, das Ereignis steht unten. Unter einem hochkanten Foto liegen die Angaben neben dem
+  Monat.
+
+Die Zeichen im Kalender stammen vom Wandkalender aus Papier. Sie unterscheiden sich in Form und Farbe,
+damit sie auch bei schwachem Farbsehen lesbar sind:
+
+| Zeichen | Bedeutung | Vorbild |
+| --- | --- | --- |
+| roter, eckiger Rahmen mit sanftem Leuchten | heute | der Schieber auf dem Wandkalender |
+| gelber Strich, an jedem Tag etwas anders | Geburtstag | von Hand mit dem Textmarker angestrichen |
+| rotes Feld mit fetter Zahl | Feiertag | gedruckt |
+
+Das Leuchten hebt und senkt sich in vier Sekunden. Sind Animationen in Android abgeschaltet, steht es
+still.
+
+## Seiten zwischen den Fotos
+
+Überblick, Wetter und Spruch des Tages erscheinen ab und zu von selbst wie ein weiteres Bild. So erfährt
+auch jemand davon, der den Rahmen nie berührt.
+
+- Die Seite ist ein Bild und hat keine Knöpfe. Zwischen Fotos wirken Knöpfe wie eine Aufforderung, etwas
+  zu tun. Ihr Platz gehört dem Inhalt, der dadurch größer steht und quer durch das Zimmer lesbar ist.
+- Der erste Tipp blendet nur die Knöpfe ein, gleichgültig, wohin er trifft. Der zweite wählt aus. Bleibt
+  es dabei, verschwinden die Knöpfe wieder, und die Diashow läuft weiter.
+- Wer Wetter, Uhr oder einen Tag neben dem Foto antippt, hat sich schon entschieden und sieht die Seite
+  sofort mit Knöpfen.
+- Der Spruch des Tages spielt von selbst bis zum Ende. Ein Tipp zeigt *Noch einmal zeigen* und *Zurück zum
+  Foto*, ohne ihn anzuhalten.
+- Zwischen zwei Seiten laufen immer mindestens zwei Fotos. Sind mehrere Seiten fällig, kommt die
+  seltenste zuerst.
+- Wer eine Seite selbst geöffnet hat, sieht sie erst nach dem vollen Abstand wieder von selbst.
+- Solange eine Seite einblendet, nimmt sie keine Berührung an. Wer in diesem Augenblick auf das Foto
+  tippt, löst keinen Knopf aus, den er noch nicht gesehen hat.
+- Ist die Diashow angehalten, erscheint keine Seite von selbst.
+
+## Kalenderblatt
+
+Das Blatt sieht aus wie ein Abreißkalender: Monat, große Zahl, Wochentag. Daneben steht, was an dem Tag
+ist und wie weit er entfernt liegt, zum Beispiel „in 3 Tagen“. Je weniger Einträge ein Tag hat, desto
+größer stehen sie. Ein Tag ohne Eintrag sagt das ausdrücklich und nennt den nächsten.
+
+## Geburtstage und Feiertage
+
+Die Listen beginnen heute und reichen ein Jahr voraus. Was vorbei ist, hilft niemandem mehr beim
+Gratulieren. Ein Geburtstag, der in diesem Jahr vorbei ist, steht deshalb beim nächsten Mal, mit dem
+Alter, das die Person dann erreicht. Die Listen haben Seiten mit Knöpfen statt einer rollenden Fläche,
+denn ohne Wischen ist sonst nicht erkennbar, dass unten etwas folgt.
+
+## Wetter
+
+Die Wetterseite beantwortet eine Frage nach der anderen.
+
+1. **Heute**: Wie warm ist es, und bleibt es trocken? Ein Satz sagt es in Worten, darunter stehen die
+   nächsten drei Tagesabschnitte.
+2. **Nächste Tage**: fünf Tage mit Wochentag, Himmel, Höchst- und Nachttemperatur und Regenrisiko.
+3. **Messwerte**: die Zahlen einer Wetterstation, für alle, die sie mögen.
+
+## Überblick
+
+Der Überblick beantwortet drei Fragen: Wie spät ist es? Wie ist das Wetter? Wer hat Geburtstag? Jede
+Antwort ist ein Feld und führt beim Antippen zu ihrer großen Seite. Von Geburtstagen und Feiertagen
+stehen nur die nächsten vier da, die ganze Liste ist einen Tipp entfernt. Ordner und Einstellungen
+liegen hinter *Mehr …*, damit niemand sie versehentlich öffnet.
+
+## Fotoansicht
+
+In der Mitte steht das Foto, daneben oder darunter die Vorschau auf das vorige und das nächste. Ein Tipp
+auf die Vorschau blättert, und die Ansicht bleibt offen. So lassen sich viele Fotos nacheinander ansehen,
+ohne dass ein Knopf seinen Platz wechselt.
+
+- Das Herz ist ein Schalter: gefüllt auf dunklem Grund heißt Lieblingsfoto.
+- *Nicht mehr zeigen* fragt nach. An der Stelle des Knopfes steht dann *Nein, behalten*; ein doppelter
+  Tipp blendet also nichts aus. Der Rahmen liest die Fotoordner nur, deshalb bleibt das Foto dort
+  erhalten.
+- Von zwei Hochkantbildern hat das gemeinte einen messingfarbenen Rahmen. Ein Tipp wählt das andere.
+
+## Läuft oder steht
+
+An der Unterkante der Fotofläche wächst eine feine Linie, bis das nächste Foto kommt. Angehalten fehlt
+sie, und der langsame Zoom steht still. Ein Symbol auf dem Foto wäre dauernd da und würde nach kurzer
+Zeit entweder stören oder übersehen. Die Diashow ruht auch unter jeder geöffneten Seite. Nach dem Lesen
+steht dasselbe Foto da wie zuvor.
+
+## Aufträge vom Handy
+
+Was jemand vom Handy aus zeigt, erscheint wie das nächste Bild der Diashow. Danach läuft sie weiter.
+
+- Eine Seite, die gerade geöffnet ist, macht dem Auftrag Platz. Sie ist mit einem Tipp wieder da.
+- Sind am Rahmen die Einstellungen oder die Vorführung offen, meldet das Handy, dass der Rahmen benutzt
+  wird. Wer dort gerade etwas einstellt, verliert nichts.
+- Tagsüber weckt ein Auftrag den dunklen Rahmen, für fünf Minuten wie ein Tipp. Nachts bleibt er dunkel,
+  damit im Schlafzimmer kein Licht angeht. Das Handy nennt die Uhrzeit, bis zu der er ruht.
+- Ein Auftrag zum Zeigen gilt fünf Minuten. Er überrascht niemanden Stunden später.
+
+## Quellen
+
+- [W3C: Summary of Research on Touch/Pointer Target Size](https://www.w3.org/WAI/GL/mobile-a11y-tf/wiki/Summary_of_Research_on_Touch/Pointer_Target_Size)
+- [Jin, Plocher, Kiff 2007: Touch Screen User Interfaces for Older Adults](https://www.springerprofessional.de/en/touch-screen-user-interfaces-for-older-adults-button-size-and-sp/2824982)
+- [WCAG 2.2, Kriterium 1.4.6: Contrast (Enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced)

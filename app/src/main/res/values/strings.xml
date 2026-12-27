@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Producer: thorsten.schnebeck@gmx.net
+  Generator: Claude Opus 5.6
+-->
+<resources>
+    <string name="app_name">Fotorahmen</string>
+    <string name="action_back">Zurück</string>
+
+    <!-- Setup -->
+    <string name="setup_title">Fotorahmen einrichten</string>
+    <string name="setup_scan_hint">Halte den QR-Code mit den Zugangsdaten oder den Code eines anderen Fotorahmens vor die Kamera. Der Rahmen verbindet sich dann von selbst mit deiner Nextcloud.</string>
+    <string name="setup_scan_again">Noch einmal scannen</string>
+    <string name="setup_enter_manually">Von Hand eingeben</string>
+    <string name="setup_use_scanner">QR-Code scannen</string>
+    <string name="setup_server">Adresse der Nextcloud</string>
+    <string name="setup_server_example">Zum Beispiel https://cloud.example.com</string>
+    <string name="setup_user">Benutzername</string>
+    <string name="setup_app_password">App-Passwort</string>
+    <string name="setup_app_password_hint">In der Nextcloud unter Einstellungen, Sicherheit erstellen</string>
+    <string name="setup_folders">Fotoordner</string>
+    <string name="setup_folders_example">Mehrere mit Komma trennen, zum Beispiel /Alle_Rahmen, /Wohnzimmer</string>
+    <string name="setup_connect">Verbinden</string>
+    <string name="setup_demo">Vorführung ansehen</string>
+    <string name="setup_demo_hint">Der Rahmen zeigt in vier Minuten, was er kann. Dafür braucht er weder die Nextcloud noch eigene Fotos.</string>
+    <string name="setup_checking">Verbindung wird geprüft …</string>
+
+    <!-- Problems -->
+    <string name="error_not_a_frame_code">Dieser QR-Code enthält keine Zugangsdaten für den Fotorahmen.</string>
+    <string name="error_url_invalid">Die Adresse der Nextcloud ist ungültig.</string>
+    <string name="error_url_not_https">Der Rahmen verbindet sich nur verschlüsselt. Die Adresse muss mit https:// beginnen.</string>
+    <string name="error_user_missing">Der Benutzername fehlt.</string>
+    <string name="error_password_missing">Das App-Passwort fehlt.</string>
+    <string name="error_no_folders">Gib mindestens einen Fotoordner an.</string>
+    <string name="error_folder_invalid">Ein Fotoordner hat keinen gültigen Pfad.</string>
+    <string name="error_source_url_invalid">Adressen für Kalender und Sprüche müssen mit https:// beginnen.</string>
+    <string name="error_unauthorized">Die Nextcloud lehnt Benutzername oder App-Passwort ab.</string>
+    <string name="error_folder_not_found">Der Ordner %1$s ist in der Nextcloud nicht vorhanden.</string>
+    <string name="error_unreachable">Die Nextcloud ist nicht erreichbar. Prüfe die Adresse und das WLAN.</string>
+    <string name="error_certificate">Das Zertifikat der Nextcloud wird nicht anerkannt. Prüfe auch Datum und Uhrzeit des Geräts.</string>
+    <string name="error_server">Die Nextcloud antwortet mit einem Fehler (%1$s).</string>
+
+    <!-- Slideshow -->
+    <string name="action_previous">Voriges Foto</string>
+    <string name="action_next">Nächstes Foto</string>
+    <string name="action_pause">Anhalten</string>
+    <string name="action_play">Weiter abspielen</string>
+    <string name="folder_all">Alle Ordner</string>
+    <string name="folder_root">Hauptordner</string>
+    <string name="empty_title">Noch keine Fotos</string>
+    <string name="empty_folder_title">Keine Fotos in „%1$s“</string>
+    <string name="empty_hint">Lege Bilder in den Fotoordner deiner Nextcloud. Der Rahmen holt sie beim nächsten Abgleich.</string>
+
+    <!-- Sync -->
+    <string name="sync_running">Abgleich mit der Nextcloud läuft …</string>
+    <string name="sync_progress">Bild %1$d von %2$d aus „%3$s“ wird geladen …</string>
+    <string name="sync_done">Alle Fotos sind auf dem aktuellen Stand.</string>
+    <string name="sync_storage_full">Der Speicher des Geräts ist voll. Weitere Fotos passen nicht hinein.</string>
+    <plurals name="sync_failed">
+        <item quantity="one">%1$d Bild konnte nicht geladen werden. Der Rahmen versucht es wieder.</item>
+        <item quantity="other">%1$d Bilder konnten nicht geladen werden. Der Rahmen versucht es wieder.</item>
+    </plurals>
+    <string name="settings_title">Einstellungen</string>
+
+    <!-- Overlays -->
+    <string name="overlay_degrees">%1$d°</string>
+    <string name="overlay_caption_separator">\u0020·\u0020</string>
+    <string name="weather_clear">Klar</string>
+    <string name="weather_partly_cloudy">Leicht bewölkt</string>
+    <string name="weather_cloudy">Bewölkt</string>
+    <string name="weather_fog">Nebel</string>
+    <string name="weather_rain">Regen</string>
+    <string name="weather_snow">Schnee</string>
+    <string name="weather_thunder">Gewitter</string>
+
+    <!-- Settings: pages and units -->
+    <string name="settings_connection">Nextcloud</string>
+    <string name="settings_slideshow">Diashow</string>
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_overlays">Einblendungen</string>
+    <string name="settings_sources">Quellen</string>
+    <string name="settings_standby">Ein und Aus</string>
+    <string name="settings_device">Gerät</string>
+
+    <!-- Settings: Nextcloud -->
+    <string name="connection_account">Konto</string>
+    <string name="connection_account_value">%1$s auf %2$s</string>
+    <string name="connection_folders_hint">Ein Ordner pro Zeile. Unterordner zählen nicht mit.</string>
+    <string name="connection_sync">Abgleich</string>
+    <string name="connection_sync_now">Jetzt abgleichen</string>
+    <string name="connection_never_synced">Noch kein vollständiger Abgleich</string>
+    <string name="connection_last_sync">Zuletzt vollständig: %1$s, %2$s</string>
+    <string name="connection_stored">Auf dem Gerät gespeichert</string>
+    <plurals name="connection_photo_count">
+        <item quantity="one">%1$d Foto</item>
+        <item quantity="other">%1$d Fotos</item>
+    </plurals>
+    <string name="connection_interval">Abstand zwischen den Abgleichen</string>
+    <string name="connection_change">Verbindung ändern</string>
+    <string name="connection_setup">Neu einrichten</string>
+    <string name="connection_setup_hint">Mit einem neuen QR-Code oder von Hand</string>
+    <string name="connection_disconnect">Verbindung trennen</string>
+    <string name="connection_disconnect_hint">Löscht die Zugangsdaten und alle Fotos auf diesem Gerät. In der Nextcloud ändert sich nichts.</string>
+    <string name="connection_disconnect_question">Verbindung zur Nextcloud trennen?</string>
+
+    <!-- Settings: marked photos -->
+    <string name="favorites_none">Noch keine Lieblingsfotos</string>
+    <string name="favorites_hint">Tippe im Rahmen auf ein Foto und dann auf „Lieblingsfoto“. Das Herz bleibt auf diesem Gerät.</string>
+    <string name="favorites_weight">Häufiger zeigen</string>
+    <string name="favorites_like_others">so oft wie andere</string>
+    <string name="favorites_times">%1$d-mal so oft</string>
+    <string name="favorites_in_order">Nur bei zufälliger Reihenfolge</string>
+    <plurals name="favorites_count">
+        <item quantity="one">%1$d Foto mit Herz auf diesem Gerät</item>
+        <item quantity="other">%1$d Fotos mit Herz auf diesem Gerät</item>
+    </plurals>
+    <string name="hidden_title">Ausgeblendete Fotos</string>
+    <string name="hidden_hint">Tippe auf ein Foto, um es wieder zu zeigen.</string>
+    <string name="hidden_show_again">Foto wieder zeigen</string>
+
+    <!-- Weather station -->
+    <string name="weather_humidity">Luftfeuchte</string>
+    <string name="weather_percent">%1$d %%</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_speed">%1$d km/h</string>
+    <string name="weather_no_value">–</string>
+    <string name="weather_pressure">Luftdruck</string>
+    <string name="weather_pressure_value">%1$d hPa</string>
+    <string name="weather_rising">steigend</string>
+    <string name="weather_steady">gleichbleibend</string>
+    <string name="weather_falling">fallend</string>
+    <string name="weather_rain_chance">Regenrisiko heute</string>
+    <string name="weather_sunrise">Sonnenaufgang</string>
+    <string name="weather_sunset">Sonnenuntergang</string>
+    <string name="weather_today">Heute</string>
+    <string name="weather_source">Wetterdaten: Open-Meteo.com</string>
+    <string name="weather_no_place">Noch kein Ort gewählt. Wähle ihn in den Einstellungen unter „Quellen“.</string>
+    <string name="weather_no_report">Zurzeit liegen keine aktuellen Wetterdaten vor.</string>
+    <string-array name="wind_directions">
+        <item>N</item>
+        <item>NO</item>
+        <item>O</item>
+        <item>SO</item>
+        <item>S</item>
+        <item>SW</item>
+        <item>W</item>
+        <item>NW</item>
+    </string-array>
+
+    <!-- Settings: sources -->
+    <string name="place_title">Ort für Wetter und Feiertage</string>
+    <string name="place_current">Gewählter Ort</string>
+    <string name="place_none">Kein Ort gewählt, es erscheinen weder Wetter noch Feiertage.</string>
+    <string name="place_with_region">%1$s, %2$s</string>
+    <string name="place_device">Standort des Geräts</string>
+    <string name="place_search">Ort suchen</string>
+    <string name="place_search_hint">Name der Stadt oder Gemeinde</string>
+    <string name="place_search_start">Suchen</string>
+    <string name="place_searching">Suche läuft …</string>
+    <string name="place_nothing_found">Kein Ort mit diesem Namen gefunden.</string>
+    <string name="place_no_answer">Die Ortssuche ist gerade nicht erreichbar.</string>
+    <string name="place_use_device">Standort des Geräts verwenden</string>
+    <string name="place_use_device_hint">Fragt den Standortdienst von Android. Der ungefähre Standort genügt.</string>
+    <string name="place_no_position">Android kennt den Standort gerade nicht. Prüfe, ob der Standort eingeschaltet ist, oder suche den Ort.</string>
+    <string name="place_not_allowed">Ohne die Erlaubnis kann der Rahmen den Standort nicht abfragen. Du kannst den Ort stattdessen suchen.</string>
+    <string name="place_remove">Ort entfernen</string>
+    <string name="birthdays_title">Geburtstage</string>
+    <string name="birthdays_source">Aus den Kontakten der Nextcloud</string>
+    <string name="birthdays_none">Keine Geburtstage gefunden. Der Rahmen sieht nur Kontakte des Kontos „%1$s“ und Adressbücher, die mit ihm geteilt sind.</string>
+    <plurals name="birthdays_found">
+        <item quantity="one">%1$d Geburtstag gefunden</item>
+        <item quantity="other">%1$d Geburtstage gefunden</item>
+    </plurals>
+    <string name="sources_birthdays">Anderer Kalender (freiwillig)</string>
+    <string name="sources_birthdays_hint">Adresse einer ICS-Datei. Leer: der Geburtstagskalender der Nextcloud.</string>
+    <string name="sources_quotes">Eigene Sprüche (freiwillig)</string>
+    <string name="sources_quotes_hint">Pfad in der Nextcloud oder https-Adresse, ein Spruch pro Zeile. Leer: täglich ein Spruch von zitat-service.de.</string>
+
+    <!-- Settings: device -->
+    <string name="device_keep_in_front">Im Vordergrund halten</string>
+    <string name="device_keep_in_front_hint">Verdeckt etwas den Rahmen, kommt er nach einigen Sekunden zurück.</string>
+    <string name="device_autostart">Nach dem Einschalten starten</string>
+    <string name="device_autostart_hint">Der Rahmen öffnet sich, sobald das Gerät hochgefahren ist.</string>
+    <string name="device_permission">Start aus dem Hintergrund erlauben</string>
+    <string name="device_permission_hint">Android verlangt dafür die Erlaubnis „Über anderen Apps einblenden“. Ohne sie kann der Rahmen nicht von selbst starten oder zurückkommen.</string>
+    <string name="device_home">Als Startbildschirm anbieten</string>
+    <string name="device_home_hint">Danach in Android „Fotorahmen“ als Standard wählen. Die Home-Taste führt dann immer hierher.</string>
+    <string name="device_lock">Vollständige Sperre</string>
+    <string name="device_lock_hint">Nicht aktiv. Dafür muss die App einmalig über USB als Geräteverwalter eingetragen werden; die Anleitung beschreibt es.</string>
+    <string name="device_release">Vollständige Sperre aufheben</string>
+    <string name="device_release_hint">Aktiv: Home-Taste und andere Apps sind gesperrt. Vor dem Deinstallieren der App muss die Sperre aufgehoben werden.</string>
+    <string name="device_system">Android</string>
+    <string name="device_settings">Android-Einstellungen öffnen</string>
+    <string name="device_settings_hint">Zum Beispiel für das WLAN. Der Rahmen kommt nach zehn Minuten zurück.</string>
+    <string name="device_about">Über diese App</string>
+    <string name="device_about_value">Fotorahmen %1$s. Freie Software unter der GNU General Public License 3. Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Wikimedia Commons, Urheber und Lizenz stehen am Bild.</string>
+
+    <!-- Special days -->
+    <string name="day_today">heute</string>
+    <string name="day_tomorrow">morgen</string>
+    <string name="day_yesterday">gestern</string>
+    <plurals name="day_in_days">
+        <item quantity="one">in %1$d Tag</item>
+        <item quantity="other">in %1$d Tagen</item>
+    </plurals>
+    <plurals name="day_days_ago">
+        <item quantity="one">vor %1$d Tag</item>
+        <item quantity="other">vor %1$d Tagen</item>
+    </plurals>
+    <plurals name="day_more_events">
+        <item quantity="one">und %1$d weiterer</item>
+        <item quantity="other">und %1$d weitere</item>
+    </plurals>
+    <string name="birthday_turns">%1$s wird %2$d</string>
+    <string name="birthday_is">%1$s hat Geburtstag</string>
+    <string name="birthday_turned">%1$s wurde %2$d</string>
+    <string name="birthday_was">%1$s hatte Geburtstag</string>
+    <string name="day_nothing">Kein Feiertag und kein Geburtstag</string>
+    <string name="day_next">Als Nächstes: %1$s, %2$s</string>
+    <string name="day_before">Davor</string>
+    <string name="day_after">Danach</string>
+    <string name="agenda_birthdays">Geburtstage</string>
+    <string name="agenda_holidays">Feiertage</string>
+    <string name="agenda_no_birthdays">Es sind keine Geburtstage eingetragen.</string>
+    <string name="agenda_no_holidays">Es sind keine Feiertage bekannt.</string>
+    <string name="agenda_date">%1$s %2$d.</string>
+    <string name="page_previous">Vorige Seite</string>
+    <string name="page_next">Nächste Seite</string>
+    <string name="page_number">Seite %1$d von %2$d</string>
+    <string name="page_back">Zurück zum Foto</string>
+    <string name="touch_day">Tag groß zeigen</string>
+    <string name="touch_weather">Wetter groß zeigen</string>
+
+    <!-- Menu -->
+    <string name="menu_folders_title">Welche Fotos soll der Rahmen zeigen?</string>
+    <string name="menu_more">Mehr …</string>
+    <string name="text_pair">%1$s, %2$s</string>
+    <string name="menu_no_weather">Zurzeit keine Wetterdaten</string>
+    <string name="menu_no_place">Noch kein Ort gewählt</string>
+    <string name="menu_no_events">Nichts eingetragen</string>
+
+    <!-- Overview -->
+    <string name="overview_events">Geburtstage und Feiertage</string>
+    <string name="overview_photos">Fotos ansehen</string>
+    <string name="touch_overview">Überblick zeigen</string>
+    <string name="quote_repeat">Noch einmal zeigen</string>
+
+    <!-- Photos -->
+    <string name="photo_favorite">Lieblingsfoto</string>
+    <string name="photo_pair_hint">Tippe auf das Foto, das du meinst.</string>
+    <string name="photo_hide">Nicht mehr zeigen</string>
+    <string name="photo_hide_question">Dieses Foto nicht mehr zeigen? In der Nextcloud bleibt es gespeichert.</string>
+    <string name="photo_hide_yes">Ja, nicht mehr zeigen</string>
+    <string name="photo_hide_no">Nein, behalten</string>
+    <string name="folder_favorites">Lieblingsfotos</string>
+
+    <!-- Weather page -->
+    <string name="weather_now">Das Wetter jetzt</string>
+    <string name="weather_now_in">Das Wetter jetzt in %1$s</string>
+    <string name="weather_tomorrow">Morgen</string>
+    <string name="weather_next_days">Nächste Tage</string>
+    <string name="weather_measurements">Messwerte</string>
+    <string name="weather_night">nachts %1$s</string>
+    <string name="weather_rain_percent">Regen %1$d %%</string>
+    <string name="advice_thunder">Gewitter möglich. Besser im Haus bleiben.</string>
+    <string name="advice_snow">Es kann schneien. Vorsicht, glatt!</string>
+    <string name="advice_rain">Regenschirm mitnehmen.</string>
+    <string name="advice_frost">Es wird frostig. Warm anziehen.</string>
+    <string name="advice_heat">Es wird heiß. Viel trinken.</string>
+    <string name="advice_dry">Es bleibt trocken.</string>
+    <string-array name="parts_today">
+        <item>Nacht</item>
+        <item>Vormittag</item>
+        <item>Nachmittag</item>
+        <item>Abend</item>
+    </string-array>
+    <string-array name="parts_tomorrow">
+        <item>Nacht</item>
+        <item>Morgen Vormittag</item>
+        <item>Morgen Nachmittag</item>
+        <item>Morgen Abend</item>
+    </string-array>
+
+    <!-- Settings: transfer -->
+    <string name="transfer_title">Auf ein anderes Gerät übertragen</string>
+    <string name="transfer_hint">Zeigt einen QR-Code mit Konto, Quellen und allen Einstellungen.</string>
+    <string name="transfer_steps">Installiere den Fotorahmen auf dem anderen Gerät und halte diesen Code vor seine Kamera. Läuft dort schon ein Rahmen, wähle in dessen Einstellungen „Neu einrichten“.</string>
+    <string name="transfer_warning">Der Code enthält das App-Passwort. Zeige ihn niemandem sonst und fotografiere ihn nicht. Er verschwindet nach drei Minuten.</string>
+    <string name="transfer_code">QR-Code mit den Einstellungen</string>
+    <string name="transfer_close">Schließen</string>
+    <string name="transfer_too_large">Konto und Quellen sind zu umfangreich für einen QR-Code. Verkürze die Liste der Fotoordner.</string>
+
+    <!-- Demo -->
+    <string name="demo_title">Vorführung</string>
+    <string name="demo_hint">Zeigt alle Funktionen und Einstellungen nacheinander, mit gemalten Bildern und erfundenen Geburtstagen. Deine Einstellungen bleiben, wie sie sind.</string>
+    <string name="demo_preparing">Die Bilder werden gemalt …</string>
+    <string name="demo_headline">%1$s: %2$s</string>
+    <string name="demo_position">%1$d von %2$d</string>
+    <string name="demo_value">%1$s</string>
+    <string name="demo_chosen">so eingestellt</string>
+    <string name="demo_previous">Voriger Schritt</string>
+    <string name="demo_next">Nächster Schritt</string>
+    <string name="demo_end">Beenden</string>
+    <string name="demo_on">An</string>
+    <string name="demo_off">Aus</string>
+    <string name="demo_start">Dein Fotorahmen</string>
+    <string name="demo_start_value">wie eingerichtet</string>
+    <string name="demo_start_hint">Es folgen alle Einstellungen und Seiten in schnellem Wechsel.</string>
+    <string name="demo_showcase_value">Leistungsschau</string>
+    <string name="demo_showcase_hint">Der Rahmen zeigt jetzt, was er kann. Die Bilder sind gemalt, die Geburtstage erfunden.</string>
+    <string name="demo_showcase_chosen">Voreinstellung</string>
+    <string name="demo_showcase_end">Einrichten</string>
+    <string name="demo_display_time_hint">Die feine Linie wächst, bis das nächste Foto kommt. Hier läuft die Zeit schneller.</string>
+    <string name="demo_zoom_hint">Das Foto bewegt sich kaum merklich. Hier läuft der Zoom schneller.</string>
+    <string name="demo_places">Platz der Einblendungen</string>
+    <string name="demo_places_hint">Auf dem ganzen Bildschirm hat jede Angabe einen von neun Plätzen.</string>
+    <string name="demo_overview_hint">Erscheint als Bild zwischen den Fotos und nach einem Tippen auf Monat oder Uhrzeit.</string>
+    <string name="demo_menu">Menü nach einem Tippen</string>
+    <string name="demo_menu_hint">Ein Tippen auf das Bild bringt die Knöpfe. Ohne weiteres Tippen läuft die Diashow weiter.</string>
+    <string name="demo_weather_hint">Erscheint als Bild zwischen den Fotos und nach einem Tippen auf das Wetter.</string>
+    <string name="demo_day">Kalenderblatt</string>
+    <string name="demo_day_hint">Öffnet sich nach einem Tippen auf einen Tag im Kalender.</string>
+    <string name="demo_agenda_hint">Alle Tage der nächsten zwölf Monate. Der Weg dorthin führt über den Überblick.</string>
+    <string name="demo_photos_hint">Öffnet sich nach einem Tippen auf das Foto. Ein Tippen auf die Vorschau blättert.</string>
+    <string name="demo_favorites_hint">Sobald ein Foto ein Herz hat, gibt es diesen Ordner. Lieblingsfotos erscheinen häufiger.</string>
+    <string name="demo_state">Wiedergabe</string>
+    <string name="demo_state_running">läuft</string>
+    <string name="demo_state_paused">angehalten</string>
+    <string name="demo_state_hint">Läuft die Diashow, wächst unter dem Foto eine feine Linie. Angehalten fehlt sie.</string>
+    <string name="demo_schedule">von %1$s bis %2$s</string>
+    <string name="demo_sync_hint">Neue Fotos kommen von selbst. Ohne Verbindung laufen die gespeicherten weiter.</string>
+    <string name="demo_town">Musterstadt</string>
+    <string name="demo_holiday">Beispielfeiertag</string>
+    <string name="demo_quote">Auch eine Reise von tausend Meilen beginnt mit einem Schritt.</string>
+    <string name="demo_quote_author">Laotse</string>
+    <string name="demo_picture_sea">Abendrot am Meer</string>
+    <string name="demo_picture_lighthouse">Am Leuchtturm</string>
+    <string name="demo_picture_mountains">Winter in den Bergen</string>
+    <string name="demo_picture_meadow">Wiese im Mai</string>
+    <string name="demo_picture_haze">Nebel im Herbst</string>
+    <string name="demo_picture_balloon">Ballonfahrt</string>
+    <string-array name="demo_names">
+        <item>Anna</item>
+        <item>Karl</item>
+        <item>Emma</item>
+        <item>Paul</item>
+        <item>Ursula</item>
+        <item>Leon</item>
+        <item>Marie</item>
+        <item>Walter</item>
+        <item>Ida</item>
+    </string-array>
+
+    <!-- Clients -->
+    <string name="settings_clients">Teilnehmer</string>
+    <string name="folder_client">Von %1$s</string>
+    <string name="clients_frame_name">Name dieses Rahmens</string>
+    <string name="clients_frame_name_hint">So heißt der Rahmen auf den Handys der Teilnehmer.</string>
+    <string name="clients_default_name">Fotorahmen</string>
+    <string name="clients_title">Teilnehmer</string>
+    <string name="clients_none">Noch niemand eingeladen</string>
+    <string name="clients_none_hint">Teilnehmer schicken Fotos von ihrem Handy auf diesen Rahmen. Das Passwort der Nextcloud bekommen sie nicht.</string>
+    <string name="clients_push_missing">Auf der Nextcloud fehlt „Client Push“</string>
+    <string name="clients_push_missing_hint">Ohne diese App erfährt der Rahmen nicht, dass jemand etwas geschickt hat. Fotos kommen dann erst beim nächsten Abgleich an, und vom Handy aus lässt sich nichts sofort zeigen. Nach der Installation merkt es der Rahmen innerhalb von fünf Minuten.</string>
+    <string name="clients_hint">%1$s, %2$s</string>
+    <string name="clients_hint_invited">%1$s, %2$s, eingeladen von %3$s</string>
+    <plurals name="clients_photos">
+        <item quantity="one">%1$d Foto</item>
+        <item quantity="other">%1$d Fotos</item>
+    </plurals>
+    <string name="clients_excluded">Ausgeschlossen</string>
+    <plurals name="clients_photos_left">
+        <item quantity="one">%1$d Foto ist noch auf dem Rahmen</item>
+        <item quantity="other">%1$d Fotos sind noch auf dem Rahmen</item>
+    </plurals>
+    <string name="role_manager">Verwalter</string>
+    <string name="role_manager_hint">Schickt Fotos, verwaltet alle Fotos des Rahmens, löscht auch die der Teilnehmer, ändert Einstellungen und lädt Teilnehmer ein.</string>
+    <string name="role_participant">Teilnehmer</string>
+    <string name="role_participant_hint">Schickt Fotos und lässt den Rahmen eigene Fotos, Wetter, Spruch oder Überblick zeigen.</string>
+    <string name="invite_title">Teilnehmer einladen</string>
+    <string name="invite_hint">Zeigt einen QR-Code für die App „Rahmen-Begleiter“.</string>
+    <string name="invite_name">Name, zum Beispiel Anna</string>
+    <string name="invite_action">Einladen</string>
+    <string name="invite_creating">Der Zugang wird in der Nextcloud angelegt …</string>
+    <string name="invite_steps">Auf dem Handy von %1$s die App „Rahmen-Begleiter“ öffnen und diesen Code scannen.</string>
+    <string name="invite_code">QR-Code mit der Einladung</string>
+    <string name="invite_warning">Der Code gilt nur für %1$s. Wer ihn scannt, erhält diesen Zugang. Er wird nur dieses eine Mal gezeigt.</string>
+    <string name="invite_refused">Die Nextcloud lehnt den Freigabelink ab. In ihren Verwaltungseinstellungen unter „Teilen“ müssen Freigabelinks und das Hochladen über Links erlaubt sein.</string>
+    <string name="exclude_action">Ausschließen</string>
+    <string name="exclude_question">%1$s ausschließen?</string>
+    <string name="exclude_hint">Der Zugang wird sofort gesperrt und lässt sich nicht wiederherstellen. Für eine Rückkehr ist eine neue Einladung nötig.</string>
+    <plurals name="exclude_drop_photos">
+        <item quantity="one">Auch %1$d Foto löschen</item>
+        <item quantity="other">Auch %1$d Fotos löschen</item>
+    </plurals>
+    <string name="exclude_drop_photos_hint">Sonst bleiben die geschickten Fotos auf dem Rahmen und in der Nextcloud.</string>
+    <string name="exclude_invited">Auch die Eingeladenen ausschließen</string>
+    <string name="exclude_waiting">Gesperrt. Der Freigabelink wird gelöscht, sobald die Nextcloud erreichbar ist.</string>
+    <string name="exclude_photos_action">Fotos löschen</string>
+    <string name="exclude_photos_question">Fotos von %1$s löschen?</string>
+    <string name="exclude_photos_hint">Die Fotos verschwinden vom Rahmen und aus dem Ordner des Teilnehmers in der Nextcloud.</string>
+</resources>

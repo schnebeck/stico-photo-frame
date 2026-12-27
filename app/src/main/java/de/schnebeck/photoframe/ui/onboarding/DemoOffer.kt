@@ -1,0 +1,57 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.ui.onboarding
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import de.schnebeck.photoframe.R
+
+private val OfferPadding = 16.dp
+private val OfferIconSize = 32.dp
+private val OfferShape = RoundedCornerShape(12.dp)
+
+/** Lets a frame without an account show what it can do. */
+@Composable
+fun DemoOffer(onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = OfferShape,
+        color = colors.surfaceContainerHigh,
+    ) {
+        Row(
+            Modifier.padding(OfferPadding),
+            horizontalArrangement = Arrangement.spacedBy(OfferPadding),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(painterResource(R.drawable.ic_play), null, Modifier.size(OfferIconSize), tint = colors.primary)
+            Column {
+                Text(stringResource(R.string.setup_demo), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.setup_demo_hint),
+                    color = colors.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+    }
+}

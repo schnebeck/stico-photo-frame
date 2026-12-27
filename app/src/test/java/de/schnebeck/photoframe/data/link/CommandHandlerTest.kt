@@ -1,0 +1,116 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.data.link
+
+import de.schnebeck.photoframe.data.settings.SettingsRepository
+import de.schnebeck.photoframe.data.sync.WorkScheduler
+import de.schnebeck.photoframe.domain.model.FrameSettings
+import de.schnebeck.photoframe.domain.model.FrameSources
+import de.schnebeck.photoframe.link.ClientRole
+import de.schnebeck.photoframe.link.DavFolder
+import de.schnebeck.photoframe.link.DavItem
+import de.schnebeck.photoframe.link.DavListing
+import de.schnebeck.photoframe.link.FrameCommand
+import de.schnebeck.photoframe.link.Invitation
+import de.schnebeck.photoframe.link.Outcome
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.mockk
+import io.mockk.slot
+import java.time.Instant
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.JsonObject
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+
+class CommandHandlerTest {
+    private val participant = ClientRecord("a".repeat(16), "Anna", ClientRole.PARTICIPANT, "1")
+    private val manager = ClientRecord("b".repeat(16), "Paul", ClientRole.MANAGER, "2")
+    private val config = LinkConfig("f".repeat(16), "Frame", listOf(participant, manager))
+    private val clients = mockk<ClientStore>()
+    private val access = mockk<ClientAccess>()
+    private val settings = mockk<SettingsRepository>(relaxed = true)
+    private val shows = mockk<ShowCommands>()
+    private val photoCommands = mockk<PhotoCommands>()
+    private val scheduler = mockk<WorkScheduler>(relaxed = true)
+    private val handler = CommandHandler(clients, access, settings, scheduler, shows, photoCommands)
+    @BeforeEach
+    fun prepare() {
+        coEvery { clients.current() } returns config
+    }
+
+    @Test
+    fun `a participant cannot use the commands of a manager`() = runTest {
+        val forbidden = listOf(
+            FrameCommand.ShowPhoto("1.jpg"),
+            FrameCommand.ChangeSettings(JsonObject(emptyMap())),
+            FrameCommand.SetFavorites(setOf("1.jpg"), true),
+            FrameCommand.SetHidden(setOf("1.jpg"), true),
+            FrameCommand.DeletePhotos(setOf("1.jpg")),
+            FrameCommand.RestorePhotos(setOf("1.jpg")),
+            FrameCommand.ListFolders("/"),
+            FrameCommand.UseFolder("/Secret", true),
+            FrameCommand.Invite("Eve"),
+        )
+        for (command in forbidden) {
+            assertEquals(Outcome.NOT_ALLOWED, handler.handle(participant, command).outcome, command.toString())
+        }
+        coVerify(exactly = 0) { access.invite(any(), any(), any()) }
+    }
+
+    @Test
+    fun `folders can be exchanged but not all removed`() = runTest {
+        var sources = FrameSources(folders = listOf("/Photos"))
+        val change = slot<(FrameSources) -> FrameSources>()
+        coEvery { settings.updateSources(capture(change)) } answers { sources = change.captured(sources) }
+        assertEquals(Outcome.NOT_ALLOWED, handler.handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
+        assertEquals(Outcome.DONE, handler.handle(manager, FrameCommand.UseFolder("Summer/", true)).outcome)
+        assertEquals(Outcome.DONE, handler.handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
+        assertEquals(listOf("/Summer"), sources.folders)
+        assertEquals(Outcome.NOT_ALLOWED, handler.handle(manager, FrameCommand.UseFolder("/../x", true)).outcome)
+        coVerify(exactly = 2) { scheduler.syncNow() }
+    }
+
+    @Test
+    fun `the list of folders leaves out the folder of the frame itself`() = runTest {
+        val folder = mockk<DavFolder>()
+        coEvery { access.accountFolder() } returns folder
+        val names = listOf("b" to true, "PhotoFrame" to true, "A" to true, "x.jpg" to false, ".trash" to true)
+        coEvery { folder.list("/") } returns
+            DavListing(names.map { (name, isFolder) -> DavItem(name, null, isFolder, null) }, Instant.now())
+        assertEquals(listOf("A", "b"), handler.handle(manager, FrameCommand.ListFolders("")).folders)
+    }
+
+    @Test
+    fun `a manager can only invite participants`() = runTest {
+        val invitation = Invitation("https://a.example", "token1234", "password1234", "Frame")
+        coEvery { access.invite("Eve", ClientRole.PARTICIPANT, manager.id) } returns invitation
+        val reply = handler.handle(manager, FrameCommand.Invite("  Eve\n"))
+        assertEquals(invitation, Invitation.find(reply.invitation.orEmpty()))
+        assertEquals(Outcome.NOT_ALLOWED, handler.handle(manager, FrameCommand.Invite(" ")).outcome)
+    }
+
+    @Test
+    fun `participants learn nothing about folders and settings`() {
+        val sources = FrameSources(folders = listOf("/Photos"))
+        val current = FrameSettings()
+        val stored = listOf(testPhoto("/Photos/a.jpg", "1.jpg"))
+        val facts = FrameFacts(canSwitchOff = true, isReported = false, restsUntil = Instant.ofEpochSecond(60))
+        val forParticipant = StatePublisher.stateFor(participant, config, current, sources, stored, facts)
+        assertEquals(null, forParticipant.control)
+        // Everybody has to know when a photo arrives
+        assertEquals(current.syncIntervalMinutes, forParticipant.looksEveryMinutes)
+        assertEquals(60L, forParticipant.restsUntil)
+        val forManager = StatePublisher.stateFor(manager, config, current, sources, stored, facts)
+        val counts = forManager.control?.folders?.map { it.path to it.photoCount }
+        assertEquals(listOf("/Photos" to 1, "favorites" to 0), counts)
+        assertTrue(forManager.control!!.canSwitchOff)
+        val reported = StatePublisher.stateFor(manager, config, current, sources, stored, FrameFacts())
+        assertEquals(null, reported.looksEveryMinutes)
+    }
+}

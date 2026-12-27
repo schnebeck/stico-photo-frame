@@ -1,0 +1,101 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.ui.slideshow
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import de.schnebeck.photoframe.domain.model.FrameSettings
+import de.schnebeck.photoframe.ui.calendar.place
+import de.schnebeck.photoframe.ui.common.FrameTouch
+import de.schnebeck.photoframe.ui.common.LocalFrameTouch
+import de.schnebeck.photoframe.ui.common.containerFactory
+import de.schnebeck.photoframe.ui.pages.FramePage
+import java.time.LocalDate
+
+/** Full-screen slideshow. A tap on some information or on the photo opens the page about it. */
+@Composable
+fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
+    val viewModel = viewModel<SlideshowViewModel>(
+        factory = containerFactory {
+            SlideshowViewModel(
+                it.photos, it.settings, it.sync, it.slideLoader, it.info, it.marks, it.clients, it.remoteDisplay,
+            )
+        },
+    )
+    val pages = viewModel.pages
+    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val open by pages.page.collectAsStateWithLifecycle()
+    LaunchedEffect(isAwake) { viewModel.onAwakeChanged(isAwake) }
+    DisposableEffect(viewModel) {
+        viewModel.onOpenChanged(true)
+        onDispose {
+            viewModel.onOpenChanged(false)
+            viewModel.onAwakeChanged(false)
+        }
+    }
+    // The back key closes a page; it leaves the frame only if that is allowed
+    BackHandler(enabled = open != null || settings?.keepInFront != false) { pages.close() }
+    val touch = remember(pages) { PageTouch(pages) }
+    CompositionLocalProvider(LocalFrameTouch provides touch) {
+        FixedLetters {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .onSizeChanged { viewModel.onViewportChanged(it.width, it.height) }
+                    .pointerInput(viewModel) {
+                        detectTapGestures {
+                            val hasPhoto = viewModel.shown.value != null
+                            pages.open(if (hasPhoto) FramePage.Photos else FramePage.Overview)
+                        }
+                    },
+            ) {
+                settings?.let { current ->
+                    // A screen reader only reads what is visible, not the frame below an open page
+                    val semantics = if (open == null) Modifier else Modifier.clearAndSetSemantics { }
+                    Photo(viewModel, current, isCovered = open != null, semantics)
+                    SlideshowPages(open, viewModel, current, onOpenSettings)
+                }
+            }
+        }
+    }
+}
+
+private class PageTouch(private val pages: PageDirector) : FrameTouch {
+    override fun showOverview() = pages.open(FramePage.Overview)
+
+    override fun showWeather() = pages.open(FramePage.Weather)
+
+    override fun showDay(date: LocalDate) = pages.open(FramePage.Day(date))
+}
+
+@Composable
+private fun Photo(viewModel: SlideshowViewModel, settings: FrameSettings, isCovered: Boolean, modifier: Modifier) {
+    val slide by viewModel.shown.collectAsStateWithLifecycle()
+    val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
+    val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
+    val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
+    val timer by viewModel.timer.collectAsStateWithLifecycle()
+    FrameView(slide, settings, timer, isMoving = isPlaying && !isCovered, modifier) { place ->
+        EmptyFrame(syncStatus, activeFolder, place)
+    }
+}

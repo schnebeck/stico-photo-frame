@@ -1,0 +1,366 @@
+# Fotorahmen für Nextcloud
+
+Macht aus einem Android-Tablet einen dauerhaft laufenden Fotorahmen. Die Bilder kommen aus Ordnern
+einer Nextcloud, liegen als verkleinerte Kopie auf dem Gerät und laufen auch ohne Verbindung weiter.
+Ihre Fotoordner liest die App nur: Sie ändert, löscht und kommentiert darin nichts. Sie braucht weder
+Google-Dienste noch einen weiteren Server.
+
+Mit der zweiten App, dem **Rahmen-Begleiter**, schicken Familie und Freunde Fotos von ihrem Handy auf den
+Rahmen und bedienen ihn aus der Ferne. Alles läuft über die eigene Nextcloud, ohne VPN.
+
+- Android 7.0 (API 24) oder neuer, ausgelegt für Geräte mit 1 bis 2 GB Arbeitsspeicher
+- Überblenden, über Schwarz oder sanftes Schieben, langsamer Zoom, Hochkantbilder als Paar
+- Aussehen wie ein Fotokalender: Uhr, Wetter, Kalender, Geburtstage und Feiertage neben oder unter dem
+  Foto
+- Überblick, Wetter und Spruch des Tages erscheinen ab und zu als eigenes Bild zwischen den Fotos
+- Große Seiten auf Tippen für Wetter, einzelne Tage, Geburtstage und Feiertage, lesbar und bedienbar
+  auch im hohen Alter
+- Blättern mit Vorschau, Lieblingsfotos mit Herz, einzelne Fotos ausblenden
+- Konto und Einstellungen per QR-Code auf ein anderes Gerät übertragen
+- Fotos vom Handy schicken, Fotos und Seiten aus der Ferne zeigen
+- Lieblingsfotos, ausgeblendete und gelöschte Fotos, Ordner und Einstellungen vom Handy aus verwalten
+- Vorführung aller Funktionen und Einstellungen mit gemalten Beispielbildern
+- Ein und Aus nach Zeitplan oder Raumlicht, nachts auf Wunsch mit schwacher Uhr oder mit ganz
+  ausgeschaltetem Bildschirm
+- Deutsch und Englisch, je nach Sprache des Geräts
+
+## Einrichten
+
+1. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort für den Rahmen anlegen. Ein
+   eigener Benutzer, mit dem nur die Fotoordner geteilt sind, ist die sicherste Wahl.
+2. Die Zugangsdaten als QR-Code vor die Kamera halten oder von Hand eintippen.
+
+Der QR-Code enthält diesen JSON-Text. Nötig sind nur die ersten vier Angaben:
+
+```json
+{
+  "url": "https://cloud.example.com",
+  "user": "fotorahmen",
+  "appPassword": "xxxxx-xxxxx-xxxxx-xxxxx-xxxxx",
+  "folders": ["/Fotos/Alle", "/Fotos/Wohnzimmer"],
+  "weather": "Berlin",
+  "birthdayIcsUrl": "https://cloud.example.com/remote.php/dav/public-calendars/xxxxxxxx?export",
+  "quotesPath": "/Fotos/sprueche.txt"
+}
+```
+
+Den Code am besten auf dem eigenen Rechner erzeugen, denn er enthält das App-Passwort. Mit dem
+Programm `qrencode` geht das so:
+
+```sh
+qrencode -r rahmen.json -o rahmen.png -s 8 -l L
+```
+
+Bild und JSON-Datei nach dem Einrichten löschen. Geht das Tablet verloren, genügt es, das
+App-Passwort in der Nextcloud zu widerrufen.
+
+### Auf ein anderes Gerät übertragen
+
+*Einstellungen → Nextcloud → Auf ein anderes Gerät übertragen* zeigt einen QR-Code mit Konto, Ordnern,
+Ort und allen Einstellungen. Das andere Gerät liest ihn beim Einrichten mit der Kamera. Läuft dort schon
+ein Rahmen, führt *Neu einrichten* zur Kamera.
+
+Der Code enthält das App-Passwort. Er lässt sich deshalb nicht als Bildschirmfoto speichern und
+verschwindet nach drei Minuten. Erlaubnisse, Startbildschirm und Sperre gelten je Gerät und werden dort
+eingestellt.
+
+### Was die Angaben bedeuten
+
+| Angabe | Bedeutung |
+| --- | --- |
+| `url` | Adresse der Nextcloud, immer mit `https`. Ein eigenes Zertifikat muss in Android installiert sein. |
+| `folders` | Ordner mit JPEG-, PNG- oder WebP-Bildern. Unterordner zählen nicht mit und werden einzeln angegeben. |
+| `weather` | Name des Ortes für Wetter und Feiertage. Bei gleichnamigen Orten gilt der erste Treffer, in den Einstellungen lässt sich ein anderer wählen. |
+| `birthdayIcsUrl` | Anderer Kalender als ICS-Datei. Ohne diese Angabe gilt der Geburtstagskalender der Nextcloud. |
+| `quotesPath` | Eigene Sprüche: Textdatei mit einem Spruch pro Zeile, als Pfad in der Nextcloud oder als https-Adresse. Ohne diese Angabe kommt der Spruch von zitat-service.de. |
+
+Die Bildunterschrift stammt aus den XMP-Daten des Bildes, zuerst aus `dc:description`, sonst aus
+`dc:title`. Fehlt beides, erscheint auf Wunsch der Monat der Aufnahme.
+
+## Teilnehmer und der Rahmen-Begleiter
+
+### Voraussetzungen
+
+- Die Nextcloud ist aus dem Internet über `https` mit einem gültigen Zertifikat erreichbar.
+- In der Nextcloud ist die App [Client Push](https://github.com/nextcloud/notify_push) eingerichtet. Sie
+  braucht Redis, einen kleinen eigenen Dienst und einen Eintrag im Reverse Proxy.
+- In den Verwaltungseinstellungen der Nextcloud sind unter *Teilen* Freigabelinks und das Hochladen über
+  Links erlaubt.
+- Der Rahmen hat am besten einen eigenen Benutzer mit einem Speicherlimit. Teilnehmer können dann nicht
+  mehr Platz belegen, als dieses Limit erlaubt.
+- Beide Apps haben dieselbe Version.
+
+### Einladen
+
+*Einstellungen → Teilnehmer → Teilnehmer einladen* zeigt einen QR-Code, den die eingeladene Person im
+Rahmen-Begleiter scannt. Ein Handy kann mehrere Rahmen kennen. Das Passwort der Nextcloud verlässt den
+Rahmen dabei nicht: Jede Person bekommt einen eigenen Freigabelink mit eigenem Passwort, der nur zu ihrem
+Ordner führt.
+
+| Das darf | Teilnehmer | Verwalter |
+| --- | --- | --- |
+| Fotos schicken und die eigenen wieder löschen | ja | ja |
+| eigene Fotos, Überblick, Wetter oder Spruch sofort zeigen | ja | ja |
+| alle Fotos des Rahmens sehen und zeigen | | ja |
+| Lieblingsfotos verwalten, Fotos ausblenden und wieder zeigen | | ja |
+| Fotos der Teilnehmer löschen und aus dem Papierkorb zurückholen | | ja |
+| den laufenden Ordner wählen, Ordner der Nextcloud hinzunehmen oder herausnehmen | | ja |
+| Diashow, Darstellung, Einblendungen, Ein und Aus einstellen | | ja |
+| weitere Teilnehmer einladen | | ja |
+
+Verwalter ernennt nur der Rahmen selbst. Wer das Handy eines Verwalters in die Hand bekommt, kann sich
+also keinen zweiten Verwalterzugang schaffen. Beim Hinzunehmen eines Ordners sieht ein Verwalter die Namen
+aller Ordner des Kontos. Auch deshalb ist ein eigener Benutzer für den Rahmen die bessere Wahl.
+
+Konto, Ort, Geburtstagskalender, Quelle der Sprüche und die Einstellungen des Geräts lassen sich nur am
+Rahmen ändern.
+
+### Ausschließen
+
+Geht ein Handy verloren, genügt *Einstellungen → Teilnehmer → Ausschließen* am Rahmen. Der Freigabelink
+wird gelöscht, und der Zugang ist sofort ungültig. Die anderen Teilnehmer merken davon nichts. Bei einem
+Verwalter bietet der Rahmen an, auch die von ihm eingeladenen Personen auszuschließen. Die geschickten
+Fotos bleiben oder werden mitgelöscht.
+
+Ausschließen geht nur am Rahmen, damit ein gestohlenes Handy nicht seinerseits alle anderen aussperrt.
+
+### Fotos vom Handy
+
+Wie man Fotos schickt und verwaltet, beschreibt die README des Rahmen-Begleiters (Projekt
+`photo-frame-companion`). Aus dem Ordner eines Teilnehmers übernimmt der Rahmen die 500 neuesten Fotos.
+
+### Wie schnell der Rahmen reagiert
+
+Der Rahmen hält eine Verbindung zu Client Push offen und wird benachrichtigt, sobald etwas ankommt. Er
+reagiert in ein bis zwei Sekunden. Zur Sicherheit sieht er außerdem einmal in der Stunde selbst nach.
+
+Fehlt Client Push, kommen Fotos erst mit dem nächsten Abgleich an, voreingestellt alle 30 Minuten, und
+sofort zeigen geht nicht. Beide Apps weisen darauf hin. Nach der Installation merkt es der Rahmen
+innerhalb von fünf Minuten.
+
+Tagsüber weckt ein Auftrag auch einen dunklen Rahmen, für fünf Minuten wie ein Tipp. Nachts bleibt er
+dunkel, und das Handy meldet, bis wann er ruht. Als Nacht gilt die Zeit außerhalb des Zeitplans, ohne
+Zeitplan 22:30 bis 7:00 Uhr. Was nachts geschickt wird, läuft am Morgen in der Diashow.
+
+### Was in der Nextcloud liegt
+
+Der Rahmen legt im Konto den Ordner `PhotoFrame` an und schreibt nur dort:
+
+| Ordner | Inhalt |
+| --- | --- |
+| `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos |
+| `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/commands` und `replies` | Aufträge und Antworten, nur für kurze Zeit |
+| `PhotoFrame/<Rahmen>/catalog` | Liste und kleine Vorschaubilder aller Fotos, lesbar nur für Verwalter |
+
+Ohne Teilnehmer schreibt der Rahmen nichts in die Nextcloud.
+
+## Fotokalender
+
+In der Ansicht *Fotokalender* liegt das Foto auf einer Kalenderseite. Unter *Einstellungen →
+Darstellung* gibt es dazu:
+
+- **Tagesleiste**: ein schmaler Streifen unter dem Foto mit Monat, Wochentag, Uhrzeit und allen Tagen.
+  Wetter und Ereignisse stehen im Überblick.
+- **Monatsblatt**: eine Zeile je Woche, dazu Uhr, Wetter und das nächste Ereignis. Der Rahmen rechnet
+  für jedes Foto aus, ob es mit den Angaben links oder unten größer wird.
+- helles oder dunkles Papier
+- **Foto auf dem ganzen Bildschirm**: Die Angaben liegen dann auf dem Foto, jede an einem wählbaren
+  Platz.
+
+Im Kalender steht der heutige Tag in einem roten Rahmen, der sanft leuchtet. Geburtstage sind wie mit
+einem Textmarker angestrichen, Feiertage haben ein rotes Feld.
+
+### Geburtstage
+
+Die Nextcloud führt für jeden Benutzer einen Geburtstagskalender aus den Kontakten. Der Rahmen findet
+ihn selbst und zeigt daraus nur Geburtstage, keine Sterbe- und Jahrestage. Hat der Rahmen einen
+eigenen Benutzer, muss das Adressbuch mit diesem Benutzer geteilt sein.
+
+### Feiertage
+
+Die gesetzlichen Feiertage richten sich nach dem Ort, der auch für das Wetter gilt. Der Rahmen bestimmt
+daraus Land und Region, in Deutschland also das Bundesland. Er speichert die Feiertage und zeigt sie
+auch ohne Verbindung. Ohne Ort gibt es keine Feiertage.
+
+### Wetter
+
+Den Ort sucht man in den Einstellungen nach seinem Namen. Alternativ nimmt der Rahmen den ungefähren
+Standort, den Android kennt. Google-Dienste sind dafür nicht nötig. Bis Android 11 braucht der
+Standort einen Netzwerk-Ortungsdienst auf dem Gerät; ohne ihn bleibt die Suche nach dem Ortsnamen.
+Android selbst bietet Apps keine Wetterdaten an, deshalb kommen sie von Open-Meteo.
+
+Neben dem Foto stehen Himmel und Temperatur. Die Wetterseite zeigt den Rest in drei Schritten:
+
+- **Heute**: Temperatur, ein Satz wie „Es bleibt trocken.“ und die nächsten Tagesabschnitte
+- **Nächste Tage**: fünf Tage mit Höchst- und Nachttemperatur und Regenrisiko
+- **Messwerte**: Luftfeuchte, Luftdruck mit Tendenz, Wind, Regenrisiko, Sonnenaufgang und -untergang
+
+## Seiten zwischen den Fotos
+
+Zwischen zwei Fotos erscheint ab und zu eine Seite. Sie ist ein Bild ohne Knöpfe und füllt den ganzen
+Bildschirm. Erst ein Tipp blendet die Knöpfe ein:
+
+| Seite | Abstand | Inhalt |
+| --- | --- | --- |
+| Überblick | 10 Minuten | Uhrzeit, Datum, Wetter und die nächsten Geburtstage und Feiertage |
+| Wetter | 15 Minuten | die Wetterseite, solange ein aktueller Bericht vorliegt |
+| Spruch des Tages | 60 Minuten | der Spruch, Wort für Wort auf dem Bild des Tages |
+
+Eine Seite bleibt 45 Sekunden. Dazwischen laufen immer mindestens zwei Fotos. Abstände und
+Anzeigedauer stehen unter *Einstellungen → Diashow*; mit *nur auf Tippen* erscheint eine Seite nie von
+selbst.
+
+Der fertige Spruch bleibt sechs Sekunden stehen und blendet aus. Danach ist das Bild mindestens zehn
+Sekunden frei zu sehen.
+
+## Lieblingsfotos und ausgeblendete Fotos
+
+Ein Tipp auf das Foto öffnet die Fotoansicht. Dort bekommt es ein Herz oder wird ausgeblendet:
+
+- **Lieblingsfoto**: Fotos mit Herz erscheinen bei zufälliger Reihenfolge dreimal so oft wie andere. Der
+  Faktor ist einstellbar. Sobald es ein Herz gibt, steht bei den Ordnern auch *Lieblingsfotos*.
+- **Nicht mehr zeigen**: Das Foto verschwindet nach einer Rückfrage aus der Diashow. In der Nextcloud
+  bleibt es unverändert. Unter *Einstellungen → Diashow* lässt es sich wieder zeigen.
+
+Herzen und ausgeblendete Fotos merkt sich nur dieses Gerät. Verwalter können beides vom Handy aus
+setzen und zurücknehmen. Der QR-Code zum Übertragen enthält sie nicht, und die Anmeldung mit einem anderen
+Konto löscht sie.
+
+## Bedienen
+
+Es gibt eine Regel: antippen, was man größer sehen will.
+
+| Tippen auf | Es öffnet sich |
+| --- | --- |
+| das Foto | die Fotoansicht mit vorigem und nächstem Foto, Herz, Ausblenden und Anhalten |
+| Monat oder Uhrzeit | der Überblick |
+| einen Tag im Kalender | das Kalenderblatt dieses Tages mit Geburtstagen und Feiertagen |
+| das Wetter | die Wetterseite |
+| das nächste Ereignis | das Kalenderblatt seines Tages |
+
+Vom Überblick führt jedes Feld zu seiner großen Seite. Ordner und Einstellungen liegen dort hinter
+*Mehr …*. Jede Seite hat unten den Knopf *Zurück zum Foto* und schließt sich ohne Berührung von selbst.
+
+Unter dem Foto wächst eine feine Linie, bis das nächste Foto kommt. Ist die Diashow angehalten, fehlt die
+Linie und das Foto steht still.
+
+Die Listen beginnen mit dem heutigen Tag und reichen ein Jahr voraus. Ein Geburtstag, der in diesem Jahr
+vorbei ist, steht im nächsten Jahr. Die Gründe für Größen, Abstände und Zeiten stehen im
+[Bedienkonzept](docs/bedienkonzept.md).
+
+## Ein und Aus
+
+Nach dem Zeitplan oder bei Dunkelheit im Raum wird der Rahmen schwarz und stellt die kleinste Helligkeit
+ein. Ein Tipp weckt ihn für fünf Minuten.
+
+Mit *Bildschirm nachts ganz ausschalten* unter *Einstellungen → Ein und Aus* geht der Bildschirm nachts
+wirklich aus, und das Tablet darf schlafen. Morgens schaltet ihn ein Wecker von Android zur eingestellten
+Zeit wieder ein. In der Nacht weckt ihn die Einschalttaste, ein Tipp dagegen nicht.
+
+- Der Schalter braucht den Zeitplan. Nachtuhr und Lichtsensor schließen ihn aus, denn beide brauchen
+  einen laufenden Bildschirm.
+- Ab Android 10 ist die Erlaubnis „Über anderen Apps einblenden“ nötig, damit der Rahmen morgens
+  zurückkommt.
+- Der Bildschirm geht nach der Zeit aus, die in Android als *Ruhezustand* oder *Automatische
+  Bildschirmsperre* eingestellt ist.
+- Eine Sperre mit PIN oder Muster gehört nicht auf das Tablet.
+
+## Vorführung
+
+*Einstellungen → Gerät → Vorführung* spielt alle Funktionen in kurzen Schritten ab, in etwa vier Minuten.
+Ein Rahmen, der noch nicht eingerichtet ist, bietet dieselbe Vorführung auf dem ersten Bildschirm an. Sie
+braucht kein Konto und keine Verbindung und geht dort von den Voreinstellungen aus.
+
+Der Rahmen erscheint dabei etwas kleiner. Die Leiste darunter nennt die Einstellung, die gerade zu sehen
+ist, und kennzeichnet den Wert, der auf diesem Gerät gilt. Die Knöpfe der Leiste führen einen Schritt vor
+oder zurück, halten die Vorführung an oder beenden sie. Nach dem letzten Schritt beginnt sie von vorn.
+
+Fotos, Wetter, Geburtstage und Feiertage der Vorführung sind erfunden. Die Bilder malt die App selbst und
+löscht sie am Ende wieder. Einstellungen, Herzen und ausgeblendete Fotos bleiben unverändert.
+
+## Im Vordergrund bleiben
+
+Android erlaubt keiner gewöhnlichen App, die Home-Taste abzuschalten. Deshalb gibt es drei Stufen:
+
+1. **Zurückkommen** (voreingestellt): Verdeckt etwas den Rahmen, kommt er nach etwa sechs Sekunden
+   zurück. Ab Android 10 ist dafür die Erlaubnis „Über anderen Apps einblenden“ nötig. Die
+   Einstellungen weisen darauf hin, solange sie fehlt. Der Start nach dem Einschalten braucht sie auch.
+2. **Startbildschirm**: In den Einstellungen des Rahmens anbieten und in Android als Standard wählen.
+   Die Home-Taste führt dann immer zum Rahmen.
+3. **Vollständige Sperre**: Home-Taste, Benachrichtigungen und andere Apps sind gesperrt. Dafür wird
+   die App einmalig über USB als Geräteverwalter eingetragen. Auf dem Gerät darf dabei kein Konto
+   angemeldet sein, notfalls hilft das Zurücksetzen auf Werkseinstellungen:
+
+   ```sh
+   adb shell dpm set-device-owner de.schnebeck.photoframe/.system.FrameAdminReceiver
+   ```
+
+   Aufgehoben wird die Sperre in den Einstellungen des Rahmens unter *Gerät*. Das muss vor dem
+   Deinstallieren geschehen.
+
+## Daten auf dem Gerät
+
+Die Zugangsdaten liegen verschlüsselt auf dem Gerät, der Schlüssel im Schlüsselspeicher von Android.
+Von Sicherungen sind sie ausgenommen, ebenso die Fotos. Das App-Passwort geht nur an die
+eingerichtete Nextcloud, nie an andere Adressen für Kalender oder Sprüche.
+
+Ohne Anmeldung und ohne Schlüssel fragt der Rahmen diese Dienste. Ohne gewählten Ort entfallen Wetter
+und Feiertage, ohne den Spruch des Tages die beiden letzten Dienste:
+
+| Dienst | Zweck | Was er erfährt |
+| --- | --- | --- |
+| [Open-Meteo](https://open-meteo.com/) | Wetter und Ortssuche | gesuchter Ortsname, Position auf etwa einen Kilometer gerundet |
+| [Nominatim](https://nominatim.org/) von OpenStreetMap | Land und Region des Ortes | Position auf etwa einen Kilometer gerundet, Sprache |
+| [OpenHolidays](https://www.openholidaysapi.org/) | Feiertage | Land, Region, Sprache |
+| [zitat-service.de](https://www.zitat-service.de/) | Spruch des Tages | Sprache |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | Bild des Tages | Sprache |
+
+## Bauen
+
+Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Was der Rahmen mit dem
+Rahmen-Begleiter teilt, liegt in der Bibliothek `photo-frame-core`. Sie ist als Git-Submodul im Ordner
+`core` eingebunden:
+
+```sh
+git submodule update --init                 # holt die Bibliothek
+./gradlew testDebugUnitTest assembleDebug   # Tests und Testfassung
+./gradlew assembleRelease                   # verkleinerte Fassung für das Gerät
+python3 core/tools/check_l10n.py            # Rechtschreibung der Umlaute und Zeichensatz
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Wer an der Bibliothek arbeitet, baut mit einer Arbeitskopie an anderer Stelle:
+
+```sh
+./gradlew -Pphotoframe.core=../photo-frame-core testDebugUnitTest
+```
+
+Rahmen und Rahmen-Begleiter tragen dieselbe Versionsnummer. Sie steht in `app/build.gradle.kts`.
+
+Bleibt `adb install` unter Android 7 stehen, hilft die zusätzliche Angabe `--no-streaming`.
+
+Die Release-Fassung ist mit dem Debug-Schlüssel des Rechners signiert, auf dem sie gebaut wurde.
+Ein Update lässt sich nur mit demselben Schlüssel installieren. Vor einer Veröffentlichung gehört ein
+eigener Schlüssel in `app/build.gradle.kts`.
+
+## Aufbau
+
+| Paket | Inhalt |
+| --- | --- |
+| `domain` | Regeln ohne Android: Reihenfolge, Bildverbesserung, besondere Tage, Wetterabschnitte, Zeitplan, Lichtsensor |
+| `data` | Abgleich, Teilnehmer und ihre Aufträge, Bilddaten, Datenbank, Einstellungen, Wetter, Kalender, Feiertage, Sprüche, Bild des Tages |
+| `system` | Fenster, Vordergrund, Sperre, Lichtsensor, Nachtruhe, Start nach dem Einschalten und am Morgen |
+| `ui` | Diashow, Fotokalender, Einblendungen, Seiten auf Tippen, Tagesspruch, Ruhezustand, Vorführung, Einrichtung, Einstellungen |
+
+## Lizenz
+
+GNU General Public License, Version 3 oder neuer, siehe `COPYING`.
+
+Wetterdaten von [Open-Meteo.com](https://open-meteo.com/), Ortsnamen von
+[GeoNames](https://www.geonames.org/), Sprüche der Gemeinschaft von
+[zitat-service.de](https://www.zitat-service.de/), alle CC BY 4.0.
+
+Feiertage von [OpenHolidays](https://www.openholidaysapi.org/), Regionen von
+© [OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright), beide ODbL 1.0.
+
+Beim Bild des Tages von Wikimedia Commons stehen Urheber und Lizenz am Bild.
