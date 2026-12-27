@@ -14,7 +14,10 @@ import de.schnebeck.photoframe.data.info.FrameInfo
 import de.schnebeck.photoframe.domain.info.BirthdayEntry
 import de.schnebeck.photoframe.domain.info.SpecialDay
 import de.schnebeck.photoframe.domain.info.SpecialDays
+import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
 @Composable
@@ -32,6 +35,20 @@ fun relativeDay(today: LocalDate, date: LocalDate): String {
         days > 0 -> pluralStringResource(R.plurals.day_in_days, days, days)
         else -> pluralStringResource(R.plurals.day_days_ago, -days, -days)
     }
+}
+
+/** Day and time of [moment]; the last two days have names. */
+@Composable
+fun momentText(moment: Instant, now: LocalDateTime): String {
+    val local = LocalDateTime.ofInstant(moment, ZoneId.systemDefault())
+    val today = now.toLocalDate()
+    val date = local.toLocalDate()
+    val day = if (date == today || date == today.minusDays(1)) {
+        relativeDay(today, date)
+    } else {
+        rememberClockFormats().day.format(local)
+    }
+    return stringResource(R.string.text_pair, day, timeText(local))
 }
 
 /** One sentence for each holiday and each birthday of [day]. */

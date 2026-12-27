@@ -23,6 +23,8 @@ data class LocalHolidays(
     val key: String,
     /** Town at the position. */
     val town: String?,
+    /** Codes of the region, see [Region.codes]. */
+    val codes: Set<String>,
     val days: List<Holiday>,
 )
 
@@ -44,12 +46,13 @@ class HolidaySource(
         val until = from.plusMonths(MONTHS)
         val answer = fetcher.fetchText(OpenHolidays.urlFor(region.country, from, until, language), credentials = null)
         val days = OpenHolidays.parse(answer, region.codes).map { StoredDay(it.date.toString(), it.name) }
-        return Json.encodeToString(Stored(keyOf(point, language), region.town, days))
+        return Json.encodeToString(Stored(keyOf(point, language), region.town, region.codes, days))
     }
 
     fun parse(text: String): LocalHolidays = try {
         val stored = Json.decodeFromString<Stored>(text)
-        LocalHolidays(stored.key, stored.town, stored.days.map { Holiday(LocalDate.parse(it.date), it.name) })
+        val days = stored.days.map { Holiday(LocalDate.parse(it.date), it.name) }
+        LocalHolidays(stored.key, stored.town, stored.codes, days)
     } catch (e: SerializationException) {
         throw MalformedResponseException("Unexpected stored holidays: ${e.message}")
     } catch (e: DateTimeException) {
@@ -61,7 +64,12 @@ class HolidaySource(
         String.format(Locale.ROOT, "%.1f,%.1f,%s", point.latitude, point.longitude, language)
 
     @Serializable
-    private data class Stored(val key: String, val town: String? = null, val days: List<StoredDay> = emptyList())
+    private data class Stored(
+        val key: String,
+        val town: String?,
+        val codes: Set<String>,
+        val days: List<StoredDay>,
+    )
 
     @Serializable
     private data class StoredDay(val date: String, val name: String)

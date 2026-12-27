@@ -150,9 +150,9 @@
     </string-array>
 
     <!-- Settings: sources -->
-    <string name="place_title">Place for weather and holidays</string>
+    <string name="place_title">Place for weather, holidays and regional news</string>
     <string name="place_current">Chosen place</string>
-    <string name="place_none">No place chosen, so neither weather nor holidays are shown.</string>
+    <string name="place_none">No place chosen, so weather, holidays and regional news are missing.</string>
     <string name="place_with_region">%1$s, %2$s</string>
     <string name="place_device">Location of the device</string>
     <string name="place_search">Find a place</string>
@@ -195,7 +195,7 @@
     <string name="device_settings">Open the Android settings</string>
     <string name="device_settings_hint">For example for the Wi-Fi. The frame comes back after ten minutes.</string>
     <string name="device_about">About this app</string>
-    <string name="device_about_value">Photo Frame %1$s. Free software under the GNU General Public License 3. Weather data by Open-Meteo.com, place names by GeoNames, quotes by zitat-service.de (all CC BY 4.0). Holidays by OpenHolidays, states by OpenStreetMap (both ODbL 1.0). Picture of the day by Wikimedia Commons, artist and licence are shown with the picture.</string>
+    <string name="device_about_value">Photo Frame %1$s. Free software under the GNU General Public License 3. Weather data by Open-Meteo.com, place names by GeoNames, quotes by zitat-service.de (all CC BY 4.0). Holidays by OpenHolidays, states by OpenStreetMap (both ODbL 1.0). Picture of the day by Wikimedia Commons, artist and licence are shown with the picture. Headlines by tagesschau.de and spiegel.de, all rights remain with the publishers.</string>
 
     <!-- Special days -->
     <string name="day_today">today</string>
@@ -283,6 +283,50 @@
         <item>Tomorrow evening</item>
     </string-array>
 
+    <!-- News; the states are in the order of their codes -->
+    <string name="news_home">Germany</string>
+    <string name="news_world">World</string>
+    <string name="news_home_title">News from Germany</string>
+    <string name="news_world_title">News from around the world</string>
+    <string name="news_region_title">News from %1$s</string>
+    <string name="news_saarland_title">News from Saarland</string>
+    <string name="news_politics">Politics</string>
+    <string name="news_people">People</string>
+    <string name="news_none">There is no recent news at the moment.</string>
+    <string name="news_source">%1$s, as of %2$s</string>
+    <string-array name="german_states">
+        <item>Brandenburg</item>
+        <item>Berlin</item>
+        <item>Baden-Württemberg</item>
+        <item>Bavaria</item>
+        <item>Bremen</item>
+        <item>Hesse</item>
+        <item>Hamburg</item>
+        <item>Mecklenburg-Western Pomerania</item>
+        <item>Lower Saxony</item>
+        <item>North Rhine-Westphalia</item>
+        <item>Rhineland-Palatinate</item>
+        <item>Schleswig-Holstein</item>
+        <item>Saarland</item>
+        <item>Saxony</item>
+        <item>Saxony-Anhalt</item>
+        <item>Thuringia</item>
+    </string-array>
+
+    <!-- Notes -->
+    <plurals name="notes_title">
+        <item quantity="one">%1$d new note</item>
+        <item quantity="other">%1$d new notes</item>
+    </plurals>
+    <string name="notes_hint">Read it? Then tap the screen.</string>
+    <plurals name="notes_hint_following">
+        <item quantity="one">Read it? Tap the screen. %1$d more note follows.</item>
+        <item quantity="other">Read them? Tap the screen. %1$d more notes follow.</item>
+    </plurals>
+    <string name="notes_confirm">Confirm as read</string>
+    <string name="notes_kept">Notes</string>
+    <string name="notes_kept_title">Notes already read</string>
+
     <!-- Settings: transfer -->
     <string name="transfer_title">Transfer to another device</string>
     <string name="transfer_hint">Shows a QR code with account, sources and all settings.</string>
@@ -294,7 +338,7 @@
 
     <!-- Demo -->
     <string name="demo_title">Demo</string>
-    <string name="demo_hint">Shows all functions and settings one after the other, with painted pictures and invented birthdays. Your settings stay as they are.</string>
+    <string name="demo_hint">Shows all functions and settings one after the other, with painted pictures, invented birthdays and news. Your settings stay as they are.</string>
     <string name="demo_preparing">Painting the pictures …</string>
     <string name="demo_headline">%1$s: %2$s</string>
     <string name="demo_position">%1$d of %2$d</string>
@@ -309,7 +353,7 @@
     <string name="demo_start_value">as it is set up</string>
     <string name="demo_start_hint">All settings and pages follow in quick succession.</string>
     <string name="demo_showcase_value">Showcase</string>
-    <string name="demo_showcase_hint">The frame now shows what it can do. The pictures are painted and the birthdays invented.</string>
+    <string name="demo_showcase_hint">The frame now shows what it can do. The pictures are painted, birthdays and news invented.</string>
     <string name="demo_showcase_chosen">default</string>
     <string name="demo_showcase_end">Set up</string>
     <string name="demo_display_time_hint">The fine line grows until the next photo comes. Time runs faster here.</string>
@@ -320,6 +364,10 @@
     <string name="demo_menu">Menu after a tap</string>
     <string name="demo_menu_hint">A tap on the picture brings the buttons. Without another tap the slideshow goes on.</string>
     <string name="demo_weather_hint">Appears as a picture between the photos and after a tap on the weather.</string>
+    <string name="demo_news_hint">Shows Germany, the world and your state in turn. These reports are invented.</string>
+    <string name="demo_notes">Notes from a phone</string>
+    <string name="demo_notes_value">stay until somebody taps</string>
+    <string name="demo_notes_hint">Whoever has sent the note then learns when it was read.</string>
     <string name="demo_day">Calendar sheet</string>
     <string name="demo_day_hint">Opens after a tap on a day in the calendar.</string>
     <string name="demo_agenda_hint">All days of the next twelve months. The overview leads there.</string>
@@ -335,6 +383,24 @@
     <string name="demo_holiday">Sample holiday</string>
     <string name="demo_quote">A journey of a thousand miles begins with a single step.</string>
     <string name="demo_quote_author">Lao Tzu</string>
+    <string name="demo_news_source">Sample Times</string>
+    <string-array name="demo_headlines">
+        <item>Minister presents plan for more night trains</item>
+        <item>Parliament agrees on quieter town centres</item>
+        <item>Actress Emma Sample returns to the stage after ten years</item>
+        <item>Singer Karl Example gives a concert at his old school</item>
+        <item>Neighbouring countries found a joint national park</item>
+        <item>Summit ends with a treaty on clean seas</item>
+        <item>Astronaut back after two hundred days in space</item>
+        <item>Tennis player marries on a small island</item>
+        <item>Lighthouse open to visitors again after renovation</item>
+        <item>Ferry to the islands runs every hour from May on</item>
+        <item>Fruit growers expect a good apple harvest</item>
+    </string-array>
+    <string-array name="demo_note_texts">
+        <item>We are coming for coffee at three on Sunday.\nWe will bring the cake!</item>
+        <item>The plumber is coming tomorrow between 9 and 11.</item>
+    </string-array>
     <string name="demo_picture_sea">Sunset at the sea</string>
     <string name="demo_picture_lighthouse">At the lighthouse</string>
     <string name="demo_picture_mountains">Winter in the mountains</string>
@@ -361,9 +427,9 @@
     <string name="clients_default_name">Photo frame</string>
     <string name="clients_title">Participants</string>
     <string name="clients_none">Nobody invited yet</string>
-    <string name="clients_none_hint">Participants send photos from their phones to this frame. They do not get the password of the Nextcloud.</string>
+    <string name="clients_none_hint">Participants send photos and notes from their phones to this frame. They do not get the password of the Nextcloud.</string>
     <string name="clients_push_missing">The Nextcloud lacks “Client Push”</string>
-    <string name="clients_push_missing_hint">Without this app the frame does not learn that somebody has sent something. Photos then arrive only with the next sync, and nothing can be shown at once from a phone. After the installation the frame notices it within five minutes.</string>
+    <string name="clients_push_missing_hint">Without this app the frame does not learn that somebody has sent something. Photos and notes then arrive only with the next sync, and nothing can be shown at once from a phone. After the installation the frame notices it within five minutes.</string>
     <string name="clients_hint">%1$s, %2$s</string>
     <string name="clients_hint_invited">%1$s, %2$s, invited by %3$s</string>
     <plurals name="clients_photos">
@@ -376,9 +442,9 @@
         <item quantity="other">%1$d photos are still on the frame</item>
     </plurals>
     <string name="role_manager">Manager</string>
-    <string name="role_manager_hint">Sends photos, manages all photos of the frame, also deletes those of the participants, changes settings and invites participants.</string>
+    <string name="role_manager_hint">Sends photos and notes, manages all photos of the frame, also deletes those of the participants, changes settings and invites participants.</string>
     <string name="role_participant">Participant</string>
-    <string name="role_participant_hint">Sends photos and lets the frame show these photos, the weather, the quote or the overview.</string>
+    <string name="role_participant_hint">Sends photos and notes and lets the frame show these photos, the weather, the news, the quote or the overview.</string>
     <string name="invite_title">Invite a participant</string>
     <string name="invite_hint">Shows a QR code for the app “Frame Companion”.</string>
     <string name="invite_name">Name, for example Anna</string>

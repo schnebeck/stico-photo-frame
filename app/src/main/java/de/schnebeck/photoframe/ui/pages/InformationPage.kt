@@ -13,7 +13,7 @@ import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
 import de.schnebeck.photoframe.ui.overlay.rememberWeatherPlace
 import java.time.Instant
 
-/** Pages with weather, birthdays and holidays. */
+/** Pages with weather, headlines, birthdays and holidays. */
 @Composable
 fun InformationPage(
     page: FramePage,
@@ -36,6 +36,7 @@ fun InformationPage(
                 days = days,
                 hasPhotos = hasPhotos,
                 hasQuote = settings.interludes.hasQuote && info.hasQuote,
+                hasNews = settings.interludes.hasNews && info.news?.scopes(Instant.now())?.isNotEmpty() == true,
             )
             OverviewPage(content, colors, actions)
         }
@@ -43,6 +44,7 @@ fun InformationPage(
             val name = place?.name?.ifEmpty { null } ?: info.town
             WeatherPage(info.weather, place != null, name, now, actions::close)
         }
+        is FramePage.News -> NewsPage(info.news, now, colors, actions::close, page.first)
         is FramePage.Day ->
             DayPage(page.date, days, today, colors, { actions.open(FramePage.Day(it)) }, actions::close)
         else -> AgendaPage(days, colors, actions::close)

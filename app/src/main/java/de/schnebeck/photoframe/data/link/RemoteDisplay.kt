@@ -17,6 +17,9 @@ interface DisplayTarget {
 
     /** Returns false if the frame has nothing to show on this page. */
     suspend fun showPage(page: Interlude): Boolean
+
+    /** A note has arrived. Pages that have come by themselves make way for it. */
+    fun onNote()
 }
 
 /** Connects the clients with whatever is on display. All members belong to the main thread. */

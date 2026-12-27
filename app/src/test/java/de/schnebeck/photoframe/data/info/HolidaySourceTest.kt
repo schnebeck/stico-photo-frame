@@ -70,6 +70,7 @@ class HolidaySourceTest {
         val berlin = WeatherPlace("Berlin", point = GeoPoint(52.52, 13.41))
         val stored = source.parse(source.load(berlin, LocalDate.of(2026, 12, 27), "de"))
         assertEquals("Berlin", stored.town)
+        assertEquals(setOf("DE-BE"), stored.codes)
         assertEquals(listOf("New Year"), stored.days.map { it.name })
         assertEquals(stored.key, source.keyOf(berlin, "de"))
         assertFalse(stored.key == source.keyOf(berlin.copy(point = GeoPoint(48.14, 11.58)), "de"))

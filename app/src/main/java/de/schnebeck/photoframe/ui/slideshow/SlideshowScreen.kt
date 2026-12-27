@@ -38,6 +38,7 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
         factory = containerFactory {
             SlideshowViewModel(
                 it.photos, it.settings, it.sync, it.slideLoader, it.info, it.marks, it.clients, it.remoteDisplay,
+                it.notes,
             )
         },
     )
@@ -52,8 +53,12 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
             viewModel.onAwakeChanged(false)
         }
     }
-    // The back key closes a page; it leaves the frame only if that is allowed
-    BackHandler(enabled = open != null || settings?.keepInFront != false) { pages.close() }
+    // The back key closes a page; it leaves the frame only if that is allowed. Notes wait for their tap
+    BackHandler(enabled = open != null || settings?.keepInFront != false) {
+        if (open?.page != FramePage.Notes) {
+            pages.close()
+        }
+    }
     val touch = remember(pages) { PageTouch(pages) }
     CompositionLocalProvider(LocalFrameTouch provides touch) {
         FixedLetters {
@@ -73,7 +78,7 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
                     // A screen reader only reads what is visible, not the frame below an open page
                     val semantics = if (open == null) Modifier else Modifier.clearAndSetSemantics { }
                     Photo(viewModel, current, isCovered = open != null, semantics)
-                    SlideshowPages(open, viewModel, current, onOpenSettings)
+                    SlideshowPages(open, viewModel, current, isAwake, onOpenSettings)
                 }
             }
         }

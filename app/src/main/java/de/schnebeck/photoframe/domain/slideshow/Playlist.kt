@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.domain.slideshow
 
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.model.SlideshowSettings
 import de.schnebeck.photoframe.link.LinkLayout
 
 /** Stands for the photos with a heart where a folder is chosen. */
@@ -29,6 +30,17 @@ data class PlaylistInput(
 
     fun copiesOf(photo: Photo): Int =
         if (photo.isFavorite && folder != FAVORITES_FOLDER) favoriteWeight.coerceAtLeast(1) else 1
+
+    companion object {
+        /** Two portraits only fit side by side on a wide display. */
+        fun of(settings: SlideshowSettings, photos: List<Photo>, folder: String?, isWide: Boolean) = PlaylistInput(
+            photos = photos,
+            folder = folder,
+            shuffle = settings.shuffle,
+            pairPortraits = settings.pairPortraits && isWide,
+            favoriteWeight = settings.favoriteWeight,
+        )
+    }
 }
 
 /** Position in an endless sequence of slides. A shuffled round shows every photo at least once. */

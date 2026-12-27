@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.ui.pages
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,6 +40,8 @@ import java.time.LocalDateTime
 
 /** Events on the overview; the list of all of them is one tap away. */
 private const val SHOWN_EVENTS = 4
+private const val WIDE_BUTTON = 1.25f
+private const val NARROW_BUTTON = 0.75f
 
 /** What the overview tells. */
 class OverviewContent(
@@ -49,6 +52,7 @@ class OverviewContent(
     val days: SpecialDays,
     val hasPhotos: Boolean,
     val hasQuote: Boolean,
+    val hasNews: Boolean,
 )
 
 /** Time, weather and the next events on one page. Each tile opens the page with everything about it. */
@@ -57,18 +61,7 @@ fun OverviewPage(content: OverviewContent, colors: PageColors, actions: FrameAct
     PageLayout(
         colors = colors,
         onClose = actions::close,
-        buttons = { style ->
-            val modifier = Modifier.weight(1f)
-            if (content.hasPhotos) {
-                val open = { actions.open(FramePage.Photos) }
-                BigButton(stringResource(R.string.overview_photos), style, open, modifier, CoreR.drawable.ic_pictures)
-            }
-            if (content.hasQuote) {
-                val open = { actions.open(FramePage.Quote) }
-                BigButton(stringResource(CoreR.string.quotes_title), style, open, modifier, CoreR.drawable.ic_quote)
-            }
-            BigButton(stringResource(R.string.menu_more), style, { actions.open(FramePage.More) }, modifier)
-        },
+        buttons = { style -> OverviewButtons(content, style, actions) },
     ) { style ->
         val today = content.now.toLocalDate()
         val clock = @Composable { modifier: Modifier ->
@@ -91,6 +84,28 @@ fun OverviewPage(content: OverviewContent, colors: PageColors, actions: FrameAct
             EventTile(content.days, today, style, line.tile(style) { actions.open(FramePage.Agenda) })
         }
     }
+}
+
+/** With all buttons in one line, there is no room for symbols, and the longest word gets more than the shortest. */
+@Composable
+private fun RowScope.OverviewButtons(content: OverviewContent, style: PageStyle, actions: FrameActions) {
+    val hasSymbols = !(content.hasPhotos && content.hasQuote && content.hasNews)
+    val modifier = Modifier.weight(1f)
+    if (content.hasPhotos) {
+        val icon = CoreR.drawable.ic_pictures.takeIf { hasSymbols }
+        BigButton(stringResource(R.string.overview_photos), style, { actions.open(FramePage.Photos) }, modifier, icon)
+    }
+    if (content.hasNews) {
+        val icon = CoreR.drawable.ic_news.takeIf { hasSymbols }
+        val wide = Modifier.weight(if (hasSymbols) 1f else WIDE_BUTTON)
+        BigButton(stringResource(CoreR.string.news_title), style, { actions.open(FramePage.News()) }, wide, icon)
+    }
+    if (content.hasQuote) {
+        val icon = CoreR.drawable.ic_quote.takeIf { hasSymbols }
+        BigButton(stringResource(CoreR.string.quotes_title), style, { actions.open(FramePage.Quote) }, modifier, icon)
+    }
+    val narrow = Modifier.weight(if (hasSymbols) 1f else NARROW_BUTTON)
+    BigButton(stringResource(R.string.menu_more), style, { actions.open(FramePage.More) }, narrow)
 }
 
 @Composable

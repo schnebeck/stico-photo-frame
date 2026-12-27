@@ -8,12 +8,15 @@ package de.schnebeck.photoframe.ui.demo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.FAVORITES_FOLDER
 import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.common.rememberSpecialDays
 import de.schnebeck.photoframe.ui.day.DaySceneView
+import de.schnebeck.photoframe.ui.notes.NotesPage
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
 import de.schnebeck.photoframe.ui.overlay.rememberWeatherPlace
 import de.schnebeck.photoframe.ui.pages.AgendaPage
@@ -22,6 +25,7 @@ import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.InformationPage
 import de.schnebeck.photoframe.ui.pages.LocalPageMenu
 import de.schnebeck.photoframe.ui.pages.MorePage
+import de.schnebeck.photoframe.ui.pages.NewsPage
 import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.pages.PhotosContent
 import de.schnebeck.photoframe.ui.pages.PhotosPage
@@ -65,6 +69,14 @@ fun DemoCoverPage(moment: DemoMoment, isPlaying: Boolean, player: DemoPlayer) {
         is DemoCover.Weather -> WithMenu(cover.hasMenu) {
             WeatherPage(info.weather, hasPlace = true, rememberWeatherPlace()?.name, now, {}, cover.tab)
         }
+        is DemoCover.News -> WithMenu(isShown = false) {
+            NewsPage(info.news, now, colors, onClose = {}, cover.scope)
+        }
+        DemoCover.Notes -> {
+            val context = LocalContext.current
+            val notes = remember(context) { DemoInfo.notes(context) }
+            NotesPage(notes, now, colors, isAwake = true, onConfirm = {})
+        }
         DemoCover.Quote -> {
             val scene by player.scene.collectAsStateWithLifecycle()
             WithMenu(isShown = false) { DaySceneView(scene, onRepeat = {}, onClose = {}) }
@@ -80,7 +92,13 @@ fun DemoCoverPage(moment: DemoMoment, isPlaying: Boolean, player: DemoPlayer) {
             val content = PhotosContent(moment.slide, moment.previous, moment.next, isPlaying)
             PhotosPage(content, colors, NoActions, cover.isAsking)
         }
-        DemoCover.Folders -> MorePage(listOf(FAVORITES_FOLDER), FAVORITES_FOLDER, colors, NoActions)
+        DemoCover.Folders -> MorePage(
+            folders = listOf(FAVORITES_FOLDER),
+            activeFolder = FAVORITES_FOLDER,
+            hasNotes = false,
+            colors = colors,
+            actions = NoActions,
+        )
         is DemoCover.Night -> StandbyOverlay(StandbyState(isStandby = true, showsClock = cover.hasClock), onWake = {})
     }
 }

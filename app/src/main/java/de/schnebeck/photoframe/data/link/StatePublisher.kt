@@ -10,6 +10,7 @@ import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.FrameSources
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.notes.NoteBook
 import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.DavFolder
 import de.schnebeck.photoframe.link.FrameControl
@@ -37,6 +38,7 @@ class StatePublisher(
     clients: ClientStore,
     photos: PhotoRepository,
     facts: Flow<FrameFacts>,
+    notes: Flow<NoteBook>,
 ) {
     private val written = HashMap<String, String>()
 
@@ -46,11 +48,12 @@ class StatePublisher(
         settings.sources,
         clients.config,
         photos.photos,
-        facts,
-    ) { current, sources, config, list, device ->
+        combine(facts, notes, ::Pair),
+    ) { current, sources, config, list, (device, book) ->
         config.active.associate { client ->
             val state = stateFor(client, config, current, sources, list, device)
-            client.id to LinkJson.encode(FrameState.serializer(), state)
+            val document = state.copy(notes = book.statesFor(client.id))
+            client.id to LinkJson.encode(FrameState.serializer(), document)
         }
     }.distinctUntilChanged()
 

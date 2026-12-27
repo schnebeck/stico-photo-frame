@@ -25,9 +25,15 @@ import de.schnebeck.photoframe.ui.common.folderName
 private const val FOLDERS_PER_LINE = 3
 private const val FOLDERS_PER_NARROW_LINE = 2
 
-/** Choice of the folder and the way to the settings, one step away from the overview. */
+/** Choice of the folder and the way to notes and settings, one step away from the overview. */
 @Composable
-fun MorePage(folders: List<String>, activeFolder: String?, colors: PageColors, actions: FrameActions) {
+fun MorePage(
+    folders: List<String>,
+    activeFolder: String?,
+    hasNotes: Boolean,
+    colors: PageColors,
+    actions: FrameActions,
+) {
     PageLayout(
         colors = colors,
         onClose = actions::close,
@@ -35,6 +41,10 @@ fun MorePage(folders: List<String>, activeFolder: String?, colors: PageColors, a
             val modifier = Modifier.weight(1f)
             val open = { actions.open(FramePage.Overview) }
             BigButton(stringResource(CoreR.string.page_overview), style, open, modifier, CoreR.drawable.ic_calendar)
+            if (hasNotes) {
+                val openNotes = { actions.open(FramePage.KeptNotes) }
+                BigButton(stringResource(R.string.notes_kept), style, openNotes, modifier, CoreR.drawable.ic_note)
+            }
             val settings = stringResource(R.string.settings_title)
             BigButton(settings, style, actions::openSettings, modifier, CoreR.drawable.ic_settings)
         },

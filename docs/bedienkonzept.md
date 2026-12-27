@@ -25,9 +25,9 @@ unsichtbar sind und eine ruhige Hand verlangen.
 
 - Jede Seite hat unten rechts oder über die ganze Breite denselben messingfarbenen Knopf *Zurück zum
   Foto*. Kein anderer Knopf hat diese Farbe.
-- Jede Seite schließt sich ohne Berührung von selbst. Niemand kann den Rahmen in einem falschen Zustand
-  zurücklassen. Voreingestellt sind 45 Sekunden. Wetter und Listen bleiben nach einem Tippen doppelt so
-  lange, weil es dort mehr zu lesen gibt. Jede Berührung beginnt die Zeit von vorn.
+- Jede Seite außer einer ungelesenen Notiz schließt sich ohne Berührung von selbst. Niemand kann den Rahmen
+  in einem falschen Zustand zurücklassen. Voreingestellt sind 45 Sekunden. Wetter und Listen bleiben nach
+  einem Tippen doppelt so lange, weil es dort mehr zu lesen gibt. Jede Berührung beginnt die Zeit von vorn.
 - Ein Tipp neben einen Knopf bewirkt nichts. Ein Fehlgriff schließt also keine Seite.
 - In den ersten 450 Millisekunden nimmt eine Seite keine Berührung an. Ein zitternder oder doppelter
   Tipp löst so nicht aus, was gerade erst unter dem Finger erschienen ist.
@@ -75,8 +75,8 @@ still.
 
 ## Seiten zwischen den Fotos
 
-Überblick, Wetter und Spruch des Tages erscheinen ab und zu von selbst wie ein weiteres Bild. So erfährt
-auch jemand davon, der den Rahmen nie berührt.
+Überblick, Wetter, Nachrichten und Spruch des Tages erscheinen ab und zu von selbst wie ein weiteres Bild.
+So erfährt auch jemand davon, der den Rahmen nie berührt.
 
 - Die Seite ist ein Bild und hat keine Knöpfe. Zwischen Fotos wirken Knöpfe wie eine Aufforderung, etwas
   zu tun. Ihr Platz gehört dem Inhalt, der dadurch größer steht und quer durch das Zimmer lesbar ist.
@@ -115,12 +115,26 @@ Die Wetterseite beantwortet eine Frage nach der anderen.
 2. **Nächste Tage**: fünf Tage mit Wochentag, Himmel, Höchst- und Nachttemperatur und Regenrisiko.
 3. **Messwerte**: die Zahlen einer Wetterstation, für alle, die sie mögen.
 
+## Nachrichten
+
+Die Seite zeigt wenige Schlagzeilen in großer Schrift statt vieler in kleiner. Ein Bericht zum Weiterlesen
+gehört auf ein anderes Gerät, deshalb führt kein Tipp auf eine Meldung irgendwohin.
+
+- Deutschland, Welt und das Bundesland sind drei Knöpfe, die immer an derselben Stelle stehen. Der gewählte
+  ist dunkel.
+- *Politik* und *Menschen* stehen nebeneinander, im Hochformat untereinander, mit je zwei Meldungen.
+- Alle Meldungen eines Teils haben dieselbe Schriftgröße. Sie richtet sich nach dem Platz, damit keine
+  Schlagzeile abgeschnitten wird.
+- Unter jeder Meldung steht, von wann sie ist, unter allen die Quelle. Wer liest, kann beides einordnen.
+- Erscheint die Seite von selbst, zeigt sie jedes Mal den nächsten Teil.
+
 ## Überblick
 
 Der Überblick beantwortet drei Fragen: Wie spät ist es? Wie ist das Wetter? Wer hat Geburtstag? Jede
 Antwort ist ein Feld und führt beim Antippen zu ihrer großen Seite. Von Geburtstagen und Feiertagen
-stehen nur die nächsten vier da, die ganze Liste ist einen Tipp entfernt. Ordner und Einstellungen
-liegen hinter *Mehr …*, damit niemand sie versehentlich öffnet.
+stehen nur die nächsten vier da, die ganze Liste ist einen Tipp entfernt. Darunter führen Knöpfe zu Fotos,
+Nachrichten und Spruch des Tages. Ordner, gelesene Notizen und Einstellungen liegen hinter *Mehr …*, damit
+niemand sie versehentlich öffnet.
 
 ## Fotoansicht
 
@@ -151,6 +165,23 @@ Was jemand vom Handy aus zeigt, erscheint wie das nächste Bild der Diashow. Dan
 - Tagsüber weckt ein Auftrag den dunklen Rahmen, für fünf Minuten wie ein Tipp. Nachts bleibt er dunkel,
   damit im Schlafzimmer kein Licht angeht. Das Handy nennt die Uhrzeit, bis zu der er ruht.
 - Ein Auftrag zum Zeigen gilt fünf Minuten. Er überrascht niemanden Stunden später.
+
+## Notizen vom Handy
+
+Eine Notiz ist eine Nachricht an die Menschen vor dem Rahmen. Sie sieht aus wie ein gelber Klebezettel und
+bleibt wie dieser hängen, bis jemand sie abnimmt.
+
+- Die Notiz bleibt über alle Fotos hinweg stehen. Sie ist die einzige Seite, die sich nicht von selbst
+  schließt, denn sonst ginge sie an jemandem vorbei, der gerade nicht im Zimmer ist.
+- Ein Tipp irgendwo auf den Bildschirm bestätigt sie. Ein Satz am unteren Rand sagt das, ein Ziel zum Treffen
+  gibt es nicht.
+- In den ersten zwei Sekunden zählt kein Tipp. Wer gerade nach etwas anderem greift, bestätigt so nicht
+  ungelesen. Auch der Tipp, der den dunklen Rahmen weckt, bestätigt nichts.
+- Mehrere Notizen stehen untereinander, die älteste zuerst, jede mit Absender und Empfangszeit. Wird die
+  Schrift dafür zu klein, folgen die späteren auf einem weiteren Blatt. Bestätigt ist immer nur, was zu sehen
+  war; der Absender soll sich auf die Uhrzeit verlassen können.
+- Wer eine Notiz noch einmal lesen will, findet sie unter *Mehr …*. Dort bestätigt ein Tipp nichts.
+- Eine Seite, die jemand selbst geöffnet hat, bleibt offen. Die Notiz erscheint, sobald sie geschlossen ist.
 
 ## Quellen
 

@@ -13,6 +13,7 @@ import de.schnebeck.photoframe.data.info.InfoRepository
 import de.schnebeck.photoframe.data.link.ClientStore
 import de.schnebeck.photoframe.data.link.DisplayTarget
 import de.schnebeck.photoframe.data.link.RemoteDisplay
+import de.schnebeck.photoframe.data.notes.NoteRepository
 import de.schnebeck.photoframe.data.settings.PhotoMarkStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.SyncCoordinator
@@ -28,6 +29,7 @@ import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
 import de.schnebeck.photoframe.domain.slideshow.Slide
 import de.schnebeck.photoframe.ui.pages.OpenPage
 import kotlin.random.Random
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
@@ -55,6 +57,7 @@ class SlideshowViewModel(
     private val marks: PhotoMarkStore,
     clients: ClientStore,
     private val display: RemoteDisplay,
+    noteRepository: NoteRepository,
 ) : ViewModel(), DisplayTarget {
     private val kenBurns = KenBurnsPlanner()
     private val viewport = MutableStateFlow<Viewport?>(null)
@@ -100,6 +103,19 @@ class SlideshowViewModel(
         viewport.value?.let { loader.loadDayPicture(picture, it) }
     }
 
+    /** Time of one slide together with its transition. */
+    private val slideTime = settings.filterNotNull()
+        .map { it.slideshow.displaySeconds.seconds + it.slideshow.transitionMillis.milliseconds }
+        .distinctUntilChanged()
+
+    /** A photo that somebody has just sent to the display is not covered at once. */
+    val notes = NoteDesk(
+        viewModelScope,
+        noteRepository,
+        pages,
+        combine(wished, slideTime) { wish, time -> if (wish == null) Duration.ZERO else time },
+    )
+
     init {
         viewModelScope.launch {
             combine(
@@ -108,13 +124,7 @@ class SlideshowViewModel(
                 activeFolder,
                 viewport.filterNotNull(),
             ) { list, slideshow, folder, view ->
-                PlaylistInput(
-                    photos = list,
-                    folder = folder,
-                    shuffle = slideshow.shuffle,
-                    pairPortraits = slideshow.pairPortraits && view.isLandscape,
-                    favoriteWeight = slideshow.favoriteWeight,
-                )
+                PlaylistInput.of(slideshow, list, folder, view.isLandscape)
             }.distinctUntilChanged().collect { input -> playlist.update { it.with(input) } }
         }
         viewModelScope.launch { loadCurrentSlides() }
@@ -140,11 +150,14 @@ class SlideshowViewModel(
     }
 
     override fun showPhoto(photo: Photo) {
-        pages.close()
+        // In this order, because waiting notes would otherwise cover the photo at once
         wished.value = Slide(listOf(photo))
+        pages.close()
     }
 
     override suspend fun showPage(page: Interlude): Boolean = pages.openIfAvailable(page)
+
+    override fun onNote() = notes.onArrival()
 
     /** Only an open slideshow can fulfil the wishes of the clients. */
     fun onOpenChanged(isOpen: Boolean) {
@@ -200,14 +213,12 @@ class SlideshowViewModel(
     }
 
     private suspend fun advanceInTime() {
-        val timing = settings.filterNotNull()
-            .map { it.slideshow.displaySeconds.seconds + it.slideshow.transitionMillis.milliseconds }
-            .distinctUntilChanged()
         val shownId = shown.map { it?.slide?.id }.distinctUntilChanged()
         val isRunning = combine(isPlaying, isAwake, pages.page) { playing, awake, page ->
             playing && awake && page == null
         }
-        combine(shownId, timing, isRunning.distinctUntilChanged(), ::Triple).collectLatest { (id, duration, running) ->
+        val moments = combine(shownId, slideTime, isRunning.distinctUntilChanged(), ::Triple)
+        moments.collectLatest { (id, duration, running) ->
             mutableTimer.value = null
             while (id != null && running) {
                 mutableTimer.value = SlideTimer(SystemClock.uptimeMillis(), duration)

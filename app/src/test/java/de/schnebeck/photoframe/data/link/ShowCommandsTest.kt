@@ -37,7 +37,7 @@ class ShowCommandsTest {
     private val settings = mockk<SettingsRepository>()
     private val display = RemoteDisplay()
     private var time = LocalTime.NOON
-    private val commands = ShowCommands(clients, photos, settings, display) { time }
+    private val commands = ShowCommands(clients, photos, display, QuietHours(display, settings) { time })
     private val stored = MutableStateFlow(listOf(testPhoto("/Photos/a.jpg", "1.jpg")))
     private val overview = FrameCommand.ShowPage(Interlude.OVERVIEW)
     private val shown = mutableListOf<Any>()
@@ -50,6 +50,8 @@ class ShowCommandsTest {
             shown += page
             return page != Interlude.WEATHER
         }
+
+        override fun onNote() = Unit
     }
 
     @BeforeEach

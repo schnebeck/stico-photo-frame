@@ -53,7 +53,8 @@ class DemoTourTest {
         val covers = beats.mapNotNull { it.cover }
         assertEquals(WeatherTab.entries, covers.filterIsInstance<DemoCover.Weather>().map { it.tab })
         assertEquals(AgendaTab.entries, covers.filterIsInstance<DemoCover.Agenda>().map { it.tab })
-        assertTrue(covers.containsAll(listOf(DemoCover.Quote, DemoCover.Folders)))
+        assertTrue(covers.containsAll(listOf(DemoCover.Quote, DemoCover.Folders, DemoCover.Notes)))
+        assertTrue(covers.any { it is DemoCover.News })
         assertEquals(listOf(false, true), covers.filterIsInstance<DemoCover.Overview>().map { it.hasMenu })
         assertEquals(setOf(true, false), covers.filterIsInstance<DemoCover.Day>().map { it.isHoliday }.toSet())
         assertEquals(setOf(true, false), covers.filterIsInstance<DemoCover.Night>().map { it.hasClock }.toSet())

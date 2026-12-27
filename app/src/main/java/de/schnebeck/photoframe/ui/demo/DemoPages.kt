@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.ui.demo
 import androidx.annotation.StringRes
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.core.R as CoreR
+import de.schnebeck.photoframe.domain.info.NewsScope
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.InterludeSettings
@@ -34,8 +35,17 @@ class DemoPages(private val base: FrameSettings) {
             },
         ),
         DemoStep(
+            CoreR.string.news_title,
+            page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.HOME)),
+            page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.REGION)),
+        ),
+        DemoStep(
             CoreR.string.quotes_title,
             page(intervalText(Interlude.QUOTE), CoreR.string.interlude_quote_hint, DemoCover.Quote),
+        ),
+        DemoStep(
+            R.string.demo_notes,
+            page(DemoText(R.string.demo_notes_value), R.string.demo_notes_hint, DemoCover.Notes),
         ),
         DemoStep(
             R.string.demo_day,
@@ -148,7 +158,6 @@ class DemoPages(private val base: FrameSettings) {
     private fun timeOf(minute: Int): LocalTime = LocalTime.MIN.plusMinutes(minute.toLong())
 }
 
-/** The whole demo for a frame with the settings [base]. */
 /** The frame with the settings [base] as it is, then one step for each function and setting. */
 fun demoTour(occasion: DemoOccasion, base: FrameSettings, isLandscape: Boolean): DemoTour {
     val start = DemoBeat(

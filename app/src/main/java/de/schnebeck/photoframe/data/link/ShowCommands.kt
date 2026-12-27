@@ -6,13 +6,10 @@
 package de.schnebeck.photoframe.data.link
 
 import de.schnebeck.photoframe.data.db.PhotoRepository
-import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.domain.model.Photo
-import de.schnebeck.photoframe.domain.standby.StandbyPolicy
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
-import java.time.LocalTime
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -20,20 +17,16 @@ import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
-/**
- * Brings photos and pages to the display. By day this also wakes a dark frame; at night it stays
- * dark, because somebody may be sleeping beside it.
- */
+/** Brings photos and pages to the display. By day this also wakes a dark frame. */
 class ShowCommands(
     private val clients: ClientStore,
     private val photos: PhotoRepository,
-    private val settings: SettingsRepository,
     private val display: RemoteDisplay,
-    private val time: () -> LocalTime = LocalTime::now,
+    private val quiet: QuietHours,
 ) {
     /** The photo may have been sent a moment ago, so the frame waits until it has fetched it. */
     suspend fun showOwnPhoto(client: ClientRecord, name: String): Reply {
-        if (mustStayDark()) {
+        if (quiet.mustStayDark()) {
             return Reply(Outcome.ASLEEP)
         }
         val path = "${clients.current().photoFolder(client.id)}/$name"
@@ -56,7 +49,7 @@ class ShowCommands(
     }
 
     private suspend fun onDisplay(action: suspend (DisplayTarget) -> Boolean): Reply {
-        val isDark = mustStayDark()
+        val isDark = quiet.mustStayDark()
         return withContext(Dispatchers.Main) {
             val target = display.target
             when {
@@ -70,9 +63,6 @@ class ShowCommands(
             }
         }
     }
-
-    private suspend fun mustStayDark(): Boolean =
-        !display.isAwake && StandbyPolicy.isNight(settings.currentSettings().standby, time())
 
     private companion object {
         val ARRIVAL_TIME = 45.seconds

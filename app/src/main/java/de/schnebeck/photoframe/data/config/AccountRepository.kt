@@ -9,6 +9,7 @@ import de.schnebeck.photoframe.data.db.PhotoDatabase
 import de.schnebeck.photoframe.data.image.PhotoFiles
 import de.schnebeck.photoframe.data.info.InfoRepository
 import de.schnebeck.photoframe.data.link.ClientAccess
+import de.schnebeck.photoframe.data.notes.NoteRepository
 import de.schnebeck.photoframe.data.settings.PhotoMarkStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.WorkScheduler
@@ -25,6 +26,7 @@ class AccountRepository(
     private val files: PhotoFiles,
     private val marks: PhotoMarkStore,
     private val access: ClientAccess,
+    private val notes: NoteRepository,
 ) {
     /** Stores a tested configuration. Photos of another account are removed first. */
     suspend fun activate(config: FrameConfig) {
@@ -32,7 +34,7 @@ class AccountRepository(
         val isSameAccount = previous?.serverUrl == config.credentials.serverUrl &&
             previous.user == config.credentials.user
         if (!isSameAccount) {
-            access.forgetAll()
+            forgetClients()
             clearPhotos()
         }
         // A setup without a place keeps the one chosen in the settings
@@ -50,12 +52,17 @@ class AccountRepository(
     /** Removes the account and everything loaded with it from the device. */
     suspend fun disconnect() {
         scheduler.cancelAll()
-        access.forgetAll()
+        forgetClients()
         credentials.clear()
         settings.clearSources()
         clearPhotos()
         info.refresh(isForced = true)
         files.retainOnly(emptySet())
+    }
+
+    private suspend fun forgetClients() {
+        access.forgetAll()
+        notes.clear()
     }
 
     private suspend fun clearPhotos() {

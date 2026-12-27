@@ -16,6 +16,7 @@ import de.schnebeck.photoframe.link.DavListing
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.Invitation
 import de.schnebeck.photoframe.link.Outcome
+import de.schnebeck.photoframe.link.Reply
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -38,10 +39,23 @@ class CommandHandlerTest {
     private val shows = mockk<ShowCommands>()
     private val photoCommands = mockk<PhotoCommands>()
     private val scheduler = mockk<WorkScheduler>(relaxed = true)
-    private val handler = CommandHandler(clients, access, settings, scheduler, shows, photoCommands)
+    private val notes = mockk<NoteCommands>()
+    private val handler = CommandHandler(clients, access, settings, scheduler, shows, photoCommands, notes)
+    private val received = Instant.ofEpochSecond(1_000)
+
     @BeforeEach
     fun prepare() {
         coEvery { clients.current() } returns config
+    }
+
+    private suspend fun handle(client: ClientRecord, command: FrameCommand): Reply =
+        handler.handle(client, command, received)
+
+    @Test
+    fun `everybody can leave a note`() = runTest {
+        val note = FrameCommand.LeaveNote("c".repeat(16), "Text")
+        coEvery { notes.leave(participant, note, received) } returns Reply(Outcome.DONE)
+        assertEquals(Outcome.DONE, handle(participant, note).outcome)
     }
 
     @Test
@@ -58,7 +72,7 @@ class CommandHandlerTest {
             FrameCommand.Invite("Eve"),
         )
         for (command in forbidden) {
-            assertEquals(Outcome.NOT_ALLOWED, handler.handle(participant, command).outcome, command.toString())
+            assertEquals(Outcome.NOT_ALLOWED, handle(participant, command).outcome, command.toString())
         }
         coVerify(exactly = 0) { access.invite(any(), any(), any()) }
     }
@@ -68,11 +82,11 @@ class CommandHandlerTest {
         var sources = FrameSources(folders = listOf("/Photos"))
         val change = slot<(FrameSources) -> FrameSources>()
         coEvery { settings.updateSources(capture(change)) } answers { sources = change.captured(sources) }
-        assertEquals(Outcome.NOT_ALLOWED, handler.handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
-        assertEquals(Outcome.DONE, handler.handle(manager, FrameCommand.UseFolder("Summer/", true)).outcome)
-        assertEquals(Outcome.DONE, handler.handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
+        assertEquals(Outcome.NOT_ALLOWED, handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
+        assertEquals(Outcome.DONE, handle(manager, FrameCommand.UseFolder("Summer/", true)).outcome)
+        assertEquals(Outcome.DONE, handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
         assertEquals(listOf("/Summer"), sources.folders)
-        assertEquals(Outcome.NOT_ALLOWED, handler.handle(manager, FrameCommand.UseFolder("/../x", true)).outcome)
+        assertEquals(Outcome.NOT_ALLOWED, handle(manager, FrameCommand.UseFolder("/../x", true)).outcome)
         coVerify(exactly = 2) { scheduler.syncNow() }
     }
 
@@ -83,16 +97,16 @@ class CommandHandlerTest {
         val names = listOf("b" to true, "PhotoFrame" to true, "A" to true, "x.jpg" to false, ".trash" to true)
         coEvery { folder.list("/") } returns
             DavListing(names.map { (name, isFolder) -> DavItem(name, null, isFolder, null) }, Instant.now())
-        assertEquals(listOf("A", "b"), handler.handle(manager, FrameCommand.ListFolders("")).folders)
+        assertEquals(listOf("A", "b"), handle(manager, FrameCommand.ListFolders("")).folders)
     }
 
     @Test
     fun `a manager can only invite participants`() = runTest {
         val invitation = Invitation("https://a.example", "token1234", "password1234", "Frame")
         coEvery { access.invite("Eve", ClientRole.PARTICIPANT, manager.id) } returns invitation
-        val reply = handler.handle(manager, FrameCommand.Invite("  Eve\n"))
+        val reply = handle(manager, FrameCommand.Invite("  Eve\n"))
         assertEquals(invitation, Invitation.find(reply.invitation.orEmpty()))
-        assertEquals(Outcome.NOT_ALLOWED, handler.handle(manager, FrameCommand.Invite(" ")).outcome)
+        assertEquals(Outcome.NOT_ALLOWED, handle(manager, FrameCommand.Invite(" ")).outcome)
     }
 
     @Test

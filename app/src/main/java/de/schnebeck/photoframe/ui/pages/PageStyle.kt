@@ -76,6 +76,9 @@ class PageStyle(
     val hugeIcon: Dp = 190.dp * scale
     val smallIcon: Dp = 36.dp * scale
     val chosenBorder: Dp = 6.dp * scale
+
+    /** Margin of a note, and the size of its folded corner. */
+    val slipPadding: Dp = 22.dp * scale
     val listRow: Dp = 62.dp * scale
     val shape = RoundedCornerShape(18.dp * scale)
     val leafShape = RoundedCornerShape(8.dp * scale)
@@ -92,6 +95,13 @@ class PageStyle(
     val clock = text(104f, FontWeight.Medium)
     val sky = text(84f, FontWeight.Medium)
     val leafDay = text(230f, FontWeight.Bold)
+
+    /** Letters of the headlines and of the notes from large to small; the first ones that fit are used. */
+    val headlines = listOf(46f, 42f, 38f, 34f, 30f, 27f, 24f).map { text(it, FontWeight.Bold) }
+    val notes = listOf(80f, 68f, 58f, 50f, 42f, 36f, 30f, 26f, 22f).map { text(it, FontWeight.Medium) }
+
+    /** Easy to read from an armchair. Notes that need smaller letters beside others move to the next page. */
+    val comfortableNote = text(42f, FontWeight.Medium)
 
     /** The fewer events a day has, the larger they stand. */
     fun event(count: Int): TextStyle = when {

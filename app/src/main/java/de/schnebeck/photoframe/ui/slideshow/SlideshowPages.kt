@@ -12,7 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.day.DaySceneView
+import de.schnebeck.photoframe.ui.notes.KeptNotesPage
+import de.schnebeck.photoframe.ui.notes.NotesPage
 import de.schnebeck.photoframe.ui.pages.FrameActions
 import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.FramePageLayer
@@ -30,6 +33,7 @@ fun SlideshowPages(
     open: OpenPage?,
     viewModel: SlideshowViewModel,
     settings: FrameSettings,
+    isAwake: Boolean,
     onOpenSettings: () -> Unit,
 ) {
     val colors = PageColors.of(settings.appearance.paper)
@@ -41,7 +45,16 @@ fun SlideshowPages(
             FramePage.More -> {
                 val folders by viewModel.folders.collectAsStateWithLifecycle()
                 val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
-                MorePage(folders, activeFolder, colors, actions)
+                val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
+                MorePage(folders, activeFolder, hasNotes = kept.isNotEmpty(), colors, actions)
+            }
+            FramePage.Notes -> {
+                val unread by viewModel.notes.unread.collectAsStateWithLifecycle()
+                NotesPage(unread, rememberCurrentMinute(), colors, isAwake, viewModel.notes::confirm)
+            }
+            FramePage.KeptNotes -> {
+                val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
+                KeptNotesPage(kept, rememberCurrentMinute(), colors, actions::close)
             }
             FramePage.Quote -> {
                 val scene by viewModel.pages.scene.collectAsStateWithLifecycle()

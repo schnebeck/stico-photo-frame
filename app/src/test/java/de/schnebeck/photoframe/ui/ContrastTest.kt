@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.ui
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import de.schnebeck.photoframe.domain.model.CalendarPaper
+import de.schnebeck.photoframe.ui.notes.SlipColors
 import de.schnebeck.photoframe.ui.overlay.Ink
 import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.theme.FrameColors
@@ -25,6 +26,12 @@ class ContrastTest {
             assertReadable("red $index", colors.red, listOf(colors.ground))
         }
         assertReadable("way back", FrameColors.OnBrass, listOf(FrameColors.Brass))
+    }
+
+    @Test
+    fun `notes are readable`() {
+        assertReadable("text", SlipColors.Text, listOf(SlipColors.Paper))
+        assertReadable("time", SlipColors.Muted, listOf(SlipColors.Paper))
     }
 
     @Test

@@ -5,8 +5,11 @@
 
 package de.schnebeck.photoframe.ui.pages
 
+import kotlin.time.Duration.Companion.seconds
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -43,5 +46,15 @@ class PageTouchesTest {
         assertTrue(OpenPage(FramePage.Overview).startsWithMenu)
         assertFalse(OpenPage(FramePage.Overview, isAutomatic = true).startsWithMenu)
         assertFalse(OpenPage(FramePage.Quote).startsWithMenu)
+    }
+
+    @Test
+    fun `notes have neither an end nor a menu that goes away`() {
+        val notes = OpenPage(FramePage.Notes)
+        assertNull(notes.openTime(20.seconds, isTouched = true))
+        assertNull(notes.menuTime)
+        assertNotNull(OpenPage(FramePage.Quote).menuTime)
+        assertEquals(20.seconds, OpenPage(FramePage.News(), isAutomatic = true).openTime(20.seconds, isTouched = false))
+        assertEquals(60.seconds, OpenPage(FramePage.News()).openTime(20.seconds, isTouched = false))
     }
 }

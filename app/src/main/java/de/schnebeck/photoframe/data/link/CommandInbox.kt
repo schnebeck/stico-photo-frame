@@ -20,7 +20,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.toJavaDuration
 
 /** Reads the commands of a client, has them carried out and leaves the replies. */
-class CommandInbox(private val handle: suspend (ClientRecord, FrameCommand) -> Reply) {
+class CommandInbox(private val handle: suspend (ClientRecord, FrameCommand, receivedAt: Instant) -> Reply) {
     /** Handles the waiting commands in their order. What is left over changes the folder and comes next time. */
     suspend fun empty(folder: DavFolder, client: ClientRecord) {
         val path = LinkLayout.clientFolder(client.id)
@@ -52,7 +52,7 @@ class CommandInbox(private val handle: suspend (ClientRecord, FrameCommand) -> R
             return Reply(Outcome.EXPIRED)
         }
         return try {
-            handle(client, command)
+            handle(client, command, item.modified ?: now)
         } catch (e: IOException) {
             Log.w(TAG, "A command has failed: ${e.javaClass.simpleName}")
             Reply(Outcome.FAILED)

@@ -6,11 +6,17 @@
 package de.schnebeck.photoframe.ui.slideshow
 
 import de.schnebeck.photoframe.data.info.FrameInfo
+import de.schnebeck.photoframe.domain.info.Headline
+import de.schnebeck.photoframe.domain.info.NewsGroup
+import de.schnebeck.photoframe.domain.info.NewsReport
+import de.schnebeck.photoframe.domain.info.NewsScope
+import de.schnebeck.photoframe.domain.info.NewsTopic
 import de.schnebeck.photoframe.domain.info.Quote
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.InterludeSettings
 import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.OpenPage
+import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -20,6 +26,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNotSame
@@ -31,8 +38,8 @@ import org.junit.jupiter.api.Test
 class PageDirectorTest {
     private val pageSeconds = InterludeSettings().pageSeconds
 
-    private fun TestScope.director(scope: CoroutineScope = backgroundScope): PageDirector {
-        val info = FrameInfo(quotes = listOf(Quote("Slow and steady.", "Someone")))
+    private fun TestScope.director(scope: CoroutineScope = backgroundScope, news: NewsReport? = null): PageDirector {
+        val info = FrameInfo(quotes = listOf(Quote("Slow and steady.", "Someone")), news = news)
         return PageDirector(scope, flowOf(info), { InterludeSettings() }, { currentTime }) { null }
     }
 
@@ -43,6 +50,21 @@ class PageDirectorTest {
         assertFalse(director.page.value!!.startsWithMenu)
         // Without a report there is nothing to show
         assertFalse(director.openIfAvailable(Interlude.WEATHER))
+    }
+
+    @Test
+    fun `the news show another part each time`() = runTest {
+        val now = Instant.now()
+        val groups = listOf(NewsScope.HOME, NewsScope.REGION).map { scope ->
+            NewsGroup(scope, NewsTopic.POLITICS, listOf(Headline("Text", now.epochSecond, "Source")))
+        }
+        val director = director(news = NewsReport(groups, state = null, fetchedAt = now))
+        val shown = List(3) {
+            assertTrue(director.openIfAvailable(Interlude.NEWS))
+            director.page.value?.page
+        }
+        assertEquals(listOf(NewsScope.HOME, NewsScope.REGION, NewsScope.HOME).map(FramePage::News), shown)
+        assertFalse(director().openIfAvailable(Interlude.NEWS))
     }
 
     @Test

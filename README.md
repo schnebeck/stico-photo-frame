@@ -12,12 +12,14 @@ Rahmen und bedienen ihn aus der Ferne. Alles läuft über die eigene Nextcloud, 
 - Überblenden, über Schwarz oder sanftes Schieben, langsamer Zoom, Hochkantbilder als Paar
 - Aussehen wie ein Fotokalender: Uhr, Wetter, Kalender, Geburtstage und Feiertage neben oder unter dem
   Foto
-- Überblick, Wetter und Spruch des Tages erscheinen ab und zu als eigenes Bild zwischen den Fotos
+- Überblick, Wetter, Nachrichten und Spruch des Tages erscheinen ab und zu als eigenes Bild zwischen den
+  Fotos
 - Große Seiten auf Tippen für Wetter, einzelne Tage, Geburtstage und Feiertage, lesbar und bedienbar
   auch im hohen Alter
 - Blättern mit Vorschau, Lieblingsfotos mit Herz, einzelne Fotos ausblenden
 - Konto und Einstellungen per QR-Code auf ein anderes Gerät übertragen
 - Fotos vom Handy schicken, Fotos und Seiten aus der Ferne zeigen
+- Notizen vom Handy, die auf dem Rahmen bleiben, bis jemand sie mit einem Tipp bestätigt
 - Lieblingsfotos, ausgeblendete und gelöschte Fotos, Ordner und Einstellungen vom Handy aus verwalten
 - Vorführung aller Funktionen und Einstellungen mit gemalten Beispielbildern
 - Ein und Aus nach Zeitplan oder Raumlicht, nachts auf Wunsch mit schwacher Uhr oder mit ganz
@@ -70,7 +72,7 @@ eingestellt.
 | --- | --- |
 | `url` | Adresse der Nextcloud, immer mit `https`. Ein eigenes Zertifikat muss in Android installiert sein. |
 | `folders` | Ordner mit JPEG-, PNG- oder WebP-Bildern. Unterordner zählen nicht mit und werden einzeln angegeben. |
-| `weather` | Name des Ortes für Wetter und Feiertage. Bei gleichnamigen Orten gilt der erste Treffer, in den Einstellungen lässt sich ein anderer wählen. |
+| `weather` | Name des Ortes für Wetter, Feiertage und regionale Nachrichten. Bei gleichnamigen Orten gilt der erste Treffer, in den Einstellungen lässt sich ein anderer wählen. |
 | `birthdayIcsUrl` | Anderer Kalender als ICS-Datei. Ohne diese Angabe gilt der Geburtstagskalender der Nextcloud. |
 | `quotesPath` | Eigene Sprüche: Textdatei mit einem Spruch pro Zeile, als Pfad in der Nextcloud oder als https-Adresse. Ohne diese Angabe kommt der Spruch von zitat-service.de. |
 
@@ -100,7 +102,8 @@ Ordner führt.
 | Das darf | Teilnehmer | Verwalter |
 | --- | --- | --- |
 | Fotos schicken und die eigenen wieder löschen | ja | ja |
-| eigene Fotos, Überblick, Wetter oder Spruch sofort zeigen | ja | ja |
+| eigene Fotos, Überblick, Wetter, Nachrichten oder Spruch sofort zeigen | ja | ja |
+| Notizen schreiben und sehen, wann die eigenen gelesen wurden | ja | ja |
 | alle Fotos des Rahmens sehen und zeigen | | ja |
 | Lieblingsfotos verwalten, Fotos ausblenden und wieder zeigen | | ja |
 | Fotos der Teilnehmer löschen und aus dem Papierkorb zurückholen | | ja |
@@ -129,18 +132,34 @@ Ausschließen geht nur am Rahmen, damit ein gestohlenes Handy nicht seinerseits 
 Wie man Fotos schickt und verwaltet, beschreibt die README des Rahmen-Begleiters (Projekt
 `photo-frame-companion`). Aus dem Ordner eines Teilnehmers übernimmt der Rahmen die 500 neuesten Fotos.
 
+### Notizen vom Handy
+
+Eine Notiz hat höchstens 300 Zeichen in höchstens zehn Zeilen. Sie erscheint auf dem Rahmen wie ein gelber
+Zettel mit Absender und Empfangszeit und bleibt stehen, bis jemand auf den Bildschirm tippt. Der Absender
+sieht im Rahmen-Begleiter, wann das war.
+
+- Mehrere Notizen stehen untereinander, die älteste oben. Passen nicht alle auf den Bildschirm, folgen die
+  späteren nach dem Bestätigen der ersten. Ein Tipp bestätigt nur, was gerade zu sehen ist.
+- In den ersten zwei Sekunden zählt ein Tipp nicht. So bestätigt niemand eine Notiz, die gerade erst
+  erschienen ist.
+- Gelesene Notizen liegen unter *Überblick → Mehr … → Notizen*, je Teilnehmer die letzten 20.
+- Von einem Teilnehmer nimmt der Rahmen höchstens zehn ungelesene Notizen an.
+- Die Notizen liegen auf dem Gerät und überstehen einen Neustart. Wird ein Teilnehmer ausgeschlossen,
+  verschwinden auch seine Notizen.
+
 ### Wie schnell der Rahmen reagiert
 
 Der Rahmen hält eine Verbindung zu Client Push offen und wird benachrichtigt, sobald etwas ankommt. Er
 reagiert in ein bis zwei Sekunden. Zur Sicherheit sieht er außerdem einmal in der Stunde selbst nach.
 
-Fehlt Client Push, kommen Fotos erst mit dem nächsten Abgleich an, voreingestellt alle 30 Minuten, und
-sofort zeigen geht nicht. Beide Apps weisen darauf hin. Nach der Installation merkt es der Rahmen
+Fehlt Client Push, kommen Fotos und Notizen erst mit dem nächsten Abgleich an, voreingestellt alle 30
+Minuten, und sofort zeigen geht nicht. Beide Apps weisen darauf hin. Nach der Installation merkt es der Rahmen
 innerhalb von fünf Minuten.
 
 Tagsüber weckt ein Auftrag auch einen dunklen Rahmen, für fünf Minuten wie ein Tipp. Nachts bleibt er
 dunkel, und das Handy meldet, bis wann er ruht. Als Nacht gilt die Zeit außerhalb des Zeitplans, ohne
-Zeitplan 22:30 bis 7:00 Uhr. Was nachts geschickt wird, läuft am Morgen in der Diashow.
+Zeitplan 22:30 bis 7:00 Uhr. Was nachts geschickt wird, läuft am Morgen in der Diashow, und Notizen stehen
+dann auf dem Bildschirm.
 
 ### Was in der Nextcloud liegt
 
@@ -204,6 +223,7 @@ Bildschirm. Erst ein Tipp blendet die Knöpfe ein:
 | --- | --- | --- |
 | Überblick | 10 Minuten | Uhrzeit, Datum, Wetter und die nächsten Geburtstage und Feiertage |
 | Wetter | 15 Minuten | die Wetterseite, solange ein aktueller Bericht vorliegt |
+| Nachrichten | 20 Minuten | Schlagzeilen, abwechselnd aus Deutschland, der Welt und dem Bundesland |
 | Spruch des Tages | 60 Minuten | der Spruch, Wort für Wort auf dem Bild des Tages |
 
 Eine Seite bleibt 45 Sekunden. Dazwischen laufen immer mindestens zwei Fotos. Abstände und
@@ -212,6 +232,31 @@ selbst.
 
 Der fertige Spruch bleibt sechs Sekunden stehen und blendet aus. Danach ist das Bild mindestens zehn
 Sekunden frei zu sehen.
+
+### Nachrichten
+
+Die Nachrichten haben drei Teile, zwischen denen man auf der Seite wechselt:
+
+| Teil | Inhalt | Quelle |
+| --- | --- | --- |
+| Deutschland | je zwei Schlagzeilen aus der Politik und über bekannte Menschen | tagesschau.de, spiegel.de |
+| Welt | dasselbe aus dem Ausland | tagesschau.de, spiegel.de |
+| Bundesland | bis zu vier Meldungen aus dem Bundesland des gewählten Ortes | tagesschau.de |
+
+- Die Reihenfolge der Redaktionen entscheidet, was oben steht. Politik und Bundesland zeigen Meldungen der
+  letzten 36 Stunden, die Meldungen über Menschen sind höchstens vier Tage alt.
+- Fragen, Quiz, Podcasts, Liveblogs und Werbung lässt der Rahmen aus. Sie ergeben nur einen Sinn, wenn man
+  weiterlesen kann.
+- Ob eine Meldung über einen Menschen nach Deutschland oder in die Welt gehört, entscheidet die
+  Kurzbeschreibung dieser Person in der deutschen Wikipedia.
+- Der Rahmen fragt etwa einmal in der Stunde nach. Ist der Bericht älter als sechs Stunden, entfällt die
+  Seite, bis es einen frischen gibt.
+- Die Schlagzeilen sind immer deutsch. Ohne Ort in Deutschland fehlt der dritte Teil.
+
+Unter *Einstellungen → Diashow* lassen sich die Nachrichten ganz abschalten. Der Rahmen ruft sie dann auch
+nicht ab. Die Schlagzeilen gehören den Redaktionen. Die Tagesschau erlaubt die private, nicht kommerzielle
+Nutzung ihrer Feeds, eine Veröffentlichung nicht. Wer den Rahmen öffentlich aufstellt, schaltet die
+Nachrichten ab oder klärt das mit den Redaktionen.
 
 ## Lieblingsfotos und ausgeblendete Fotos
 
@@ -238,8 +283,10 @@ Es gibt eine Regel: antippen, was man größer sehen will.
 | das Wetter | die Wetterseite |
 | das nächste Ereignis | das Kalenderblatt seines Tages |
 
-Vom Überblick führt jedes Feld zu seiner großen Seite. Ordner und Einstellungen liegen dort hinter
-*Mehr …*. Jede Seite hat unten den Knopf *Zurück zum Foto* und schließt sich ohne Berührung von selbst.
+Vom Überblick führt jedes Feld zu seiner großen Seite. Knöpfe öffnen die Fotoansicht, die Nachrichten und
+den Spruch des Tages. Ordner, gelesene Notizen und Einstellungen liegen dort hinter *Mehr …*. Jede Seite hat
+unten den Knopf *Zurück zum Foto* und schließt sich ohne Berührung von selbst. Nur eine ungelesene Notiz
+bleibt stehen, bis jemand auf den Bildschirm tippt.
 
 Unter dem Foto wächst eine feine Linie, bis das nächste Foto kommt. Ist die Diashow angehalten, fehlt die
 Linie und das Foto steht still.
@@ -275,8 +322,8 @@ Der Rahmen erscheint dabei etwas kleiner. Die Leiste darunter nennt die Einstell
 ist, und kennzeichnet den Wert, der auf diesem Gerät gilt. Die Knöpfe der Leiste führen einen Schritt vor
 oder zurück, halten die Vorführung an oder beenden sie. Nach dem letzten Schritt beginnt sie von vorn.
 
-Fotos, Wetter, Geburtstage und Feiertage der Vorführung sind erfunden. Die Bilder malt die App selbst und
-löscht sie am Ende wieder. Einstellungen, Herzen und ausgeblendete Fotos bleiben unverändert.
+Fotos, Wetter, Nachrichten, Notizen, Geburtstage und Feiertage der Vorführung sind erfunden. Die Bilder
+malt die App selbst und löscht sie am Ende wieder. Einstellungen, Herzen und ausgeblendete Fotos bleiben unverändert.
 
 ## Im Vordergrund bleiben
 
@@ -304,8 +351,9 @@ Die Zugangsdaten liegen verschlüsselt auf dem Gerät, der Schlüssel im Schlüs
 Von Sicherungen sind sie ausgenommen, ebenso die Fotos. Das App-Passwort geht nur an die
 eingerichtete Nextcloud, nie an andere Adressen für Kalender oder Sprüche.
 
-Ohne Anmeldung und ohne Schlüssel fragt der Rahmen diese Dienste. Ohne gewählten Ort entfallen Wetter
-und Feiertage, ohne den Spruch des Tages die beiden letzten Dienste:
+Ohne Anmeldung und ohne Schlüssel fragt der Rahmen diese Dienste. Ohne gewählten Ort entfallen Wetter,
+Feiertage und regionale Meldungen. Zitat-Service und Wikimedia Commons fragt er nur für den Spruch des Tages,
+Tagesschau, SPIEGEL und Wikipedia nur für die Nachrichten:
 
 | Dienst | Zweck | Was er erfährt |
 | --- | --- | --- |
@@ -314,6 +362,9 @@ und Feiertage, ohne den Spruch des Tages die beiden letzten Dienste:
 | [OpenHolidays](https://www.openholidaysapi.org/) | Feiertage | Land, Region, Sprache |
 | [zitat-service.de](https://www.zitat-service.de/) | Spruch des Tages | Sprache |
 | [Wikimedia Commons](https://commons.wikimedia.org/) | Bild des Tages | Sprache |
+| [tagesschau.de](https://www.tagesschau.de/) | Politik und regionale Meldungen | Bundesland |
+| [spiegel.de](https://www.spiegel.de/) | Meldungen über bekannte Menschen | nichts |
+| [Wikipedia](https://de.wikipedia.org/) | Herkunft der Menschen in den Schlagzeilen | Namen aus den Schlagzeilen |
 
 ## Bauen
 
@@ -347,10 +398,10 @@ eigener Schlüssel in `app/build.gradle.kts`.
 
 | Paket | Inhalt |
 | --- | --- |
-| `domain` | Regeln ohne Android: Reihenfolge, Bildverbesserung, besondere Tage, Wetterabschnitte, Zeitplan, Lichtsensor |
-| `data` | Abgleich, Teilnehmer und ihre Aufträge, Bilddaten, Datenbank, Einstellungen, Wetter, Kalender, Feiertage, Sprüche, Bild des Tages |
+| `domain` | Regeln ohne Android: Reihenfolge, Bildverbesserung, besondere Tage, Wetterabschnitte, Auswahl der Schlagzeilen, Notizen, Zeitplan, Lichtsensor |
+| `data` | Abgleich, Teilnehmer und ihre Aufträge, Bilddaten, Datenbank, Einstellungen, Wetter, Kalender, Feiertage, Nachrichten, Notizen, Sprüche, Bild des Tages |
 | `system` | Fenster, Vordergrund, Sperre, Lichtsensor, Nachtruhe, Start nach dem Einschalten und am Morgen |
-| `ui` | Diashow, Fotokalender, Einblendungen, Seiten auf Tippen, Tagesspruch, Ruhezustand, Vorführung, Einrichtung, Einstellungen |
+| `ui` | Diashow, Fotokalender, Einblendungen, Seiten auf Tippen, Notizen, Tagesspruch, Ruhezustand, Vorführung, Einrichtung, Einstellungen |
 
 ## Lizenz
 

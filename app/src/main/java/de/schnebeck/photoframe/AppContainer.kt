@@ -17,8 +17,11 @@ import de.schnebeck.photoframe.data.image.ImageLoaders
 import de.schnebeck.photoframe.data.image.ImageProcessor
 import de.schnebeck.photoframe.data.image.PhotoFiles
 import de.schnebeck.photoframe.data.info.BirthdaySource
+import de.schnebeck.photoframe.data.info.FeedParser
 import de.schnebeck.photoframe.data.info.HolidaySource
 import de.schnebeck.photoframe.data.info.InfoRepository
+import de.schnebeck.photoframe.data.info.NewsSource
+import de.schnebeck.photoframe.data.info.PeopleFinder
 import de.schnebeck.photoframe.data.info.PlaceFinder
 import de.schnebeck.photoframe.data.info.PlaceResolver
 import de.schnebeck.photoframe.data.info.RegionFinder
@@ -30,10 +33,12 @@ import de.schnebeck.photoframe.data.link.CommandHandler
 import de.schnebeck.photoframe.data.link.CommandInbox
 import de.schnebeck.photoframe.data.link.FrameFacts
 import de.schnebeck.photoframe.data.link.LinkService
+import de.schnebeck.photoframe.data.link.NoteCommands
 import de.schnebeck.photoframe.data.link.PhotoBin
 import de.schnebeck.photoframe.data.link.PhotoCommands
 import de.schnebeck.photoframe.data.link.PushAlarm
 import de.schnebeck.photoframe.data.link.PushConnection
+import de.schnebeck.photoframe.data.link.QuietHours
 import de.schnebeck.photoframe.data.link.RemoteDisplay
 import de.schnebeck.photoframe.data.link.ShareApi
 import de.schnebeck.photoframe.data.link.ShowCommands
@@ -41,6 +46,7 @@ import de.schnebeck.photoframe.data.link.StatePublisher
 import de.schnebeck.photoframe.data.metadata.XmpCaptionParser
 import de.schnebeck.photoframe.data.net.HttpClients
 import de.schnebeck.photoframe.data.net.SourceFetcher
+import de.schnebeck.photoframe.data.notes.NoteRepository
 import de.schnebeck.photoframe.data.settings.PhotoMarkStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.PhotoImporter
@@ -93,12 +99,15 @@ class AppContainer(context: Context) {
     val marks by lazy { PhotoMarkStore(appContext.settingsStore) }
     val clients by lazy { ClientStore(appContext.settingsStore) }
     val access by lazy { ClientAccess(http, propfindParser, ShareApi(http), clients, credentials::current) }
+    val notes by lazy { NoteRepository(appContext.settingsStore, clients) }
     val remoteDisplay = RemoteDisplay()
+    private val quietHours by lazy { QuietHours(remoteDisplay, settings) }
     private val commandHandler by lazy {
         CommandHandler(
             clients, access, settings, scheduler,
-            ShowCommands(clients, photos, settings, remoteDisplay),
+            ShowCommands(clients, photos, remoteDisplay, quietHours),
             PhotoCommands(photos, marks, PhotoBin(access, clients, photos), scheduler),
+            NoteCommands(notes, remoteDisplay, quietHours),
         )
     }
     val pushAlarm by lazy { PushAlarm(PushConnection(http)) }
@@ -111,14 +120,14 @@ class AppContainer(context: Context) {
         LinkService(
             credentials, clients, access, settings, sync, photos,
             CommandInbox(commandHandler::handle),
-            StatePublisher(settings, clients, photos, facts),
+            StatePublisher(settings, clients, photos, facts, notes.book),
             CatalogPublisher(photoFiles),
             pushAlarm,
         )
     }
     val connectionTester by lazy { ConnectionTester(webDav) }
     val account by lazy {
-        AccountRepository(credentials, settings, database, scheduler, info, photoFiles, marks, access)
+        AccountRepository(credentials, settings, database, scheduler, info, photoFiles, marks, access, notes)
     }
     private val fetcher by lazy { SourceFetcher(http) }
     val placeFinder by lazy { PlaceFinder(fetcher) }
@@ -133,6 +142,7 @@ class AppContainer(context: Context) {
             weatherSource = WeatherSource(fetcher, placeResolver),
             birthdaySource = BirthdaySource(fetcher, webDav),
             holidaySource = HolidaySource(fetcher, placeResolver, RegionFinder(fetcher)),
+            newsSource = NewsSource(fetcher, FeedParser { Xml.newPullParser() }, PeopleFinder(fetcher)),
         )
     }
     val lightSensor by lazy { LightSensor(appContext) }

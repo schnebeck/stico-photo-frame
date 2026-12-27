@@ -38,7 +38,12 @@ class InterludePlannerTest {
 
     @Test
     fun `there are always photos between two pages`() {
-        val shortest = InterludeSettings(overviewMinutes = 5, weatherMinutes = 5, quoteMinutes = 5)
+        val shortest = InterludeSettings(
+            overviewMinutes = 5,
+            weatherMinutes = 5,
+            newsMinutes = 5,
+            quoteMinutes = 5,
+        )
         val pages = run(photos = 200, shortest)
         assertFalse(pages.zipWithNext().any { (first, second) -> first != null && second != null })
         assertTrue(pages.filterNotNull().toSet() == all)
@@ -49,8 +54,10 @@ class InterludePlannerTest {
         val settings = InterludeSettings(
             overviewMinutes = InterludeSettings.ON_REQUEST,
             weatherMinutes = 5,
+            newsMinutes = 5,
             quoteMinutes = 5,
             hasQuote = false,
+            hasNews = false,
         )
         assertEquals(setOf(Interlude.WEATHER), run(photos = 100, settings).filterNotNull().toSet())
         assertTrue(run(photos = 100, settings, available = setOf(Interlude.OVERVIEW)).all { it == null })

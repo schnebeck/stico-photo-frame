@@ -5,6 +5,7 @@
 
 package de.schnebeck.photoframe.ui.pages
 
+import de.schnebeck.photoframe.domain.info.NewsScope
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.Photo
 import java.time.LocalDate
@@ -32,6 +33,14 @@ sealed class FramePage(
     /** Folders and settings. */
     data object More : FramePage()
 
+    data class News(val first: NewsScope = NewsScope.HOME) : FramePage(patience = 3, interlude = Interlude.NEWS)
+
+    /** Notes nobody has confirmed yet. */
+    data object Notes : FramePage()
+
+    /** Notes somebody has already confirmed. */
+    data object KeptNotes : FramePage(patience = 2)
+
     /** Quote and picture of the day; the page ends together with its scene. */
     data object Quote : FramePage(interlude = Interlude.QUOTE)
 }
@@ -49,12 +58,16 @@ class OpenPage(
     val fadeMillis: Int
         get() = if (isAutomatic) AUTOMATIC_FADE_MILLIS else FADE_MILLIS
 
-    /** Time until the page closes, or null if it closes with its scene. */
+    /** Time until the page closes, or null if it closes with its scene or with a confirmation. */
     fun openTime(base: Duration, isTouched: Boolean): Duration? = when {
-        page == FramePage.Quote -> null
+        page == FramePage.Quote || page == FramePage.Notes -> null
         isAutomatic && !isTouched -> base
         else -> base * page.patience
     }
+
+    /** Time without a touch after which the buttons go away again, or null if they stay with the page. */
+    val menuTime: Duration?
+        get() = MENU_TIME.takeIf { page == FramePage.Quote }
 
     companion object {
         const val AUTOMATIC_FADE_MILLIS = 1_500

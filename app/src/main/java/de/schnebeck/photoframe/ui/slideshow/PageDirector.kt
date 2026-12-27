@@ -45,6 +45,7 @@ class PageDirector(
     private val scenes = DayScenePlayer()
     private var sceneJob: Job? = null
     private var touchedAtMillis: Long? = null
+    private var newsCount = 0
     private val mutablePage = MutableStateFlow<OpenPage?>(null)
 
     val page: StateFlow<OpenPage?> = mutablePage.asStateFlow()
@@ -84,13 +85,24 @@ class PageDirector(
     private suspend fun openAsPicture(kind: Interlude): Boolean = when (kind) {
         Interlude.OVERVIEW -> show(OpenPage(FramePage.Overview, isAutomatic = true))
         Interlude.WEATHER -> show(OpenPage(FramePage.Weather, isAutomatic = true))
+        Interlude.NEWS -> openNews()
         Interlude.QUOTE -> openQuote(isAutomatic = true)
+    }
+
+    /** Each time another part of the news, because all of it at once would be too much to read. */
+    private suspend fun openNews(): Boolean {
+        val scopes = info.first().news?.scopes(Instant.now()).orEmpty()
+        if (scopes.isEmpty()) {
+            return false
+        }
+        return show(OpenPage(FramePage.News(scopes[newsCount++ % scopes.size]), isAutomatic = true))
     }
 
     /** A page without content would only take the place of a photo. */
     private fun availableIn(info: FrameInfo): Set<Interlude> = setOfNotNull(
         Interlude.OVERVIEW,
         Interlude.WEATHER.takeIf { info.weather?.isCurrent(Instant.now()) == true },
+        Interlude.NEWS.takeIf { info.news?.scopes(Instant.now())?.isNotEmpty() == true },
         Interlude.QUOTE.takeIf { info.hasQuote },
     )
 

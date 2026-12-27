@@ -43,12 +43,13 @@ fun FramePageLayer(
     val touches = remember(shown) { PageTouches(startsWithMenu = shown?.startsWithMenu == true) }
     LaunchedEffect(open, touches.count, pageTime) {
         val time = open?.openTime(pageTime, isTouched = touches.count > 0)
+        val menuTime = open?.menuTime
         if (time != null) {
             delay(time)
             close()
-        } else if (touches.hasMenu) {
+        } else if (menuTime != null && touches.hasMenu) {
             // A scene goes on without the menu and ends by itself
-            delay(OpenPage.MENU_TIME)
+            delay(menuTime)
             touches.hideMenu()
         }
     }

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -78,7 +77,7 @@ fun AgendaPage(
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(style.gap)) {
-                AgendaTitle(tab, page, pageCount, style)
+                PagedTitle(tab.title, page, pageCount, style)
                 BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
                     val rows = (maxHeight / style.listRow).toInt().coerceAtLeast(AgendaColumns.MIN_ROWS)
                     val columnCount = if (style.isWide) WIDE_COLUMNS else 1
@@ -89,30 +88,6 @@ fun AgendaPage(
                     AgendaSheet(pages[page.coerceIn(pages.indices)], columnCount, style)
                 }
             }
-        }
-    }
-}
-
-/** Only there if it leads somewhere; its place stays free, so that no other button moves below the finger. */
-@Composable
-private fun RowScope.PagingButton(label: Int, isUsable: Boolean, style: PageStyle, onClick: () -> Unit) {
-    if (isUsable) {
-        BigButton(stringResource(label), style, onClick, Modifier.weight(1f))
-    } else {
-        Spacer(Modifier.weight(1f))
-    }
-}
-
-@Composable
-private fun AgendaTitle(tab: AgendaTab, page: Int, pageCount: Int, style: PageStyle) {
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(tab.title), style = style.title)
-        if (pageCount > 1) {
-            Text(stringResource(R.string.page_number, page + 1, pageCount), style = style.body)
         }
     }
 }

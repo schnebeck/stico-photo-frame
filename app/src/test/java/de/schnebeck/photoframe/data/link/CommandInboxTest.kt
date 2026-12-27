@@ -30,8 +30,10 @@ class CommandInboxTest {
     private val path = "clients/${client.id}"
     private val folder = mockk<DavFolder>(relaxed = true)
     private val handled = mutableListOf<FrameCommand>()
-    private val inbox = CommandInbox { _, command ->
+    private val arrivals = mutableListOf<Instant>()
+    private val inbox = CommandInbox { _, command, receivedAt ->
         handled += command
+        arrivals += receivedAt
         if (command is FrameCommand.Invite) throw IOException("no server") else Reply(Outcome.DONE)
     }
 
@@ -61,6 +63,8 @@ class CommandInboxTest {
         waiting(Triple(third, 1, weather), Triple(second, 600, folderCommand), Triple(first, 600, overview))
         inbox.empty(folder, client)
         assertEquals(listOf(folderCommand, weather), handled)
+        // The clock of the cloud counts, not the time at which the frame has looked
+        assertEquals(listOf(now.minusSeconds(600), now.minusSeconds(1)), arrivals)
         verifyReply(first, Outcome.EXPIRED)
         verifyReply(third, Outcome.DONE)
         coVerify { folder.discard("$path/replies/old.json") }

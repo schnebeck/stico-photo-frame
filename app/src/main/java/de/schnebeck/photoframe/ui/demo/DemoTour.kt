@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.ui.demo
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import de.schnebeck.photoframe.domain.info.NewsScope
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.ui.common.rememberClockFormats
 import de.schnebeck.photoframe.ui.pages.AgendaTab
@@ -36,7 +37,11 @@ sealed interface DemoCover {
 
     data class Weather(val tab: WeatherTab, val hasMenu: Boolean) : DemoCover
 
+    data class News(val scope: NewsScope) : DemoCover
+
     data object Quote : DemoCover
+
+    data object Notes : DemoCover
 
     data class Day(val isHoliday: Boolean) : DemoCover
 

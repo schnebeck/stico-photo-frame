@@ -15,6 +15,7 @@ import de.schnebeck.photoframe.link.LinkLayout
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
 import de.schnebeck.photoframe.link.SettingsPatch
+import java.time.Instant
 
 /** Carries out the commands of the clients within the rights of their roles. */
 class CommandHandler(
@@ -24,8 +25,10 @@ class CommandHandler(
     private val scheduler: WorkScheduler,
     private val shows: ShowCommands,
     private val photos: PhotoCommands,
+    private val notes: NoteCommands,
 ) {
-    suspend fun handle(client: ClientRecord, command: FrameCommand): Reply {
+    /** [receivedAt] is the time at which the command has reached the cloud. */
+    suspend fun handle(client: ClientRecord, command: FrameCommand, receivedAt: Instant): Reply {
         if (command.needsManager && client.role != ClientRole.MANAGER) {
             return Reply(Outcome.NOT_ALLOWED)
         }
@@ -33,6 +36,7 @@ class CommandHandler(
             is FrameCommand.ShowOwnPhoto -> shows.showOwnPhoto(client, command.name)
             is FrameCommand.ShowPhoto -> shows.showPhoto(command.id)
             is FrameCommand.ShowPage -> shows.showPage(command)
+            is FrameCommand.LeaveNote -> notes.leave(client, command, receivedAt)
             is FrameCommand.ChangeSettings -> changeSettings(command)
             is FrameCommand.SetFavorites -> photos.setFavorites(command)
             is FrameCommand.SetHidden -> photos.setHidden(command)
