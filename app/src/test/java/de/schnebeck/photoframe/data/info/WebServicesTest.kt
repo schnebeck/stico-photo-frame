@@ -57,13 +57,13 @@ class WebServicesTest {
     @Test
     fun `places of the same name differ in their region`() {
         val answer = """{"results":[
-            {"name":"Hanover","latitude":52.37,"longitude":9.73,"admin1":"Lower Saxony","country":"Germany"},
-            {"name":"Hanover","latitude":39.19,"longitude":-76.72,"admin1":"Maryland","country":"United States"},
-            {"name":"Hanover","latitude":39.20,"longitude":-76.70,"admin1":"Maryland","country":"United States"},
+            {"name":"Berlin","latitude":52.52,"longitude":13.41,"admin1":"Land Berlin","country":"Germany"},
+            {"name":"Berlin","latitude":44.47,"longitude":-71.19,"admin1":"New Hampshire","country":"United States"},
+            {"name":"Berlin","latitude":44.48,"longitude":-71.17,"admin1":"New Hampshire","country":"United States"},
             {"name":"Atlantis","latitude":0.0,"longitude":0.0}]}"""
         val places = PlaceFinder.parse(answer)
-        assertEquals(listOf("Lower Saxony, Germany", "Maryland, United States", ""), places.map { it.region })
-        assertEquals(WeatherPlace("Hanover", "Lower Saxony, Germany", GeoPoint(52.37, 9.73)), places.first())
+        assertEquals(listOf("Land Berlin, Germany", "New Hampshire, United States", ""), places.map { it.region })
+        assertEquals(WeatherPlace("Berlin", "Land Berlin, Germany", GeoPoint(52.52, 13.41)), places.first())
         assertEquals(emptyList<WeatherPlace>(), PlaceFinder.parse("""{"generationtime_ms":0.05}"""))
     }
 

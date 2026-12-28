@@ -55,9 +55,9 @@ class HolidaySourceTest {
 
     @Test
     fun `the region request does not contain the exact place`() {
-        val url = RegionFinder.urlFor(GeoPoint(52.375912, -9.732049), "de")
-        assertTrue(url.contains("lat=52.38&lon=-9.73"))
-        assertFalse(url.contains("52.375"))
+        val url = RegionFinder.urlFor(GeoPoint(52.518611, -13.408056), "de")
+        assertTrue(url.contains("lat=52.52&lon=-13.41"))
+        assertFalse(url.contains("52.518"))
     }
 
     @Test

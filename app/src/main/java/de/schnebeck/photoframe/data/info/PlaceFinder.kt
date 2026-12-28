@@ -47,7 +47,7 @@ class PlaceFinder(private val fetcher: SourceFetcher) {
                 .distinctBy { it.name to it.region }
         }
 
-        /** Tells places of the same name apart, for instance "Lower Saxony, Germany". */
+        /** Tells places of the same name apart, for instance "Land Berlin, Germany". */
         private fun regionOf(match: Match): String =
             listOfNotNull(match.state, match.country).map(::clean).filter { it.isNotEmpty() }.joinToString(", ")
 

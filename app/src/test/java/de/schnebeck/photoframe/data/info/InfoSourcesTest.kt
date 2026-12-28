@@ -159,7 +159,7 @@ class InfoSourcesTest {
 
     @Test
     fun `the weather request does not contain the exact place`() {
-        val url = OpenMeteo.urlFor(GeoPoint(52.375912, -9.732049))
-        assertTrue("latitude=52.38&longitude=-9.73&" in url)
+        val url = OpenMeteo.urlFor(GeoPoint(52.518611, -13.408056))
+        assertTrue("latitude=52.52&longitude=-13.41&" in url)
     }
 }
