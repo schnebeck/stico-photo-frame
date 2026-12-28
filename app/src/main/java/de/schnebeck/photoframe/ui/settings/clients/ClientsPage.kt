@@ -18,6 +18,7 @@ import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.data.link.ClientRecord
 import de.schnebeck.photoframe.data.link.ClientStatus
 import de.schnebeck.photoframe.link.ClientRole
+import de.schnebeck.photoframe.link.ReportGap
 import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.settings.rows.ActionRow
 import de.schnebeck.photoframe.ui.settings.rows.GroupTitle
@@ -30,12 +31,12 @@ import de.schnebeck.photoframe.ui.settings.rows.TextRow
 fun ClientsPage() {
     val viewModel = viewModel<ClientsViewModel>(
         factory = containerFactory {
-            ClientsViewModel(it.clients, it.access, it.scheduler, it.photos, it.pushAlarm.isWorking)
+            ClientsViewModel(it.clients, it.access, it.scheduler, it.photos, it.pushAlarm.gap)
         },
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
     val invite by viewModel.invite.collectAsStateWithLifecycle()
-    val isReported by viewModel.isReported.collectAsStateWithLifecycle()
+    val reportGap by viewModel.reportGap.collectAsStateWithLifecycle()
     var chosen by remember { mutableStateOf<ClientRecord?>(null) }
     val current = state ?: return
 
@@ -52,8 +53,9 @@ fun ClientsPage() {
         hint = stringResource(R.string.invite_hint),
         onClick = viewModel::onStartInvite,
     )
-    if (isReported == false) {
-        InfoRow(stringResource(R.string.clients_push_missing), stringResource(R.string.clients_push_missing_hint))
+    reportGap?.let { gap ->
+        val (title, hint) = gapTexts(gap)
+        InfoRow(stringResource(title), stringResource(hint))
     }
     ClientList(current, onSelect = { chosen = it })
 
@@ -70,6 +72,13 @@ fun ClientsPage() {
             onClose = { chosen = null },
         )
     }
+}
+
+/** Title and explanation of what is wrong with the app "Client Push". */
+private fun gapTexts(gap: ReportGap): Pair<Int, Int> = when (gap) {
+    ReportGap.MISSING -> R.string.clients_push_missing to R.string.clients_push_missing_hint
+    ReportGap.UNANSWERED -> R.string.clients_push_unanswered to R.string.clients_push_unanswered_hint
+    ReportGap.MUTE -> R.string.clients_push_mute to R.string.clients_push_mute_hint
 }
 
 @Composable

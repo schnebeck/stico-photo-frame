@@ -86,7 +86,8 @@ Die Bildunterschrift stammt aus den XMP-Daten des Bildes, zuerst aus `dc:descrip
 
 - Die Nextcloud ist aus dem Internet über `https` mit einem gültigen Zertifikat erreichbar.
 - In der Nextcloud ist die App [Client Push](https://github.com/nextcloud/notify_push) eingerichtet. Sie
-  braucht Redis, einen kleinen eigenen Dienst und einen Eintrag im Reverse Proxy.
+  braucht Redis, einen kleinen eigenen Dienst und einen Eintrag im Reverse Proxy. Ihre Adresse liegt auf
+  demselben Server wie die Nextcloud, denn der Rahmen schickt sein Passwort an keinen anderen.
 - In den Verwaltungseinstellungen der Nextcloud sind unter *Teilen* Freigabelinks und das Hochladen über
   Links erlaubt.
 - Der Rahmen hat am besten einen eigenen Benutzer mit einem Speicherlimit. Teilnehmer können dann nicht
@@ -153,9 +154,19 @@ sieht im Rahmen-Begleiter, wann das war.
 Der Rahmen hält eine Verbindung zu Client Push offen und wird benachrichtigt, sobald etwas ankommt. Er
 reagiert in ein bis zwei Sekunden. Zur Sicherheit sieht er außerdem einmal in der Stunde selbst nach.
 
-Fehlt Client Push, kommen Fotos und Notizen erst mit dem nächsten Abgleich an, voreingestellt alle 30
-Minuten, und sofort zeigen geht nicht. Beide Apps weisen darauf hin. Nach der Installation merkt es der Rahmen
-innerhalb von fünf Minuten.
+Eine Anmeldung bei Client Push beweist noch nicht, dass Meldungen ankommen: Der Dienst kann von Redis oder von
+der Datenbank getrennt sein. Der Rahmen prüft deshalb nach dem Anmelden die ganze Strecke. Er schreibt die
+kleine Datei `probe.json` in seinen Ordner, löscht sie gleich wieder und wartet 15 Sekunden auf die Meldung
+dazu. Bricht die Verbindung oft ab, prüft er erst zehn Minuten nach der letzten Meldung wieder.
+
+Ohne Meldungen kommen Fotos und Notizen erst mit dem nächsten Abgleich an, voreingestellt alle 30 Minuten, und
+sofort zeigen geht nicht. *Einstellungen → Teilnehmer* nennt den Grund, ebenso der Rahmen-Begleiter:
+
+| Hinweis | Ursache | Der Rahmen versucht es wieder |
+| --- | --- | --- |
+| „Client Push“ fehlt oder ist nicht eingerichtet | Die Nextcloud nennt keine Adresse. Die App fehlt, oder `occ notify_push:setup` steht noch aus. | alle fünf Minuten |
+| „Client Push“ antwortet nicht | Unter der Adresse gelingt keine Anmeldung. Der Dienst läuft nicht, oder der Reverse Proxy leitet nicht weiter. | alle zwei Minuten |
+| „Client Push“ meldet keine Änderungen | Die Anmeldung gelingt, aber die Meldung zur Testdatei bleibt aus. `occ notify_push:self-test` nennt die Ursache. | alle 30 Minuten und nach jedem Neustart des Dienstes |
 
 Tagsüber weckt ein Auftrag auch einen dunklen Rahmen, für fünf Minuten wie ein Tipp. Nachts bleibt er
 dunkel, und das Handy meldet, bis wann er ruht. Als Nacht gilt die Zeit außerhalb des Zeitplans, ohne
@@ -171,6 +182,7 @@ Der Rahmen legt im Konto den Ordner `PhotoFrame` an und schreibt nur dort:
 | `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos |
 | `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/commands` und `replies` | Aufträge und Antworten, nur für kurze Zeit |
 | `PhotoFrame/<Rahmen>/catalog` | Liste und kleine Vorschaubilder aller Fotos, lesbar nur für Verwalter |
+| `PhotoFrame/<Rahmen>/probe.json` | Testdatei für Client Push, nur für einen Augenblick |
 
 Ohne Teilnehmer schreibt der Rahmen nichts in die Nextcloud.
 
@@ -230,7 +242,7 @@ Bildschirm. Erst ein Tipp bringt die Knöpfe:
 | --- | --- | --- |
 | Überblick | 10 Minuten | Uhrzeit, Datum, Wetter und die nächsten Geburtstage und Feiertage |
 | Wetter | 15 Minuten | die Wetterseite, solange ein aktueller Bericht vorliegt |
-| Nachrichten | 20 Minuten | Schlagzeilen, nacheinander aus Deutschland, der Welt und dem Bundesland |
+| Nachrichten | 20 Minuten | Schlagzeilen, nacheinander aus dem Bundesland, Deutschland und der Welt |
 | Spruch des Tages | 60 Minuten | der Spruch, Wort für Wort auf dem Bild des Tages |
 
 Eine Seite bleibt 45 Sekunden, bei den Nachrichten jeder Teil 15 Sekunden. Dazwischen laufen immer
@@ -246,9 +258,9 @@ Die Nachrichten haben drei Teile, zwischen denen man auf der Seite wechselt:
 
 | Teil | Inhalt | Quelle |
 | --- | --- | --- |
+| Bundesland | bis zu vier Meldungen aus dem Bundesland des gewählten Ortes | tagesschau.de |
 | Deutschland | je zwei Schlagzeilen aus der Politik und über bekannte Menschen | tagesschau.de, spiegel.de |
 | Welt | dasselbe aus dem Ausland | tagesschau.de, spiegel.de |
-| Bundesland | bis zu vier Meldungen aus dem Bundesland des gewählten Ortes | tagesschau.de |
 
 - Die Reihenfolge der Redaktionen entscheidet, was oben steht. Politik und Bundesland zeigen Meldungen der
   letzten 36 Stunden, die Meldungen über Menschen sind höchstens vier Tage alt.
@@ -256,11 +268,11 @@ Die Nachrichten haben drei Teile, zwischen denen man auf der Seite wechselt:
   weiterlesen kann.
 - Ob eine Meldung über einen Menschen nach Deutschland oder in die Welt gehört, entscheidet die
   Kurzbeschreibung dieser Person in der deutschen Wikipedia. Antwortet Wikipedia nicht, stehen bis zu vier
-  dieser Meldungen auf einer eigenen Seite *Menschen*.
+  dieser Meldungen als letzter Teil auf einer eigenen Seite *Menschen*.
 - Der Rahmen fragt etwa einmal in der Stunde nach, und schon beim nächsten Abruf wieder, wenn eine der Quellen
   nicht geantwortet hat. Ist der Bericht älter als sechs Stunden, entfällt die
   Seite, bis es einen frischen gibt.
-- Die Schlagzeilen sind immer deutsch. Ohne Ort in Deutschland fehlt der dritte Teil.
+- Die Schlagzeilen sind immer deutsch. Ohne Ort in Deutschland fehlt der Teil über das Bundesland.
 
 Unter *Einstellungen → Diashow* lassen sich die Nachrichten ganz abschalten. Der Rahmen ruft sie dann auch
 nicht ab. Die Schlagzeilen gehören den Redaktionen. Die Tagesschau erlaubt die private, nicht kommerzielle
@@ -299,7 +311,10 @@ Foto herein, von unten zwei Leisten:
 - **unten** Wetter, Termine, Nachrichten, Spruch des Tages, *Mehr …* und *Zurück zum Foto*. Überblick,
   Ordner, gelesene Notizen und Einstellungen liegen hinter *Mehr …*.
 
-Ein Tipp auf das kleine Foto macht es wieder groß. Auf einer Seite, die von selbst zwischen den Fotos
+Mit *Voriges Foto* und *Nächstes Foto* rücken alle drei Fotos einen Platz weiter: Das kleine wächst in die
+Mitte, das große wird klein, und vom Rand kommt ein weiteres herein. Beim Wischen ist es ebenso.
+
+Ein Tipp auf das Foto in der Mitte macht es wieder groß. Auf einer Seite, die von selbst zwischen den Fotos
 erscheint, bringt ein Tipp dieselben Leisten, nur ohne Herz und *Nicht mehr zeigen*.
 
 Wer mag, blättert durch Wischen: Nach links kommt das nächste Foto, nach rechts das vorige. Das geht auch auf

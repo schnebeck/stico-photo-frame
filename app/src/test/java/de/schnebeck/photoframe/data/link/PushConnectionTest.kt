@@ -63,7 +63,8 @@ class PushConnectionTest {
         serve("authenticated", "notify_activity", "notify_file")
         val endpoint = checkNotNull(connection.endpoint(credentials))
         assertEquals("/push/ws", endpoint.encodedPath)
-        assertEquals(2, connection.changes(credentials, endpoint).take(2).toList().size)
+        val events = connection.events(credentials, endpoint).take(2).toList()
+        assertEquals(listOf(PushEvent.LOGIN, PushEvent.CHANGE), events)
         assertEquals(listOf("frame", "secret"), received.toList())
     }
 
@@ -71,7 +72,7 @@ class PushConnectionTest {
     fun `a refused login is a failure`() {
         serve("err: Invalid credentials")
         assertThrows(IOException::class.java) {
-            runBlocking { connection.changes(credentials, server.url("/push/ws")).toList() }
+            runBlocking { connection.events(credentials, server.url("/push/ws")).toList() }
         }
     }
 

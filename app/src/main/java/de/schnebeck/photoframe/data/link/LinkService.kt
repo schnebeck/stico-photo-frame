@@ -13,6 +13,7 @@ import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.SyncCoordinator
 import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.DavFolder
+import de.schnebeck.photoframe.link.LinkLayout
 import java.io.IOException
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -75,7 +76,7 @@ class LinkService(
         val account = credentials.current() ?: return
         val folder = access.folderOf(account, frameId)
         coroutineScope {
-            launch { alarm.listen(account) }
+            launch { alarm.listen(account) { probe(folder) } }
             launch { watch(folder) }
             launch { publishing(state.documents) { state.publish(folder, it) } }
             launch {
@@ -86,6 +87,12 @@ class LinkService(
                 }
             }
         }
+    }
+
+    /** A change outside the folders of the clients, so that the cloud has something to report. */
+    private suspend fun probe(folder: DavFolder) {
+        folder.writeText(LinkLayout.PROBE_FILE, "{}")
+        folder.discard(LinkLayout.PROBE_FILE)
     }
 
     /** Waits until the changes come to rest, and repeats after a failure. */
@@ -103,7 +110,7 @@ class LinkService(
             val isReached = succeeds { look(folder, watcher) }
             val interval = when {
                 !isReached -> INTERVAL_AFTER_FAILURE
-                alarm.isConnected -> SAFETY_INTERVAL
+                alarm.isReporting -> SAFETY_INTERVAL
                 else -> settings.currentSettings().syncIntervalMinutes.minutes
             }
             alarm.await(interval)

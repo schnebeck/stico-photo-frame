@@ -17,6 +17,7 @@ import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.Invitation
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
+import de.schnebeck.photoframe.link.ReportGap
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -114,11 +115,16 @@ class CommandHandlerTest {
         val sources = FrameSources(folders = listOf("/Photos"))
         val current = FrameSettings()
         val stored = listOf(testPhoto("/Photos/a.jpg", "1.jpg"))
-        val facts = FrameFacts(canSwitchOff = true, isReported = false, restsUntil = Instant.ofEpochSecond(60))
+        val facts = FrameFacts(
+            canSwitchOff = true,
+            reportGap = ReportGap.MUTE,
+            restsUntil = Instant.ofEpochSecond(60),
+        )
         val forParticipant = StatePublisher.stateFor(participant, config, current, sources, stored, facts)
         assertEquals(null, forParticipant.control)
         // Everybody has to know when a photo arrives
         assertEquals(current.syncIntervalMinutes, forParticipant.looksEveryMinutes)
+        assertEquals(ReportGap.MUTE, forParticipant.reportGap)
         assertEquals(60L, forParticipant.restsUntil)
         val forManager = StatePublisher.stateFor(manager, config, current, sources, stored, facts)
         val counts = forManager.control?.folders?.map { it.path to it.photoCount }

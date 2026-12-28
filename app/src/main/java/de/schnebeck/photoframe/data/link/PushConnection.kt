@@ -31,6 +31,9 @@ import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 
+/** What the push service says. */
+enum class PushEvent { LOGIN, CHANGE }
+
 /** Open connection on which a Nextcloud with the app "Client Push" reports every changed file. */
 class PushConnection(private val http: OkHttpClient) {
     private val socketHttp by lazy { http.newBuilder().pingInterval(PING_SECONDS, TimeUnit.SECONDS).build() }
@@ -52,8 +55,8 @@ class PushConnection(private val http: OkHttpClient) {
         return address?.takeIf { it.host == server.host && it.isHttps == server.isHttps }
     }
 
-    /** Emits once after the login and then with each change; fails when the connection breaks. */
-    fun changes(credentials: FrameCredentials, endpoint: HttpUrl): Flow<Unit> = callbackFlow {
+    /** The login and then each change; fails when the connection breaks. */
+    fun events(credentials: FrameCredentials, endpoint: HttpUrl): Flow<PushEvent> = callbackFlow {
         val listener = object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) {
                 webSocket.send(credentials.user)
@@ -62,7 +65,8 @@ class PushConnection(private val http: OkHttpClient) {
 
             override fun onMessage(webSocket: WebSocket, text: String) {
                 when {
-                    text == LOGGED_IN || text.startsWith(FILE_CHANGED) -> trySendBlocking(Unit)
+                    text == LOGGED_IN -> trySendBlocking(PushEvent.LOGIN)
+                    text.startsWith(FILE_CHANGED) -> trySendBlocking(PushEvent.CHANGE)
                     text.startsWith(REFUSED) -> close(IOException("The push service refuses the login"))
                 }
             }

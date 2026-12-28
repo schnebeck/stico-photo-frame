@@ -18,6 +18,7 @@ import de.schnebeck.photoframe.data.link.ShareRefusedException
 import de.schnebeck.photoframe.data.net.toConnectionError
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.link.ClientRole
+import de.schnebeck.photoframe.link.ReportGap
 import de.schnebeck.photoframe.ui.onboarding.textId
 import java.io.IOException
 import kotlinx.coroutines.Job
@@ -51,8 +52,8 @@ class ClientsViewModel(
     private val access: ClientAccess,
     private val scheduler: WorkScheduler,
     photos: PhotoRepository,
-    /** Whether the cloud reports changes to the frame, null as long as that is unknown. */
-    val isReported: StateFlow<Boolean?>,
+    /** Why the cloud does not report changes to the frame; null if it does or as long as that is unknown. */
+    val reportGap: StateFlow<ReportGap?>,
 ) : ViewModel() {
     /** Null until the stored clients have been read. */
     val state: StateFlow<ClientsState?> = combine(store.config, photos.stored) { config, list ->

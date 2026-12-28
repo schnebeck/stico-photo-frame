@@ -210,6 +210,7 @@
         <item quantity="one">vor %1$d Tag</item>
         <item quantity="other">vor %1$d Tagen</item>
     </plurals>
+    <string name="day_week">Kalenderwoche %1$d</string>
     <plurals name="day_more_events">
         <item quantity="one">und %1$d weiterer</item>
         <item quantity="other">und %1$d weitere</item>
@@ -366,7 +367,7 @@
     <string name="demo_menu">Menü nach einem Tippen</string>
     <string name="demo_menu_hint">Ein Tippen bringt die Knöpfe. Ohne weiteres Tippen verschwinden sie, und die Diashow läuft weiter.</string>
     <string name="demo_weather_hint">Erscheint als Bild zwischen den Fotos und nach einem Tippen auf das Wetter.</string>
-    <string name="demo_news_hint">Zeigt nacheinander Deutschland, die Welt und dein Bundesland. Diese Meldungen sind erfunden.</string>
+    <string name="demo_news_hint">Zeigt nacheinander dein Bundesland, Deutschland und die Welt. Diese Meldungen sind erfunden.</string>
     <string name="demo_notes">Notizen vom Handy</string>
     <string name="demo_notes_value">bleiben, bis jemand tippt</string>
     <string name="demo_notes_hint">Wer die Notiz geschickt hat, erfährt dann, wann sie gelesen wurde.</string>
@@ -430,8 +431,12 @@
     <string name="clients_title">Teilnehmer</string>
     <string name="clients_none">Noch niemand eingeladen</string>
     <string name="clients_none_hint">Teilnehmer schicken Fotos und Notizen von ihrem Handy auf diesen Rahmen. Das Passwort der Nextcloud bekommen sie nicht.</string>
-    <string name="clients_push_missing">Auf der Nextcloud fehlt „Client Push“</string>
-    <string name="clients_push_missing_hint">Ohne diese App erfährt der Rahmen nicht, dass jemand etwas geschickt hat. Fotos und Notizen kommen dann erst beim nächsten Abgleich an, und vom Handy aus lässt sich nichts sofort zeigen. Nach der Installation merkt es der Rahmen innerhalb von fünf Minuten.</string>
+    <string name="clients_push_missing">„Client Push“ fehlt oder ist nicht eingerichtet</string>
+    <string name="clients_push_missing_hint">Ohne diese App der Nextcloud erfährt der Rahmen nicht, dass jemand etwas geschickt hat. Zur Einrichtung gehört nach der Installation der Befehl „occ notify_push:setup“. Fotos und Notizen kommen bis dahin erst beim nächsten Abgleich an, und vom Handy aus lässt sich nichts sofort zeigen. Der Rahmen sieht alle fünf Minuten nach, ob es Client Push gibt.</string>
+    <string name="clients_push_unanswered">„Client Push“ antwortet nicht</string>
+    <string name="clients_push_unanswered_hint">Die Nextcloud nennt eine Adresse für diese App, aber der Rahmen kann sich dort nicht anmelden. Meist läuft der Dienst „notify_push“ nicht, oder der Reverse Proxy leitet die Adresse nicht an ihn weiter. Fotos und Notizen kommen bis dahin erst beim nächsten Abgleich an, und vom Handy aus lässt sich nichts sofort zeigen. Der Rahmen versucht es alle zwei Minuten.</string>
+    <string name="clients_push_mute">„Client Push“ meldet keine Änderungen</string>
+    <string name="clients_push_mute_hint">Der Rahmen ist dort angemeldet, hat aber zu einer Testdatei keine Meldung bekommen. Meist erreicht der Dienst „notify_push“ Redis oder die Datenbank nicht; der Befehl „occ notify_push:self-test“ nennt die Ursache. Fotos und Notizen kommen bis dahin erst beim nächsten Abgleich an, und vom Handy aus lässt sich nichts sofort zeigen. Der Rahmen prüft es alle 30 Minuten und nach jedem Neustart des Dienstes.</string>
     <string name="clients_hint">%1$s, %2$s</string>
     <string name="clients_hint_invited">%1$s, %2$s, eingeladen von %3$s</string>
     <plurals name="clients_photos">

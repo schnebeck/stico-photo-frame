@@ -210,6 +210,7 @@
         <item quantity="one">%1$d day ago</item>
         <item quantity="other">%1$d days ago</item>
     </plurals>
+    <string name="day_week">Week %1$d</string>
     <plurals name="day_more_events">
         <item quantity="one">and %1$d more</item>
         <item quantity="other">and %1$d more</item>
@@ -366,7 +367,7 @@
     <string name="demo_menu">Menu after a tap</string>
     <string name="demo_menu_hint">A tap brings the buttons. Without another tap they go away, and the slideshow goes on.</string>
     <string name="demo_weather_hint">Appears as a picture between the photos and after a tap on the weather.</string>
-    <string name="demo_news_hint">Shows Germany, the world and your state in turn. These reports are invented.</string>
+    <string name="demo_news_hint">Shows your state, Germany and the world in turn. These reports are invented.</string>
     <string name="demo_notes">Notes from a phone</string>
     <string name="demo_notes_value">stay until somebody taps</string>
     <string name="demo_notes_hint">Whoever has sent the note then learns when it was read.</string>
@@ -430,8 +431,12 @@
     <string name="clients_title">Participants</string>
     <string name="clients_none">Nobody invited yet</string>
     <string name="clients_none_hint">Participants send photos and notes from their phones to this frame. They do not get the password of the Nextcloud.</string>
-    <string name="clients_push_missing">The Nextcloud lacks “Client Push”</string>
-    <string name="clients_push_missing_hint">Without this app the frame does not learn that somebody has sent something. Photos and notes then arrive only with the next sync, and nothing can be shown at once from a phone. After the installation the frame notices it within five minutes.</string>
+    <string name="clients_push_missing">“Client Push” is missing or not set up</string>
+    <string name="clients_push_missing_hint">Without this app of the Nextcloud the frame does not learn that somebody has sent something. After the installation the command “occ notify_push:setup” is needed to set it up. Until then photos and notes arrive only with the next sync, and nothing can be shown at once from a phone. The frame checks every five minutes whether Client Push is there.</string>
+    <string name="clients_push_unanswered">“Client Push” does not answer</string>
+    <string name="clients_push_unanswered_hint">The Nextcloud names an address for this app, but the frame cannot log in there. Usually the service “notify_push” is not running, or the reverse proxy does not forward the address to it. Until then photos and notes arrive only with the next sync, and nothing can be shown at once from a phone. The frame tries again every two minutes.</string>
+    <string name="clients_push_mute">“Client Push” does not report changes</string>
+    <string name="clients_push_mute_hint">The frame is logged in there, but it got no report about a test file. Usually the service “notify_push” does not reach Redis or the database; the command “occ notify_push:self-test” names the cause. Until then photos and notes arrive only with the next sync, and nothing can be shown at once from a phone. The frame checks every 30 minutes and after each restart of the service.</string>
     <string name="clients_hint">%1$s, %2$s</string>
     <string name="clients_hint_invited">%1$s, %2$s, invited by %3$s</string>
     <plurals name="clients_photos">

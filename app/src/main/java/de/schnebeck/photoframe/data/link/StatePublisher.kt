@@ -18,6 +18,7 @@ import de.schnebeck.photoframe.link.FrameFolder
 import de.schnebeck.photoframe.link.FrameState
 import de.schnebeck.photoframe.link.LinkJson
 import de.schnebeck.photoframe.link.LinkLayout
+import de.schnebeck.photoframe.link.ReportGap
 import java.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -27,8 +28,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 data class FrameFacts(
     val hasLightSensor: Boolean = false,
     val canSwitchOff: Boolean = false,
-    /** Whether the cloud reports changes to the frame. */
-    val isReported: Boolean = true,
+    /** Why the cloud does not report changes to the frame; null if it does. */
+    val reportGap: ReportGap? = null,
     val restsUntil: Instant? = null,
 )
 
@@ -83,7 +84,8 @@ class StatePublisher(
                 client = client.name,
                 role = client.role,
                 control = control.takeIf { client.role == ClientRole.MANAGER },
-                looksEveryMinutes = settings.syncIntervalMinutes.takeIf { !facts.isReported },
+                looksEveryMinutes = settings.syncIntervalMinutes.takeIf { facts.reportGap != null },
+                reportGap = facts.reportGap,
                 restsUntil = facts.restsUntil?.epochSecond,
             )
         }
