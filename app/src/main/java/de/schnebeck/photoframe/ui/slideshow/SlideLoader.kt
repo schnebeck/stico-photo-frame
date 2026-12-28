@@ -46,7 +46,7 @@ class LoadedSlide(
     val pictures: List<LoadedPicture>,
     val motion: KenBurnsMotion,
     val backdrop: ImageBitmap?,
-    /** Movement of the hand that has brought the slide. */
+    /** The way in which a hand has turned to the slide, or null if it came in time. */
     val swipe: Swipe? = null,
 ) {
     /** Width of the pictures side by side divided by their height. */

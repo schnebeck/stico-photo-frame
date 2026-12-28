@@ -42,7 +42,8 @@ fun FixedLetters(content: @Composable () -> Unit) = CompositionLocalProvider(
 
 /**
  * Photo with the information beside, below or above it; [empty] takes the place of a missing photo. As
- * [lift] approaches 1, the photo makes room for the controls and the information goes away.
+ * [lift] approaches 1, the photo makes room for the controls and the information goes away. While the
+ * photos are [isTurning] above it, their place stays free.
  */
 @Composable
 fun FrameView(
@@ -53,6 +54,7 @@ fun FrameView(
     isMoving: Boolean,
     modifier: Modifier = Modifier,
     lift: () -> Float = { 0f },
+    isTurning: Boolean = false,
     empty: @Composable (Modifier) -> Unit = {},
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -62,7 +64,7 @@ fun FrameView(
         if (slide == null) {
             empty(if (layout == null) Modifier else Modifier.place(layout.photo))
         } else {
-            SlideStage(slide, settings.slideshow, settings.appearance, pages, isMoving, photoLift)
+            SlideStage(slide, settings.slideshow, settings.appearance, pages, isMoving, photoLift, isTurning)
         }
         val photos = slide?.slide?.photos.orEmpty()
         val information = Modifier.graphicsLayer { alpha = (1f - lift() * INFORMATION_SPEED).coerceAtLeast(0f) }

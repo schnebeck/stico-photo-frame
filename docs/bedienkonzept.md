@@ -35,8 +35,13 @@ verschwindet alles wieder.
 - Die **untere Leiste** führt zu den Seiten: Wetter, Termine, Nachrichten, Spruch des Tages und *Mehr …*.
   Sie hat einen eigenen Grund, denn ihre Knöpfe führen vom Foto weg. Ordner, gelesene Notizen, Überblick
   und Einstellungen liegen hinter *Mehr …*, damit niemand sie versehentlich öffnet.
-- Ein Tipp auf das kleine Foto macht es wieder groß. Das tut auch der messingfarbene Knopf, denn nicht jeder
-  probiert, ob das Foto selbst reagiert.
+- Ein Tipp auf das Foto in der Mitte macht es wieder groß. Das tut auch der messingfarbene Knopf, denn nicht
+  jeder probiert, ob das Foto selbst reagiert.
+- Beim Blättern rücken alle Fotos gemeinsam einen Platz weiter, ob mit einem Knopf oder durch Wischen. Das
+  Nachbarfoto wächst in die Mitte, das große Foto wird zum Nachbarn auf der anderen Seite, und vom Rand kommt
+  das übernächste herein. So ist zu sehen, wohin das Foto von eben gegangen ist und wo es wieder zu holen
+  ist. Die Bewegung dauert eine halbe Sekunde, damit das Auge folgen kann. Sind die Animationen in Android
+  abgeschaltet, wechseln die Fotos sofort.
 - Ein Tipp auf eines der Nachbarfotos blättert, und die Knöpfe bleiben an ihrem Platz. So lassen sich viele
   Fotos nacheinander ansehen. Beim Blättern wechselt das Foto schnell, gleichgültig, welcher Übergang für die
   Diashow eingestellt ist.
@@ -75,7 +80,7 @@ deshalb weist auf dem Rahmen auch nichts darauf hin.
 | Wischen auf | Es erscheint |
 | --- | --- |
 | großes Foto | das nächste oder vorige Foto, ebenso groß und ohne Knöpfe |
-| Foto mit den Knöpfen | das Nachbarfoto, die Knöpfe bleiben |
+| Foto mit den Knöpfen | das Nachbarfoto, alle Fotos rücken weiter, die Knöpfe bleiben |
 | Seite zwischen den Fotos | der nächste Teil der Seite, nach dem letzten das nächste Foto |
 | Wetter, Nachrichten, Listen, gelesene Notizen | der nächste oder vorige Teil |
 | Kalenderblatt | der nächste oder vorige Tag, an dem etwas ist |
@@ -144,7 +149,8 @@ So erfährt auch jemand davon, der den Rahmen nie berührt.
 - Der erste Tipp bringt dieselben Knöpfe wie bei einem Foto, gleichgültig, wohin er trifft: Die Seite wird
   kleiner, die Leisten fahren herauf. Nur Herz und *Nicht mehr zeigen* fehlen, denn sie gelten einem Foto.
   Bleibt es bei dem einen Tipp, verschwinden die Knöpfe wieder, und die Diashow läuft weiter.
-- *Voriges Foto* und *Nächstes Foto* führen zu den Fotos, zwischen denen die Seite steht.
+- *Voriges Foto* und *Nächstes Foto* führen zu den Fotos, zwischen denen die Seite steht. Das Foto wächst von
+  seinem Platz am Rand in die Mitte, während die Seite ausblendet.
 - Ein Tipp auf die verkleinerte Seite öffnet sie groß mit ihren eigenen Knöpfen.
 - Wer Wetter, Uhr oder einen Tag neben dem Foto antippt, hat sich schon entschieden und sieht die Seite
   sofort mit Knöpfen.
@@ -159,9 +165,10 @@ So erfährt auch jemand davon, der den Rahmen nie berührt.
 
 ## Kalenderblatt
 
-Das Blatt sieht aus wie ein Abreißkalender: Monat, große Zahl, Wochentag. Daneben steht, was an dem Tag
-ist und wie weit er entfernt liegt, zum Beispiel „in 3 Tagen“. Je weniger Einträge ein Tag hat, desto
-größer stehen sie. Ein Tag ohne Eintrag sagt das ausdrücklich und nennt den nächsten.
+Das Blatt sieht aus wie ein Abreißkalender: Monat, große Zahl, Wochentag. Darunter steht, wie weit der Tag
+entfernt liegt, zum Beispiel „in 3 Tagen“, und am unteren Rand die Kalenderwoche. Alles, was den Tag selbst
+beschreibt, steht damit auf dem Blatt. Daneben steht nur, was an dem Tag ist. Je weniger Einträge ein Tag
+hat, desto größer stehen sie. Ein Tag ohne Eintrag sagt das ausdrücklich und nennt den nächsten.
 
 ## Geburtstage und Feiertage
 
@@ -184,8 +191,8 @@ Die Wetterseite beantwortet eine Frage nach der anderen.
 Die Seite zeigt wenige Schlagzeilen in großer Schrift statt vieler in kleiner. Ein Bericht zum Weiterlesen
 gehört auf ein anderes Gerät, deshalb führt kein Tipp auf eine Meldung irgendwohin.
 
-- Deutschland, Welt und das Bundesland sind drei Knöpfe, die immer an derselben Stelle stehen. Der gewählte
-  ist dunkel.
+- Das Bundesland, Deutschland und Welt sind drei Knöpfe, die immer an derselben Stelle stehen. Das Nächste
+  kommt zuerst. Der gewählte Knopf ist dunkel.
 - *Politik* und *Menschen* stehen nebeneinander, im Hochformat untereinander, mit je zwei Meldungen.
 - Alle Meldungen eines Teils haben dieselbe Schriftgröße. Sie richtet sich nach dem Platz, damit keine
   Schlagzeile abgeschnitten wird.
@@ -193,7 +200,7 @@ gehört auf ein anderes Gerät, deshalb führt kein Tipp auf eine Meldung irgend
 - Erscheint die Seite von selbst, blättert sie durch alle Teile. Jeder steht 15 Sekunden, denn drei oder vier
   Schlagzeilen sind schnell gelesen. Die Zeit hat in den Einstellungen einen eigenen Regler.
 - Nach einem Tipp blättert sie nicht weiter, denn dann bestimmt die Hand.
-- Ist nicht bekannt, woher die Menschen in den Meldungen kommen, bekommen sie einen eigenen Teil
+- Ist nicht bekannt, woher die Menschen in den Meldungen kommen, bekommen sie als letzten einen eigenen Teil
   *Menschen*. Eine Meldung im falschen Land wäre schlechter als eine ohne Land.
 
 ## Überblick

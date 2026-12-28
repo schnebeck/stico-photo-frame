@@ -7,6 +7,8 @@ package de.schnebeck.photoframe.ui.slideshow
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.EaseOutCubic
 import androidx.compose.animation.core.Easing
@@ -17,6 +19,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -41,7 +44,8 @@ private const val LEAF_MILLIS = 250
 /**
  * Shows the current slide and changes to the next one with the chosen transition. With [pages], the
  * photo lies on the page of a calendar. Whoever leafs through the photos does not have to wait for a
- * slow transition, and after a swipe the slide moves the way of the hand.
+ * slow transition: the slide moves the way of the hand, or, if the controls are [isTurning] the photos
+ * themselves, changes out of sight.
  */
 @Composable
 fun SlideStage(
@@ -51,6 +55,7 @@ fun SlideStage(
     pages: CalendarPages?,
     isMoving: Boolean,
     lift: PhotoLift,
+    isTurning: Boolean,
 ) {
     val border = pages?.paper ?: borderColor(appearance)
     val ground = if (slideshow.transition == TransitionStyle.DIP_TO_BLACK) Color.Black else border
@@ -60,8 +65,9 @@ fun SlideStage(
         transitionSpec = {
             val swipe = targetState.swipe
             when {
-                swipe != null -> slideBy(swipe.step, SWIPE_DISTANCE_DIVISOR, LEAF_MILLIS, EaseOutCubic)
+                isTurning -> EnterTransition.None togetherWith ExitTransition.None
                 lift.progress() > 0f -> transitionFor(TransitionStyle.CROSSFADE, LEAF_MILLIS)
+                swipe != null -> slideBy(swipe.step, SWIPE_DISTANCE_DIVISOR, LEAF_MILLIS, EaseOutCubic)
                 else -> transitionFor(slideshow.transition, slideshow.transitionMillis)
             }
         },
@@ -69,9 +75,8 @@ fun SlideStage(
         label = "slide",
     ) { slide ->
         val area = remember(slide, pages) { pages?.layoutFor(slide)?.photo }
-        SlideView(slide, slideshow, appearance, border, area, isMoving, lift, remember(slide, pages, lift) {
-            lift.shiftOf(slide, pages)
-        })
+        val shift = remember(slide, pages, lift) { lift.shiftOf(slide, pages) }
+        SlideView(slide, slideshow, appearance, border, area, isMoving, lift, shift, hasPhotos = !isTurning)
     }
 }
 

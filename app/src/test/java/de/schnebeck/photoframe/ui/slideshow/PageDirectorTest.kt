@@ -69,7 +69,7 @@ class PageDirectorTest {
             director.onTimeOver()
             open?.page
         }
-        assertEquals(listOf(FramePage.News(NewsScope.HOME), FramePage.News(NewsScope.REGION), null), shown)
+        assertEquals(listOf(FramePage.News(NewsScope.REGION), FramePage.News(NewsScope.HOME), null), shown)
         assertFalse(director().openIfAvailable(Interlude.NEWS))
     }
 

@@ -9,7 +9,7 @@ import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.PhotoOrientation
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
 import de.schnebeck.photoframe.domain.slideshow.RoundPlace
-import de.schnebeck.photoframe.domain.slideshow.Slide
+import de.schnebeck.photoframe.ui.common.Swipe
 import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,7 +47,10 @@ class PhotoQueueTest {
     private fun current(): Photo? = runBlocking { queue.current.first()?.photos?.first() }
 
     private fun neighbours(isCovered: Boolean): List<Photo?> = runBlocking {
-        queue.neighbours(flowOf(isCovered)).first().toList().map { slide: Slide? -> slide?.photos?.first() }
+        val around = queue.surroundings(flowOf(isCovered)).first()
+        assertEquals(current(), around.current?.photos?.first())
+        assertEquals(isCovered, around.isCovered)
+        listOf(around.previous, around.next).map { it?.photos?.first() }
     }
 
     private val a = photos[0]
@@ -58,9 +61,9 @@ class PhotoQueueTest {
     fun `a photo stands between its neighbours`() {
         assertEquals(b, current())
         assertEquals(listOf(a, c), neighbours(isCovered = false))
-        queue.browse(isForward = true, isCovered = false)
+        queue.browse(Swipe.FORWARD, isCovered = false)
         assertEquals(c, current())
-        queue.browse(isForward = false, isCovered = false)
+        queue.browse(Swipe.BACK, isCovered = false)
         assertEquals(b, current())
     }
 
@@ -69,23 +72,23 @@ class PhotoQueueTest {
         // The page appears after b, and c is prepared below it
         queue.prepareNext(isCovered = true)
         assertEquals(listOf(b, c), neighbours(isCovered = true))
-        queue.browse(isForward = true, isCovered = true)
+        queue.browse(Swipe.FORWARD, isCovered = true)
         assertEquals(c, current())
     }
 
     @Test
     fun `the way back from such a page leads to the photo before it`() {
         queue.prepareNext(isCovered = true)
-        queue.browse(isForward = false, isCovered = true)
+        queue.browse(Swipe.BACK, isCovered = true)
         assertEquals(b, current())
     }
 
     @Test
     fun `a page opened above a photo stands behind it`() {
         assertEquals(listOf(b, c), neighbours(isCovered = true))
-        queue.browse(isForward = false, isCovered = true)
+        queue.browse(Swipe.BACK, isCovered = true)
         assertEquals(b, current())
-        queue.browse(isForward = true, isCovered = true)
+        queue.browse(Swipe.FORWARD, isCovered = true)
         assertEquals(c, current())
     }
 
@@ -123,16 +126,27 @@ class PhotoQueueTest {
         assertEquals(RoundPlace("d.jpg", 3, 3), places.last())
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `whoever shows the new photo at once already knows the way to it`() = runTest(UnconfinedTestDispatcher()) {
+        val ways = mutableListOf<Swipe?>()
+        queue.current.onEach { ways += queue.swipe }.launchIn(backgroundScope)
+        queue.browse(Swipe.FORWARD, isCovered = false)
+        queue.browse(Swipe.BACK, isCovered = false)
+        queue.next()
+        assertEquals(listOf(null, Swipe.FORWARD, Swipe.BACK, null), ways)
+    }
+
     @Test
     fun `a wished photo has the photos around it as neighbours`() {
         val wished = photo("wished")
         queue.wish(wished)
         assertEquals(wished, current())
         assertEquals(listOf(b, c), neighbours(isCovered = false))
-        queue.browse(isForward = false, isCovered = false)
+        queue.browse(Swipe.BACK, isCovered = false)
         assertEquals(b, current())
         queue.wish(wished)
-        queue.browse(isForward = true, isCovered = false)
+        queue.browse(Swipe.FORWARD, isCovered = false)
         assertEquals(c, current())
     }
 }

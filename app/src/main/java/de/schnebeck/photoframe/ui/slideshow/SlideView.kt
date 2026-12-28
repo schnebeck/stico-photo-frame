@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.BlendMode
@@ -47,7 +48,7 @@ private val BackdropShade = Color(0xFF6E6E6E)
 /**
  * One slide: border or blurred backdrop, and in front of it the photos, if given on [photoArea]. The
  * slow camera movement rests unless [isMoving]. The [lift] takes the photos to their smaller place
- * beside the controls by means of [shift].
+ * beside the controls by means of [shift]. Without photos, everything else is there.
  */
 @Composable
 fun SlideView(
@@ -59,6 +60,7 @@ fun SlideView(
     isMoving: Boolean,
     lift: PhotoLift,
     shift: AreaShift,
+    hasPhotos: Boolean = true,
 ) {
     Box(Modifier.fillMaxSize().background(borderColor)) {
         slide.backdrop?.let { backdrop ->
@@ -80,7 +82,7 @@ fun SlideView(
         }
         val motion = if (slideshow.kenBurns) slide.motion else KenBurnsMotion.NONE
         val space = if (photoArea == null) Modifier.fillMaxSize() else Modifier.place(photoArea)
-        Box(Modifier.fillMaxSize().lifted(shift, lift.progress)) {
+        Box(Modifier.fillMaxSize().alpha(if (hasPhotos) 1f else 0f).lifted(shift, lift.progress)) {
             Row(space, horizontalArrangement = Arrangement.spacedBy(PairGap)) {
                 slide.pictures.forEach { picture ->
                     Picture(

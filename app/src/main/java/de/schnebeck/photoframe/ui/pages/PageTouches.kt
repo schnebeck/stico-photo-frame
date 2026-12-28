@@ -95,7 +95,9 @@ fun Modifier.pageTouches(
                 touches.onSwipe(swipe)
                 onSwipe(swipe)
             } else if (!accept()) {
+                // The end of a tap would otherwise reach the slideshow below, which has controls of its own
                 down.consume()
+                currentEvent.changes.forEach { it.consume() }
             }
         }
     }

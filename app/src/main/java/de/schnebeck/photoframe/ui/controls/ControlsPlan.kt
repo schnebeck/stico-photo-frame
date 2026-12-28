@@ -66,6 +66,13 @@ class ControlsPlan(private val width: Dp, private val height: Dp, colors: PageCo
     val previous: PageArea = neighbour(isNext = false)
     val next: PageArea = neighbour(isNext = true)
 
+    /** Line with the name below the picture of a neighbour; on a wide display it has none. */
+    val labelHeight: Dp = style.smallIcon
+
+    /** Space for the pictures of the neighbours. */
+    val previousPicture: PageArea = pictureIn(previous)
+    val nextPicture: PageArea = pictureIn(next)
+
     private fun neighbour(isNext: Boolean): PageArea {
         if (style.isWide) {
             val left = if (isNext) width - style.padding - sideWidth else style.padding
@@ -76,6 +83,14 @@ class ControlsPlan(private val width: Dp, private val height: Dp, colors: PageCo
         val left = if (isNext) style.padding + half + style.gap else style.padding
         val above = top + photoHeight + textHeight + style.gap
         return area(left, above, half, height - barsHeight - above - style.gap)
+    }
+
+    private fun pictureIn(place: PageArea): PageArea {
+        if (style.isWide) {
+            return place
+        }
+        val inner = place.inset(style.gap.value / 2)
+        return inner.copy(height = inner.height - labelHeight.value - style.gap.value / 2)
     }
 
     private fun area(left: Dp, top: Dp, width: Dp, height: Dp) =

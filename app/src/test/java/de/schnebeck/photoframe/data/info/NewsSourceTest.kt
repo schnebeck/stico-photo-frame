@@ -118,7 +118,8 @@ class NewsSourceTest {
     fun `people have a page of their own while nobody knows their country`() = runTest {
         refuse("wikipedia.org", code = 403)
         val report = load()
-        assertEquals(NewsScope.entries, report.scopes(now))
+        val order = listOf(NewsScope.REGION, NewsScope.HOME, NewsScope.WORLD, NewsScope.PEOPLE)
+        assertEquals(order, report.scopes(now))
         val shown = report.texts(NewsScope.PEOPLE, NewsTopic.PEOPLE)
         val names = listOf("Ann Lee", "Paul Muster", "Eva Beispiel")
         assertEquals(names, names.zip(shown).filter { (name, title) -> title.startsWith(name) }.map { it.first })
@@ -167,7 +168,7 @@ class NewsSourceTest {
     @Test
     fun `headlines disappear when they are old`() = runTest {
         val report = load()
-        assertEquals(listOf(NewsScope.HOME, NewsScope.WORLD, NewsScope.REGION), report.scopes(now))
+        assertEquals(listOf(NewsScope.REGION, NewsScope.HOME, NewsScope.WORLD), report.scopes(now))
         // The budget has grown too old meanwhile, the report as a whole has not
         val later = now.plus(Duration.ofHours(6))
         val politics = report.page(NewsScope.HOME, later).first { it.topic == NewsTopic.POLITICS }

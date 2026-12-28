@@ -46,7 +46,7 @@ fun NewsPage(
     now: LocalDateTime,
     colors: PageColors,
     onClose: () -> Unit,
-    first: NewsScope = NewsScope.HOME,
+    first: NewsScope? = null,
 ) {
     var chosen by remember { mutableStateOf(first) }
     val scopes = remember(report, now) { report?.scopes(Instant.now()).orEmpty() }

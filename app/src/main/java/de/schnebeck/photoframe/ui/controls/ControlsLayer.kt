@@ -58,7 +58,8 @@ class ControlsContent(
 
 /**
  * The controls around the photo, which itself belongs to the slideshow below them. The bars rise from
- * the lower edge and the neighbours come in from the sides as [lift] approaches 1.
+ * the lower edge and the neighbours come in from the sides as [lift] approaches 1. During a [turn] all
+ * photos are on their way here, and the slideshow leaves the place of the photo free.
  */
 @Composable
 fun ControlsLayer(
@@ -68,15 +69,19 @@ fun ControlsLayer(
     actions: FrameActions,
     onEnlarge: () -> Unit,
     startsAsking: Boolean = false,
+    turn: PhotoTurn? = null,
 ) {
     val paper = settings.appearance.paper
     val choice = remember(content.slide?.slide?.id, startsAsking) { PhotoChoice(startsAsking) }
     // Taps beside the buttons end here and do not reach the slideshow
     BoxWithConstraints(Modifier.fillMaxSize().pointerInput(Unit) { swallowTouches() }) {
         val plan = remember(maxWidth, maxHeight, paper) { ControlsPlan(maxWidth, maxHeight, PageColors.of(paper)) }
-        val areas = targetsOf(content.slide, settings, maxWidth, maxHeight)
+        val targets = rememberTargets(settings, maxWidth, maxHeight)
+        val areas = remember(content.slide, targets) { targets.of(content.slide) }
         Box(Modifier.fillMaxSize().graphicsLayer { alpha = lift() }) {
-            Targets(areas, choice, plan, onEnlarge)
+            if (turn == null) {
+                Targets(areas, choice, plan, onEnlarge)
+            }
             if (content.slide != null) {
                 PhotoText(content, choice, plan)
             }
@@ -87,8 +92,9 @@ fun ControlsLayer(
             }
             Box(Modifier.place(place), contentAlignment = Alignment.Center) { HideQuestion(plan.style) }
         } else {
-            Neighbours(content, plan, maxWidth, lift, actions)
+            Neighbours(content, plan, maxWidth, lift, turn, actions)
         }
+        turn?.let { TurningPhotos(it, plan, settings.appearance.autoEnhance, targets::of) }
         Column(
             Modifier
                 .align(Alignment.BottomStart)
@@ -104,19 +110,26 @@ fun ControlsLayer(
     }
 }
 
-/** Where the photos, or the page in their place, have come to rest. */
-@Composable
-private fun targetsOf(slide: LoadedSlide?, settings: FrameSettings, width: Dp, height: Dp): List<PageArea> {
-    val lift = rememberPhotoLift(width, height, settings.appearance.paper) { 1f }
-    return remember(slide, settings, lift) {
+/** Where photos, or a page in their place, have come to rest. */
+private class PhotoTargets(
+    private val lift: PhotoLift,
+    private val pages: CalendarPages?,
+    private val width: Dp,
+    private val height: Dp,
+) {
+    fun of(slide: LoadedSlide?): List<PageArea> {
         if (slide == null) {
-            listOf(lift.pageShift.moved(PageArea(0f, 0f, width.value, height.value)))
-        } else {
-            val pages = CalendarPages.of(width, height, settings)
-            val shift = lift.shiftOf(slide, pages)
-            lift.areasOf(slide, pages).map(shift::moved)
+            return listOf(lift.pageShift.moved(PageArea(0f, 0f, width.value, height.value)))
         }
+        val shift = lift.shiftOf(slide, pages)
+        return lift.areasOf(slide, pages).map(shift::moved)
     }
+}
+
+@Composable
+private fun rememberTargets(settings: FrameSettings, width: Dp, height: Dp): PhotoTargets {
+    val lift = rememberPhotoLift(width, height, settings.appearance.paper) { 1f }
+    return remember(settings, lift) { PhotoTargets(lift, CalendarPages.of(width, height, settings), width, height) }
 }
 
 /** A tap makes the photo large again. Of a pair, the one the buttons act on has a frame; the other can be chosen. */

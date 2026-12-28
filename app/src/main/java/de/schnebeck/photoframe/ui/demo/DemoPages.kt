@@ -36,8 +36,8 @@ class DemoPages(private val base: FrameSettings) {
         ),
         DemoStep(
             CoreR.string.news_title,
-            page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.HOME)),
             page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.REGION)),
+            page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.HOME)),
         ),
         DemoStep(
             CoreR.string.quotes_title,

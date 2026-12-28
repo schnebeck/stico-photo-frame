@@ -21,6 +21,7 @@ import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.controls.ControlsContent
 import de.schnebeck.photoframe.ui.controls.ControlsLayer
 import de.schnebeck.photoframe.ui.controls.LiftedPage
+import de.schnebeck.photoframe.ui.controls.PhotoTurn
 import de.schnebeck.photoframe.ui.day.DaySceneView
 import de.schnebeck.photoframe.ui.notes.KeptNotesPage
 import de.schnebeck.photoframe.ui.notes.NotesPage
@@ -35,11 +36,16 @@ import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.pages.PageView
 import de.schnebeck.photoframe.ui.pages.hasHeadlines
 
-/** The page that is open above the photo, with the data it shows, and the controls as far as [lift] says. */
+/**
+ * The page that is open above the photo, with the data it shows, and the controls as far as [lift] says.
+ * They stand around the [row] of photos, or move it during a [turn].
+ */
 @Composable
 fun SlideshowPages(
     view: PageView,
     lift: State<Float>,
+    row: PhotoRow,
+    turn: PhotoTurn?,
     viewModel: SlideshowViewModel,
     settings: FrameSettings,
     isAwake: Boolean,
@@ -53,7 +59,7 @@ fun SlideshowPages(
         onTouch = pages::onTouched,
         onTimeOver = pages::onTimeOver,
         onSwipe = { viewModel.leafing.onSwipe(it, view.hasControls) },
-        controls = { Controls(view, lift, viewModel, settings, actions) },
+        controls = { Controls(view, lift, row, turn, viewModel, settings, actions) },
     ) { open ->
         if (open.isPicture) {
             LiftedPage(settings.appearance.paper, { lift.value }) {
@@ -108,6 +114,8 @@ private fun Page(
 private fun Controls(
     view: PageView,
     lift: State<Float>,
+    row: PhotoRow,
+    turn: PhotoTurn?,
     viewModel: SlideshowViewModel,
     settings: FrameSettings,
     actions: FrameActions,
@@ -121,27 +129,26 @@ private fun Controls(
     if (!isVisible && !view.hasControls) {
         return
     }
-    val slide by viewModel.shown.collectAsStateWithLifecycle()
-    val neighbours by viewModel.neighbours.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
     val info = rememberFrameInfo()
     val open = base ?: return
     val content = ControlsContent(
-        slide = slide.takeUnless { open.isPicture },
-        previous = neighbours.first,
-        next = neighbours.second,
+        slide = row.slide.takeUnless { open.isPicture },
+        previous = row.around.previous,
+        next = row.around.next,
         isPlaying = isPlaying,
         hasNews = settings.interludes.hasNews && info.hasHeadlines(),
         hasQuote = settings.interludes.hasQuote && info.hasQuote,
     )
-    ControlsLayer(content, settings, { lift.value }, actions, onEnlarge = {
+    val enlarge = {
         when (open.page) {
             FramePage.Photos -> actions.close()
             // The scene plays on in its full size
             FramePage.Quote -> view.touches.hideMenu()
             else -> actions.open(open.page)
         }
-    })
+    }
+    ControlsLayer(content, settings, { lift.value }, actions, enlarge, turn = turn)
 }
 
 private class FrameConnection(

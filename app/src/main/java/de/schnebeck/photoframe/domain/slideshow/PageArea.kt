@@ -24,6 +24,14 @@ data class PageArea(
         )
     }
 
+    /** Area on the way to [end]; the progress runs from 0, which is this area, to 1. */
+    fun towards(end: PageArea, progress: Float) = PageArea(
+        left = left + (end.left - left) * progress,
+        top = top + (end.top - top) * progress,
+        width = width + (end.width - width) * progress,
+        height = height + (end.height - height) * progress,
+    )
+
     fun inset(margin: Float) = PageArea(left + margin, top + margin, width - 2 * margin, height - 2 * margin)
 }
 

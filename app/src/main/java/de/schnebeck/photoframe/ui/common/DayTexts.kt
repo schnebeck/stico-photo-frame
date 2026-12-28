@@ -19,6 +19,8 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
+import java.time.temporal.WeekFields
+import java.util.Locale
 
 @Composable
 fun rememberSpecialDays(info: FrameInfo, today: LocalDate): SpecialDays =
@@ -36,6 +38,9 @@ fun relativeDay(today: LocalDate, date: LocalDate): String {
         else -> pluralStringResource(R.plurals.day_days_ago, -days, -days)
     }
 }
+
+/** Number of the week by the rules of the region, which also decide on which day a week begins. */
+fun weekNumber(date: LocalDate, locale: Locale): Int = date.get(WeekFields.of(locale).weekOfWeekBasedYear())
 
 /** Day and time of [moment]; the last two days have names. */
 @Composable

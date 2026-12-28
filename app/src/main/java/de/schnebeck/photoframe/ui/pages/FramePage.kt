@@ -36,7 +36,8 @@ sealed class FramePage(
     /** Folders and settings. */
     data object More : FramePage()
 
-    data class News(val first: NewsScope = NewsScope.HOME) : FramePage(patience = 3, interlude = Interlude.NEWS)
+    /** Begins with [first], or without it with the first part there is. */
+    data class News(val first: NewsScope? = null) : FramePage(patience = 3, interlude = Interlude.NEWS)
 
     /** Notes nobody has confirmed yet. */
     data object Notes : FramePage()

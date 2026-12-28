@@ -51,6 +51,15 @@ class PageAreaTest {
         assertEquals(50f, shift.top(HALF) + photo.top * shift.scale(HALF), TOLERANCE)
     }
 
+    @Test
+    fun `between two areas every edge moves evenly, too`() {
+        val start = PageArea(200f, 100f, 600f, 400f)
+        val end = PageArea(0f, 200f, 100f, 200f)
+        assertEquals(start, start.towards(end, 0f))
+        assertEquals(PageArea(100f, 150f, 350f, 300f), start.towards(end, HALF))
+        assertEquals(end, start.towards(end, 1f))
+    }
+
     private companion object {
         const val TOLERANCE = 0.01f
         const val HALF = 0.5f

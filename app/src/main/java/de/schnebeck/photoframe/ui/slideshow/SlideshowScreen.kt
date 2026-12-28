@@ -31,6 +31,7 @@ import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.common.FrameTouch
 import de.schnebeck.photoframe.ui.common.LocalFrameTouch
 import de.schnebeck.photoframe.ui.common.swipes
+import de.schnebeck.photoframe.ui.controls.rememberPhotoTurn
 import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.OpenPage
 import de.schnebeck.photoframe.ui.pages.rememberPageView
@@ -88,12 +89,15 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
                     animationSpec = tween(OpenPage.LIFT_MILLIS),
                     label = "lift",
                 )
+                val row by viewModel.row.collectAsStateWithLifecycle()
+                val turn = rememberPhotoTurn(row, view.hasControls) { lift.value }
                 settings?.let { current ->
                     // A screen reader only reads what is visible, not the frame below an open page
                     val semantics = if (open == null) Modifier else Modifier.clearAndSetSemantics { }
                     val turned = semantics.swipes { viewModel.leafing.onSwipe(it, hasControls = false) }
-                    Photo(viewModel, current, isCovered = open != null, { lift.value }, turned)
-                    SlideshowPages(view, lift, viewModel, current, isAwake, onOpenSettings)
+                    val isTurning = turn != null
+                    Photo(viewModel, row.slide, current, isCovered = open != null, { lift.value }, isTurning, turned)
+                    SlideshowPages(view, lift, row, turn, viewModel, current, isAwake, onOpenSettings)
                 }
             }
         }
@@ -111,18 +115,20 @@ private class PageTouch(private val pages: PageDirector) : FrameTouch {
 @Composable
 private fun Photo(
     viewModel: SlideshowViewModel,
+    slide: LoadedSlide?,
     settings: FrameSettings,
     isCovered: Boolean,
     lift: () -> Float,
+    isTurning: Boolean,
     modifier: Modifier,
 ) {
-    val slide by viewModel.shown.collectAsStateWithLifecycle()
     val place by viewModel.place.collectAsStateWithLifecycle()
     val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
     val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
     val timer by viewModel.timer.collectAsStateWithLifecycle()
-    FrameView(slide, place, settings, timer, isMoving = isPlaying && !isCovered, modifier, lift) { area ->
+    val isMoving = isPlaying && !isCovered
+    FrameView(slide, place, settings, timer, isMoving, modifier, lift, isTurning) { area ->
         EmptyFrame(syncStatus, activeFolder, area)
     }
 }

@@ -57,6 +57,19 @@ class ControlsPlanTest {
     }
 
     @Test
+    fun `the picture of a neighbour is in its place, with room for the name below it`() {
+        for ((width, height) in displays) {
+            val plan = plan(width.dp, height.dp)
+            for ((picture, place) in listOf(plan.previousPicture to plan.previous, plan.nextPicture to plan.next)) {
+                assertTrue(picture.width > 0 && picture.height > 0, "$picture")
+                assertTrue(picture.left >= place.left && picture.right <= place.right + TOLERANCE)
+                val name = if (plan.style.isWide) 0f else plan.labelHeight.value
+                assertTrue(picture.top >= place.top && picture.bottom + name <= place.bottom + TOLERANCE)
+            }
+        }
+    }
+
+    @Test
     fun `on a wide display the outer buttons stand below the neighbours`() {
         val plan = plan(1280.dp, 800.dp)
         assertEquals(plan.previous.width, plan.sideWidth.value, TOLERANCE)

@@ -37,7 +37,7 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
     val current: Flow<Slide?> = combine(playlist, wished) { list, wish -> wish ?: list.current }
         .distinctUntilChanged()
 
-    /** Movement of the hand that has led to the current slide, or null if it came by a button or in time. */
+    /** The way in which a hand has turned to the current slide, or null if it came in time. */
     var swipe: Swipe? = null
         private set
 
@@ -53,11 +53,15 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
 
     fun next() {
         swipe = null
+        goToNext()
+    }
+
+    private fun goToNext() {
         mutableWished.value = null
         playlist.update { it.next() }
     }
 
-    fun previous() {
+    private fun goToPrevious() {
         // The way back from a wished photo leads to the one before it
         if (mutableWished.getAndUpdate { null } == null) {
             playlist.update { it.previous() }
@@ -76,17 +80,17 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
     }
 
     /**
-     * The slides before and after what is on display. A page that covers the photos stands between
-     * two slides itself, and the one below it is its neighbour on one side.
+     * The current slide with the ones before and after what is on display. A page that covers the photos
+     * stands between two slides itself, and the one below it is its neighbour on one side.
      */
-    fun neighbours(isCovered: Flow<Boolean>): Flow<Pair<Slide?, Slide?>> =
+    fun surroundings(isCovered: Flow<Boolean>): Flow<Surroundings> =
         combine(playlist, wished, isWaiting, isCovered) { list, wish, waiting, covered ->
             val before = if (wish == null) list.preceding else list.current
             val here = wish ?: list.current
             when {
-                !covered -> before to list.upcoming
-                waiting -> before to here
-                else -> here to list.upcoming
+                !covered -> Surroundings(here, before, list.upcoming)
+                waiting -> Surroundings(here, before, here, isCovered = true)
+                else -> Surroundings(here, here, list.upcoming, isCovered = true)
             }
         }
 
@@ -100,14 +104,15 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
             .map { (place, _) -> place }
             .distinctUntilChanged()
 
-    /** Goes to one of the [neighbours]. */
-    fun browse(isForward: Boolean, isCovered: Boolean, swipe: Swipe? = null) {
-        val isBelow = isCovered && isForward == isWaiting.value
+    /** Goes to one of the neighbours, by a swipe or by the button that leads the same way. */
+    fun browse(swipe: Swipe, isCovered: Boolean) {
+        val isBelow = isCovered && swipe.isForward == isWaiting.value
+        // A slide that is already loaded appears while the playlist is still changing
+        this.swipe = swipe
         when {
             isBelow -> Unit
-            isForward -> next()
-            else -> previous()
+            swipe.isForward -> goToNext()
+            else -> goToPrevious()
         }
-        this.swipe = swipe
     }
 }

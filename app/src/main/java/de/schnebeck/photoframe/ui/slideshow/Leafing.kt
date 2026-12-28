@@ -27,7 +27,7 @@ class Leafing(
 
     /** Shows the photo before or after what is on display, together with the controls. */
     fun onBrowse(isForward: Boolean) {
-        leaf(isForward, swipe = null)
+        leaf(if (isForward) Swipe.FORWARD else Swipe.BACK)
         showControls()
     }
 
@@ -39,7 +39,7 @@ class Leafing(
         if (!hasControls && pages.turn(swipe)) {
             return
         }
-        leaf(swipe.isForward, swipe)
+        leaf(swipe)
         if (hasControls) {
             showControls()
         } else {
@@ -55,9 +55,9 @@ class Leafing(
         }
     }
 
-    private fun leaf(isForward: Boolean, swipe: Swipe?) {
+    private fun leaf(swipe: Swipe) {
         preparation?.cancel()
-        queue.browse(isForward, isCovered = pages.page.value.isCovering(), swipe)
+        queue.browse(swipe, isCovered = pages.page.value.isCovering())
     }
 
     private fun showControls() {

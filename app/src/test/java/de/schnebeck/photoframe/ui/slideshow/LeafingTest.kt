@@ -83,7 +83,7 @@ class LeafingTest {
         val leafing = Leafing(this, queue, pages)
         leafing.onBrowse(isForward = true)
         assertEquals("c", shown())
-        assertNull(queue.swipe)
+        assertEquals(Swipe.FORWARD, queue.swipe)
         assertEquals(FramePage.Photos, pages.page.value?.page)
         leafing.onSwipe(Swipe.FORWARD, hasControls = true)
         assertEquals("d", shown())

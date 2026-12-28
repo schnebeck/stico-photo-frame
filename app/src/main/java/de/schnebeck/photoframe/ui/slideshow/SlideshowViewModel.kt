@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -97,9 +98,11 @@ class SlideshowViewModel(
 
     val leafing = Leafing(viewModelScope, queue, pages)
 
-    /** The slides before and after what is on display. */
-    val neighbours: StateFlow<Pair<Slide?, Slide?>> = queue.neighbours(pages.page.map { it.isCovering() })
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null to null)
+    /** The photo on display with its neighbours. All of them change at the same moment. */
+    val row: StateFlow<PhotoRow> =
+        combine(shown, queue.surroundings(pages.page.map { it.isCovering() }), ::PhotoRow)
+            .filter { it.isComplete }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, PhotoRow())
 
     /** Time of one slide together with its transition. */
     private val slideTime = settings.filterNotNull()
