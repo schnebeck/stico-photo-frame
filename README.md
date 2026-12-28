@@ -109,9 +109,18 @@ use only. Both can be switched off.
 The apps were tested with Nextcloud 35 and with Android 7 and 14 on emulators. Both apps should have the same
 version. They speak German and English, depending on the language of the device.
 
+## Download
+
+| App | Package |
+| --- | --- |
+| Photo Frame for the tablet | [`photo-frame-….apk`](https://github.com/schnebeck/photo-frame/releases/latest) |
+| Frame Companion for the phone | [`photo-frame-companion-….apk`](https://github.com/schnebeck/photo-frame-companion/releases/latest) |
+
+Open the package on the device. The first time, Android asks whether apps from this source may be installed.
+
 ## Getting started
 
-1. [Build](#building) the Photo Frame and install it on the tablet. If you only want to have a look, tap *Watch the
+1. [Download](#download) the Photo Frame and install it on the tablet. If you only want to have a look, tap *Watch the
    demo*.
 2. Create an app password in the Nextcloud, best for a separate user with whom only the photo folders are shared.
 3. Type in address, user, app password and folders, or hold them in front of the camera as a QR code.
@@ -152,8 +161,7 @@ the reasons for the design in the [design notes](docs/bedienkonzept.md). These d
 
 ## Building
 
-You need a JDK from version 17 and the Android SDK with platform 37. There are no ready-made packages, the apps are
-built from source:
+You need a JDK from version 17 and the Android SDK with platform 37. This is how to build:
 
 ```sh
 git clone --recurse-submodules https://github.com/schnebeck/photo-frame.git
@@ -163,8 +171,9 @@ adb install -r app/build/outputs/apk/release/photo-frame-*-release.apk
 ```
 
 The Frame Companion is built in the same way, with `photo-frame-companion` instead of `photo-frame` and the folder
-`companion` instead of `app`. The release build is signed with the debug key of the computer that built it. Updates
-can only be installed with the same key.
+`companion` instead of `app`. Packages you build carry the debug key of your own computer, the downloads
+carry the key of the project. Android accepts an update only with the same key; to change between the two, uninstall the
+app first.
 
 The apps are written in Kotlin with Jetpack Compose. Bug reports and suggestions are welcome under
 [Issues](https://github.com/schnebeck/photo-frame/issues).

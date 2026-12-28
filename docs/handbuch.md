@@ -406,9 +406,27 @@ Rahmen und Rahmen-Begleiter tragen dieselbe Versionsnummer. Sie steht in `app/bu
 
 Bleibt `adb install` unter Android 7 stehen, hilft die zusätzliche Angabe `--no-streaming`.
 
-Die Release-Fassung ist mit dem Debug-Schlüssel des Rechners signiert, auf dem sie gebaut wurde.
-Ein Update lässt sich nur mit demselben Schlüssel installieren. Vor einer Veröffentlichung gehört ein
-eigener Schlüssel in `app/build.gradle.kts`.
+## Signatur und Updates
+
+Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
+
+- Die [Pakete zum Herunterladen](https://github.com/schnebeck/photo-frame/releases) sind mit dem Schlüssel des Projekts
+  signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
+  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`.
+  Prüfen lässt er sich mit `apksigner verify --print-certs <Paket>`.
+- Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
+
+Wer vom einen zum anderen wechselt, muss die App vorher deinstallieren. Auf dem Tablet gehen dabei Zugang,
+Einstellungen, Herzen und ausgeblendete Fotos verloren, in der Nextcloud bleibt alles, wie es ist. So gelingt der Umzug:
+
+1. Unter *Einstellungen → Teilnehmer* alle Teilnehmer ausschließen, ihre Fotos aber nicht löschen. Damit verschwinden
+   die Freigabelinks aus der Nextcloud, die sonst übrig blieben.
+2. Ist das Tablet vollständig gesperrt, die Sperre unter *Einstellungen → Gerät* aufheben.
+3. *Einstellungen → Nextcloud → Auf ein anderes Gerät übertragen* öffnen und den QR-Code mit dem Handy abfotografieren.
+4. Die App deinstallieren, das andere Paket installieren und das Foto vor die Kamera des Tablets halten.
+5. Das Foto löschen, denn der Code enthält das App-Passwort.
+6. Die Teilnehmer neu einladen. Fotos, die sie geschickt haben, liegen in der Nextcloud im Ordner `PhotoFrame`. Sollen
+   sie weiter laufen, verschiebt man sie in einen der Fotoordner.
 
 ## Aufbau
 

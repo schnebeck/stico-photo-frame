@@ -2,140 +2,157 @@
 
 # Fotorahmen für Nextcloud
 
-Zwei Android-Apps machen aus einem Tablet einen Fotorahmen, den die ganze Familie füllt. Der **Fotorahmen**
-läuft auf dem Tablet und zeigt Bilder aus der eigenen Nextcloud, dazu Uhr, Kalender, Wetter und Geburtstage.
-Mit dem **Rahmen-Begleiter** auf dem Handy schicken Familie und Freunde Fotos und Notizen dorthin, auch von
-unterwegs. Dazwischen steht nur die eigene Nextcloud: kein fremder Fotodienst, kein Abo, keine Werbung, keine
-Google-Dienste.
+Ein Tablet im Wohnzimmer, darauf die Fotos der Familie: Der **Fotorahmen** holt sie aus der eigenen Nextcloud und
+zeigt daneben Uhrzeit, Kalender, Wetter und die nächsten Geburtstage. Nachschub kommt vom Handy. Wer eingeladen ist,
+schickt mit dem **Rahmen-Begleiter** Fotos und kurze Notizen auf den Rahmen, vom Sofa aus oder aus dem Urlaub.
+
+Beide Apps kommen ohne Google-Dienste, Werbung und Abo aus. Auch ein fremder Fotodienst ist nicht im Spiel: Die Bilder
+bleiben in der eigenen Nextcloud und auf den Geräten der Familie.
 
 <p align="center">
-  <img src="docs/screenshots/de/title.png" width="900" alt="Tablet mit Foto, Uhr, Wetter und Monatskalender, daneben das Handy mit dem Rahmen-Begleiter">
-  <br><sub>Links der Fotorahmen, rechts der Rahmen-Begleiter. Alle Bilder, Namen und Meldungen auf dieser Seite sind erfunden.</sub>
+  <img src="docs/screenshots/de/title.png" width="900" alt="Tablet mit Foto, Uhr, Wetter und Monatskalender, daneben ein Handy mit dem Rahmen-Begleiter">
+  <br><sub>Links der Rahmen auf dem Tablet, rechts der Begleiter auf dem Handy. Bilder, Namen und Meldungen auf dieser Seite sind erfunden.</sub>
 </p>
 
-| App | Gerät | Projekt |
-| --- | --- | --- |
-| Fotorahmen | Tablet, das im Wohnzimmer steht oder hängt | [`photo-frame`](https://github.com/schnebeck/photo-frame) (hier) |
-| Rahmen-Begleiter | Handys von Familie und Freunden | [`photo-frame-companion`](https://github.com/schnebeck/photo-frame-companion) |
-| gemeinsame Bibliothek | | [`photo-frame-core`](https://github.com/schnebeck/photo-frame-core) |
+| Projekt | Inhalt |
+| --- | --- |
+| [`photo-frame`](https://github.com/schnebeck/photo-frame) | der Fotorahmen, die App für das Tablet (dieses Projekt) |
+| [`photo-frame-companion`](https://github.com/schnebeck/photo-frame-companion) | der Rahmen-Begleiter, die App für das Handy |
+| [`photo-frame-core`](https://github.com/schnebeck/photo-frame-core) | Programmteile, die beide Apps gemeinsam nutzen |
 
-Der Fotorahmen läuft auch allein. Der Rahmen-Begleiter braucht einen Fotorahmen, der ihn eingeladen hat.
+Der Rahmen funktioniert auch ohne Handy. Der Begleiter dagegen braucht einen Rahmen, der ihn einlädt.
 
-## Für wen
+## Für wen ist das gedacht?
 
-- **Familien mit Eltern oder Großeltern**, die Fotos sehen möchten, ohne ein Konto oder ein Smartphone zu
-  brauchen. Der laufende Rahmen ist für Menschen über 80 gestaltet: große Schrift, große Knöpfe mit
-  Beschriftung, eine einzige Regel – antippen, was man meint.
-- **Wer schon eine Nextcloud betreibt** und seine Fotos dort lassen möchte.
-- **Wer ein älteres Tablet weiter nutzen will.** Der Rahmen ist für Geräte ab Android 7 und 1 GB Arbeitsspeicher
-  ausgelegt.
-- **Wer ein Gerät für andere betreut.** Einrichten geht per QR-Code, vieles danach vom Handy aus.
+- **Für Eltern und Großeltern.** Sie sehen neue Fotos, ohne sich mit Konten, Passwörtern oder einem Smartphone
+  herumzuschlagen. Schrift und Knöpfe sind so groß, dass man auch mit über 80 gut damit zurechtkommt. Merken muss man
+  sich nur eines: Was einen interessiert, tippt man an.
+- **Für alle, die schon eine Nextcloud haben** und ihre Fotos nicht noch irgendwo anders hochladen wollen.
+- **Für das alte Tablet in der Schublade.** Android 7 und 1 GB Arbeitsspeicher sollten es mindestens sein.
+- **Für diejenigen, die sich um die Technik kümmern.** Eingerichtet ist der Rahmen mit einem QR-Code. Fotos, Ordner und
+  die meisten Einstellungen lassen sich danach vom Handy aus pflegen.
 
-Nicht gedacht ist der Rahmen für öffentliche Anzeigen, denn Schlagzeilen und Tagesbild sind nur für den privaten
-Gebrauch frei. Beides lässt sich abschalten.
+Für Schaufenster oder Wartezimmer ist der Rahmen nicht gemacht, denn die Schlagzeilen und das Bild des Tages sind nur
+für den privaten Gebrauch frei. Beides lässt sich abschalten.
 
-## Was der Rahmen zeigt
+## So sieht das aus
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/de/pair.png" width="410" alt="Zwei Hochkantfotos nebeneinander"><br><sub><b>Fotokalender</b><br>Foto, Uhr, Wetter, Monat und nächstes Ereignis. Zwei Hochkantfotos stehen als Paar nebeneinander.</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/de/touch.png" width="410" alt="Knöpfe um das Foto"><br><sub><b>Ein Tipp genügt</b><br>Das Foto bleibt zu sehen, darum erscheinen die Nachbarfotos und beschriftete Knöpfe.</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/de/pair.png" width="410" alt="Zwei Hochkantfotos nebeneinander"><br><sub><b>Fotokalender</b><br>Neben dem Foto stehen Uhrzeit, Wetter, Kalender und der nächste Geburtstag. Hochkantfotos kommen zu zweit.</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/de/touch.png" width="410" alt="Knöpfe um das Foto"><br><sub><b>Bedienung</b><br>Ein Tipp auf das Foto holt die Knöpfe hervor. Das Foto bleibt dabei zu sehen.</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/de/overview.png" width="410" alt="Überblick"><br><sub><b>Überblick</b><br>Uhrzeit, Datum, Wetter und die nächsten Geburtstage und Feiertage</sub></td>
-    <td align="center"><img src="docs/screenshots/de/weather.png" width="410" alt="Wetterseite"><br><sub><b>Wetter</b><br>Heute, die nächsten Tage und Messwerte</sub></td>
+    <td align="center"><img src="docs/screenshots/de/overview.png" width="410" alt="Überblick"><br><sub><b>Überblick</b><br>Wie spät ist es, wie wird das Wetter, wer hat bald Geburtstag?</sub></td>
+    <td align="center"><img src="docs/screenshots/de/weather.png" width="410" alt="Wetterseite"><br><sub><b>Wetter</b><br>Heute, die nächsten fünf Tage und die Messwerte für alle, die es genau wissen wollen</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/de/notes.png" width="410" alt="Notizen vom Handy"><br><sub><b>Notizen vom Handy</b><br>Sie bleiben stehen, bis jemand tippt. Der Absender sieht, wann das war.</sub></td>
-    <td align="center"><img src="docs/screenshots/de/news.png" width="410" alt="Nachrichtenseite"><br><sub><b>Nachrichten</b><br>Schlagzeilen aus dem Bundesland, Deutschland und der Welt</sub></td>
+    <td align="center"><img src="docs/screenshots/de/notes.png" width="410" alt="Notizen vom Handy"><br><sub><b>Notizen</b><br>Kurze Nachrichten vom Handy. Sie bleiben stehen, bis jemand auf den Bildschirm tippt, und wer sie geschickt hat, sieht das.</sub></td>
+    <td align="center"><img src="docs/screenshots/de/news.png" width="410" alt="Nachrichtenseite"><br><sub><b>Nachrichten</b><br>Schlagzeilen aus dem eigenen Bundesland, aus Deutschland und aus aller Welt</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/de/day.png" width="410" alt="Kalenderblatt"><br><sub><b>Kalenderblatt</b><br>Ein Tipp auf einen Tag zeigt, wer Geburtstag hat und wie lange es noch dauert.</sub></td>
-    <td align="center"><img src="docs/screenshots/de/dayline.png" width="410" alt="Tagesleiste unter dem Foto"><br><sub><b>Tagesleiste</b><br>Die schmale Ansicht lässt dem Foto mehr Platz.</sub></td>
+    <td align="center"><img src="docs/screenshots/de/day.png" width="410" alt="Kalenderblatt"><br><sub><b>Kalenderblatt</b><br>Tippt man auf einen Tag, steht dort, wer Geburtstag hat und wie lange es noch hin ist.</sub></td>
+    <td align="center"><img src="docs/screenshots/de/dayline.png" width="410" alt="Tagesleiste unter dem Foto"><br><sub><b>Tagesleiste</b><br>Für alle, denen das Foto wichtiger ist als der Kalender</sub></td>
   </tr>
 </table>
+
+## Was der Rahmen kann
 
 **Fotos**
 
-- Bilder aus frei wählbaren Ordnern der Nextcloud (JPEG, PNG, WebP). Der Rahmen liest diese Ordner nur und
-  ändert darin nichts.
-- Verkleinerte Kopien liegen auf dem Gerät. Ohne Internet läuft die Diashow weiter.
-- Überblenden, über Schwarz oder schieben, dazu ein langsamer Zoom. Bildtexte kommen aus den XMP-Daten.
-- Lieblingsfotos erscheinen häufiger, einzelne Fotos lassen sich ausblenden.
-- Quer- und Hochformat. Der Rahmen rechnet für jedes Foto aus, wo Kalender und Uhr am wenigsten Platz kosten.
+- Welche Ordner der Nextcloud laufen, legt man selbst fest. Gelesen werden JPEG, PNG und WebP. An den Originalen ändert
+  der Rahmen nichts.
+- Fällt das Internet aus, läuft die Diashow einfach weiter, denn verkleinerte Kopien liegen auf dem Tablet.
+- Lieblingsfotos kommen öfter dran. Was man nicht mehr sehen mag, blendet man aus.
+- Die Fotos werden überblendet oder weitergeschoben, wenn man möchte mit langsamem Zoom. Ist im Foto ein Bildtext
+  gespeichert, steht er dabei.
+- Das Tablet kann quer oder hochkant stehen. Uhr und Kalender rücken immer dorthin, wo sie dem Foto am wenigsten Platz
+  wegnehmen.
 
-**Kalender und Tagesinhalte**
+**Kalender, Wetter und mehr**
 
-- Geburtstage aus den Kontakten der Nextcloud, gesetzliche Feiertage nach dem eingestellten Ort
-- Wetter von Open-Meteo, ohne Anmeldung und ohne Schlüssel
-- Spruch des Tages auf einem Tagesbild, auch mit eigener Sprüchesammlung
-- Überblick, Wetter, Nachrichten und Spruch erscheinen ab und zu zwischen den Fotos. Abstand und Dauer sind
-  einstellbar, jede Seite lässt sich auf Tippen beschränken.
+- Die Geburtstage stammen aus den Kontakten der Nextcloud. Die Feiertage richten sich nach dem eingestellten Ort.
+- Das Wetter kommt von Open-Meteo, ganz ohne Anmeldung.
+- Jeden Tag gibt es einen Spruch auf einem neuen Bild. Wer mag, nimmt dafür seine eigene Sprüchesammlung.
+- Überblick, Wetter, Nachrichten und Spruch erscheinen ab und zu zwischen den Fotos. Wie oft und wie lange, stellt man
+  ein. Auf Wunsch kommen sie nur, wenn man sie antippt.
 
-**Dauerbetrieb**
+**Im Alltag**
 
-- Ein und Aus nach Zeitplan oder nach dem Licht im Raum, nachts mit schwacher Uhr oder ganz dunkel
-- Start nach dem Einschalten des Geräts, Rückkehr in den Vordergrund, auf Wunsch vollständige Sperre
-- Vorführung aller Funktionen in vier Minuten, auch ohne Konto und ohne Internet
+- Abends geht der Rahmen aus und morgens wieder an, entweder nach der Uhr oder danach, wie hell es im Zimmer ist. Nachts
+  kann eine gedimmte Uhr stehen bleiben.
+- Nach dem Einschalten des Tablets startet er von selbst, und schiebt sich etwas anderes davor, kommt er zurück. Wer ganz
+  sichergehen will, sperrt das Tablet für alles andere.
+- Die eingebaute Vorführung zeigt in vier Minuten, was alles geht. Sie braucht weder Nextcloud noch Internet.
 
-## Was das Handy kann
+## Was vom Handy aus geht
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="docs/screenshots/de/phone_send.png" width="230" alt="Foto senden"><br><sub><b>Fotos schicken</b><br>Aussuchen oder aus der Galerie teilen, mit Bildtext, auf Wunsch sofort zu sehen</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/de/phone_home.png" width="230" alt="Startseite des Rahmen-Begleiters"><br><sub><b>Fernbedienung</b><br>Seiten zeigen, Notizen schreiben, Lesebestätigung mit Uhrzeit</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/de/phone_photos.png" width="230" alt="Alle Fotos des Rahmens"><br><sub><b>Verwalten</b><br>Fotos, Ordner und Einstellungen des Rahmens, nur für Verwalter</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/de/phone_send.png" width="230" alt="Foto senden"><br><sub><b>Fotos schicken</b><br>Foto aussuchen, ein paar Worte dazu, abschicken. Mit Client Push erscheint es sofort auf dem Rahmen.</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/de/phone_home.png" width="230" alt="Startseite des Rahmen-Begleiters"><br><sub><b>Fernbedienung</b><br>Notizen schreiben, Wetter oder Nachrichten einblenden, nachsehen, ob die Notiz gelesen ist</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/de/phone_photos.png" width="230" alt="Alle Fotos des Rahmens"><br><sub><b>Aufräumen</b><br>Fotos, Ordner und Einstellungen pflegen. Das dürfen nur Verwalter.</sub></td>
   </tr>
 </table>
 
-- Eingeladen wird per QR-Code am Rahmen. Niemand braucht dafür ein Konto in der Nextcloud oder ein VPN.
-- Zwei Rollen: **Teilnehmer** schicken Fotos und Notizen und zeigen sie auf dem Rahmen. **Verwalter** pflegen
-  zusätzlich Fotos, Ordner und Einstellungen und laden weitere Teilnehmer ein.
-- Jede Person hat einen eigenen Zugang, der nur zu ihrem Ordner führt. Geht ein Handy verloren, wird es am
-  Rahmen ausgeschlossen.
-- Fotos werden vor dem Senden verkleinert. Standort und Angaben zur Kamera bleiben auf dem Handy.
-- Ohne Netz warten Fotos und gehen später von selbst hinaus. Ein Handy kann mehrere Rahmen bedienen.
+- Zum Einladen zeigt der Rahmen einen QR-Code, den das Handy scannt. Ein Konto in der Nextcloud braucht dafür niemand,
+  ein VPN auch nicht.
+- Es gibt Teilnehmer und Verwalter. Teilnehmer schicken Fotos und Notizen. Verwalter kümmern sich außerdem um den
+  Fotobestand, die Ordner und die Einstellungen und dürfen weitere Teilnehmer einladen.
+- Alle bekommen einen eigenen Zugang. Geht ein Handy verloren, sperrt man es am Rahmen aus. Für die anderen ändert sich
+  dadurch nichts.
+- Bevor ein Foto hinausgeht, wird es verkleinert. Aufnahmeort und Kameradaten werden dabei entfernt.
+- Ohne Empfang wartet das Foto auf dem Handy und geht später von selbst hinaus.
+- Ein Handy kann auch mehrere Rahmen versorgen, etwa den der Eltern und den der Schwiegereltern.
 
-## Voraussetzungen
+## Was man dafür braucht
 
-| | Fotorahmen | mit Rahmen-Begleiter |
-| --- | --- | --- |
-| Gerät | Tablet mit Android 7.0 oder neuer, ab 1 GB Arbeitsspeicher | Handy mit Android 7.0 oder neuer |
-| Nextcloud | eigene oder gemietete Nextcloud, erreichbar über `https`, mit einem App-Passwort für den Rahmen | aus dem Internet erreichbar, mit gültigem Zertifikat; Freigabelinks und Hochladen über Links sind erlaubt |
-| Client Push | nicht nötig | empfohlen: Mit der Nextcloud-App [Client Push](https://github.com/nextcloud/notify_push) reagiert der Rahmen in ein bis zwei Sekunden. Ohne sie kommen Fotos und Notizen mit dem nächsten Abgleich an, voreingestellt alle 30 Minuten, und sofort zeigen geht nicht. |
+- **Für den Rahmen** ein Tablet mit Android 7.0 oder neuer und eine Nextcloud, die über `https` erreichbar ist. Ob sie
+  zu Hause läuft oder gemietet ist, spielt keine Rolle.
+- **Für die Handys** ebenfalls Android 7.0 oder neuer. Die Nextcloud muss dann aus dem Internet erreichbar sein und ein
+  gültiges Zertifikat haben. Außerdem müssen in ihr Freigabelinks und das Hochladen über solche Links erlaubt sein.
+- **Sehr zu empfehlen** ist die Nextcloud-App [Client Push](https://github.com/nextcloud/notify_push). Mit ihr ist ein
+  Foto nach ein bis zwei Sekunden auf dem Rahmen. Ohne sie sieht der Rahmen nur von Zeit zu Zeit nach, normalerweise alle
+  30 Minuten, und vom Handy aus lässt sich nichts sofort einblenden.
 
-Geprüft sind die Apps mit Nextcloud 35 und mit Android 7 und 14 auf Emulatoren. Beide Apps sollten dieselbe
-Version haben. Sie sprechen Deutsch und Englisch, je nach Sprache des Geräts; Schlagzeilen gibt es nur auf
-Deutsch.
+Getestet sind die Apps mit Nextcloud 35 sowie mit Android 7 und 14 im Emulator. Auf Tablet und Handy sollte dieselbe
+Version laufen. Die Apps sprechen Deutsch und Englisch, die Schlagzeilen gibt es nur auf Deutsch.
 
-## In Betrieb nehmen
+## Herunterladen
 
-1. Fotorahmen [bauen](#bauen) und auf dem Tablet installieren. Wer nur schauen will, tippt auf *Vorführung
-   ansehen*.
-2. In der Nextcloud ein App-Passwort anlegen, am besten für einen eigenen Benutzer, mit dem nur die Fotoordner
-   geteilt sind.
-3. Adresse, Benutzer, App-Passwort und Ordner eintippen oder als QR-Code vor die Kamera halten.
-4. Für das Handy am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den Code mit dem
-   Rahmen-Begleiter scannen.
+- [Fotorahmen für das Tablet](https://github.com/schnebeck/photo-frame/releases/latest) (`photo-frame-….apk`)
+- [Rahmen-Begleiter für das Handy](https://github.com/schnebeck/photo-frame-companion/releases/latest)
+  (`photo-frame-companion-….apk`)
 
-Alle Einzelheiten stehen im [Handbuch des Fotorahmens](docs/handbuch.md) und im
-[Handbuch des Rahmen-Begleiters](https://github.com/schnebeck/photo-frame-companion/blob/main/docs/handbuch.md).
-Warum die Bedienung so aussieht, erklärt das [Bedienkonzept](docs/bedienkonzept.md).
+Die Datei auf dem Gerät öffnen und installieren. Beim ersten Mal fragt Android, ob es Apps aus dieser Quelle zulassen
+soll.
+
+## Erste Schritte
+
+1. Den Fotorahmen auf dem Tablet installieren. Wer sich erst einmal umsehen will, tippt auf *Vorführung ansehen*.
+2. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort anlegen. Am besten bekommt der Rahmen ein eigenes
+   Benutzerkonto, mit dem nur die Fotoordner geteilt sind.
+3. Adresse, Benutzername, App-Passwort und Ordner eintippen. Bequemer ist ein QR-Code; wie man ihn erzeugt, steht im
+   [Handbuch](docs/handbuch.md#einrichten).
+4. Am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den Code mit dem Rahmen-Begleiter scannen.
+
+Ausführlich beschreiben das die Handbücher für den [Fotorahmen](docs/handbuch.md) und den
+[Rahmen-Begleiter](https://github.com/schnebeck/photo-frame-companion/blob/main/docs/handbuch.md). Warum Knöpfe, Schrift
+und Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedienkonzept.md).
 
 ## Datenschutz
 
-- Fotos, Notizen und Einstellungen liegen nur in der eigenen Nextcloud und auf den beteiligten Geräten.
-- Es gibt keine Anmeldung bei den Entwicklern, keine Statistik und keine Werbung.
-- Zugangsdaten liegen verschlüsselt auf dem Gerät. Das App-Passwort geht nur an die eigene Nextcloud.
-- Für Wetter, Feiertage, Sprüche, Tagesbild und Nachrichten fragt der Rahmen öffentliche Dienste. Welche das
-  sind und was sie erfahren, steht im [Handbuch](docs/handbuch.md#daten-auf-dem-gerät). Ohne Ort entfallen
-  Wetter und Feiertage, Nachrichten und Spruch lassen sich abschalten.
-- Der Rahmen-Begleiter spricht nur mit der Nextcloud des Rahmens.
+- Fotos, Notizen und Einstellungen bleiben in der eigenen Nextcloud und auf den beteiligten Geräten. Registrieren muss
+  sich niemand, und die Apps melden nichts über ihre Nutzung.
+- Die Zugangsdaten sind auf dem Gerät verschlüsselt. Das App-Passwort bekommt nur die eigene Nextcloud.
+- Wetter, Feiertage, Sprüche, Tagesbild und Nachrichten holt der Rahmen bei öffentlichen Diensten. Welche das sind und
+  was sie dabei erfahren, listet das [Handbuch](docs/handbuch.md#daten-auf-dem-gerät) auf. Ohne Ortsangabe gibt es weder
+  Wetter noch Feiertage, Nachrichten und Spruch lassen sich einzeln abschalten.
+- Der Rahmen-Begleiter verbindet sich nur mit der Nextcloud des Rahmens.
 
-## Bauen
+## Selbst bauen
 
-Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Fertige Pakete gibt es nicht, die
-Apps werden aus dem Quelltext gebaut:
+Dazu braucht man ein JDK ab Version 17 und das Android-SDK mit der Plattform 37:
 
 ```sh
 git clone --recurse-submodules https://github.com/schnebeck/photo-frame.git
@@ -144,17 +161,17 @@ cd photo-frame
 adb install -r app/build/outputs/apk/release/photo-frame-*-release.apk
 ```
 
-Der Rahmen-Begleiter wird ebenso gebaut, mit `photo-frame-companion` statt `photo-frame` und dem Ordner
-`companion` statt `app`. Die Release-Fassung ist mit dem Debug-Schlüssel des Rechners signiert, auf dem sie
-gebaut wurde. Updates lassen sich nur mit demselben Schlüssel installieren.
+Beim Rahmen-Begleiter geht es genauso, nur heißt das Projekt `photo-frame-companion` und der Ordner `companion` statt
+`app`. Ein selbst gebautes Paket lässt sich nicht über ein heruntergeladenes installieren, weil es anders signiert ist.
+Näheres dazu steht im [Handbuch](docs/handbuch.md#signatur-und-updates).
 
-Geschrieben sind die Apps in Kotlin mit Jetpack Compose. Fehler und Vorschläge sind unter
-[Issues](https://github.com/schnebeck/photo-frame/issues) willkommen.
+Die Apps sind in Kotlin mit Jetpack Compose geschrieben. Fehler und Ideen nehmen die
+[Issues](https://github.com/schnebeck/photo-frame/issues) auf.
 
 ## Lizenz
 
-GNU General Public License, Version 3 oder neuer, siehe `COPYING`. Die Quellen der Tagesinhalte und ihre
-Lizenzen nennt das [Handbuch](docs/handbuch.md#lizenz).
+Beide Apps sind freie Software unter der GNU General Public License, Version 3 oder neuer (siehe `COPYING`). Woher Wetter,
+Feiertage, Sprüche und Bilder kommen und unter welchen Bedingungen, steht im [Handbuch](docs/handbuch.md#lizenz).
 
-Das Projekt ist unabhängig von der Nextcloud GmbH. Nextcloud ist eine Marke der Nextcloud GmbH, Android eine
-Marke von Google LLC.
+Das Projekt hat mit der Nextcloud GmbH nichts zu tun. Nextcloud ist eine Marke der Nextcloud GmbH, Android eine Marke von
+Google LLC.
