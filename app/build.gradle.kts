@@ -61,6 +61,9 @@ android {
     }
 }
 
+// The packages carry the name of the project and the version
+base.archivesName = "photo-frame-${android.defaultConfig.versionName}"
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
