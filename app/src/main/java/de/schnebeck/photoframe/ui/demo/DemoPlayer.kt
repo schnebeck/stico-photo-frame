@@ -12,6 +12,7 @@ import de.schnebeck.photoframe.domain.model.BackgroundStyle
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsPlanner
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.domain.slideshow.Slide
 import de.schnebeck.photoframe.ui.day.DayScene
 import de.schnebeck.photoframe.ui.day.DayScenePlayer
@@ -43,6 +44,9 @@ class DemoMoment(
 ) {
     val beat: DemoBeat = tour.beat(index)
     val step: DemoStep = tour.steps[tour.stepOf(index)]
+
+    /** The painted pictures together count as one round. */
+    val place = RoundPlace(slide.slide.id, beat.pictures.first().ordinal + 1, DemoPicture.entries.size)
 }
 
 /** Runs through the beats of the demo until it is cancelled. */

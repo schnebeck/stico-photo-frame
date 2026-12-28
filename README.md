@@ -187,6 +187,12 @@ Darstellung* gibt es dazu:
 - **Foto auf dem ganzen Bildschirm**: Die Angaben liegen dann auf dem Foto, jede an einem wählbaren
   Platz.
 
+Auf Wunsch zeigt der Rahmen klein links oben im Kalender, das wievielte Bild der Serie läuft, etwa
+„Bild 12 / 348“. Der *Bildzähler* lässt sich unter *Einstellungen → Einblendungen* und vom Handy aus
+einschalten. Eine Serie ist ein Durchlauf durch alle Bilder des gewählten Ordners. Bei zufälliger
+Reihenfolge zählt ein Lieblingsfoto so oft, wie es darin vorkommt, und ein Paar aus zwei Hochformaten
+zählt als ein Bild.
+
 Im Kalender steht der heutige Tag in einem roten Rahmen, der sanft leuchtet. Geburtstage sind wie mit
 einem Textmarker angestrichen, Feiertage haben ein rotes Feld.
 

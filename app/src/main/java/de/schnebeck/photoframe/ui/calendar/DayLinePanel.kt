@@ -29,9 +29,11 @@ import de.schnebeck.photoframe.ui.common.opens
 import de.schnebeck.photoframe.ui.common.rememberClockFormats
 import de.schnebeck.photoframe.ui.common.timeText
 import de.schnebeck.photoframe.ui.overlay.CalendarCell
+import de.schnebeck.photoframe.ui.overlay.CounterOverlay
 import de.schnebeck.photoframe.ui.overlay.DayCell
 import de.schnebeck.photoframe.ui.overlay.OverlayText
 import de.schnebeck.photoframe.ui.overlay.dayTouch
+import de.schnebeck.photoframe.ui.overlay.onlyWhereItFits
 import java.time.DayOfWeek
 import java.time.YearMonth
 
@@ -46,7 +48,10 @@ fun DayLinePanel(content: PanelContent, grid: DayLineGrid) {
     }
 }
 
-/** The month stands in the middle; on a narrow display it moves to the left and makes room for the time. */
+/**
+ * The month stands in the middle, with the counter on its left. On a narrow display the month moves to
+ * the left and makes room for the time; the counter then takes the gap between them if it is wide enough.
+ */
 @Composable
 private fun TitleRow(content: PanelContent, grid: DayLineGrid) {
     val touch = LocalFrameTouch.current
@@ -60,17 +65,31 @@ private fun TitleRow(content: PanelContent, grid: DayLineGrid) {
         contentAlignment = Alignment.Center,
     ) {
         Row(Modifier.fillMaxWidth()) {
+            val month = formats.month.format(content.today)
             if (grid.isSingleLine) {
-                Spacer(Modifier.weight(1f))
-            }
-            OverlayText(formats.month.format(content.today), style.lineTitle, Modifier.alignByBaseline())
-            Box(Modifier.weight(1f).alignByBaseline(), contentAlignment = Alignment.CenterEnd) {
-                if (content.shows(OverlayKind.CLOCK)) {
-                    val weekday = formats.weekday.format(content.today)
-                    OverlayText(stringResource(R.string.text_pair, weekday, timeText(content.now)), style.lineTime)
-                }
+                Box(Modifier.weight(1f).alignByBaseline()) { Counter(content) }
+                OverlayText(month, style.lineTitle, Modifier.alignByBaseline())
+                Box(Modifier.weight(1f).alignByBaseline(), Alignment.CenterEnd) { WeekdayAndTime(content) }
+            } else {
+                OverlayText(month, style.lineTitle, Modifier.alignByBaseline())
+                Box(Modifier.weight(1f).alignByBaseline(), Alignment.Center) { Counter(content) }
+                WeekdayAndTime(content, Modifier.alignByBaseline())
             }
         }
+    }
+}
+
+@Composable
+private fun Counter(content: PanelContent) {
+    content.place?.let { CounterOverlay(it, content.style, Modifier.onlyWhereItFits(content.style.spacing)) }
+}
+
+@Composable
+private fun WeekdayAndTime(content: PanelContent, modifier: Modifier = Modifier) {
+    if (content.shows(OverlayKind.CLOCK)) {
+        val weekday = rememberClockFormats().weekday.format(content.today)
+        val text = stringResource(R.string.text_pair, weekday, timeText(content.now))
+        OverlayText(text, content.style.lineTime, modifier)
     }
 }
 

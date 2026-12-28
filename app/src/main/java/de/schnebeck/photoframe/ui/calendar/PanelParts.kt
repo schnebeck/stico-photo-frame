@@ -22,6 +22,7 @@ import de.schnebeck.photoframe.domain.info.SpecialDays
 import de.schnebeck.photoframe.domain.info.WeatherReport
 import de.schnebeck.photoframe.domain.model.OverlayKind
 import de.schnebeck.photoframe.domain.model.OverlaySettings
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.ui.overlay.CalendarMarks
 import de.schnebeck.photoframe.ui.overlay.ClockOverlay
 import de.schnebeck.photoframe.ui.overlay.EventOverlay
@@ -43,6 +44,7 @@ class PanelContent(
     private val settings: OverlaySettings,
     info: FrameInfo,
     days: SpecialDays,
+    place: RoundPlace?,
     val now: LocalDateTime,
     val style: OverlayStyle,
 ) {
@@ -52,6 +54,8 @@ class PanelContent(
     val weather: WeatherReport? = info.weather?.takeIf { shows(OverlayKind.WEATHER) && it.isCurrent(Instant.now()) }
     val event: SpecialDay? = days.upcoming.firstOrNull()?.takeIf { shows(OverlayKind.BIRTHDAYS) }
     val marks = CalendarMarks.of(days, YearMonth.from(today), shows(OverlayKind.BIRTHDAYS))
+
+    val place: RoundPlace? = place.takeIf { shows(OverlayKind.COUNTER) }
 
     fun shows(kind: OverlayKind): Boolean = settings.placement(kind).enabled
 }

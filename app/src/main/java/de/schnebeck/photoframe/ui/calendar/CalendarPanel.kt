@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,8 +24,10 @@ import androidx.compose.ui.unit.Dp
 import de.schnebeck.photoframe.domain.model.CalendarForm
 import de.schnebeck.photoframe.domain.model.OverlaySettings
 import de.schnebeck.photoframe.domain.slideshow.PageLayout
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.common.rememberSpecialDays
+import de.schnebeck.photoframe.ui.overlay.CounterOverlay
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
 
 /** A panel this much wider than high has room for three columns. */
@@ -37,24 +40,41 @@ private const val CALENDAR_SHARE_OF_THREE = 0.34f
 
 /** Panel of the calendar page with time, date, weather, calendar and the next special day. */
 @Composable
-fun CalendarPanel(layout: PageLayout, pages: CalendarPages, settings: OverlaySettings, fadeMillis: Int) {
+fun CalendarPanel(
+    layout: PageLayout,
+    pages: CalendarPages,
+    settings: OverlaySettings,
+    place: RoundPlace?,
+    fadeMillis: Int,
+) {
     val info = rememberFrameInfo()
     val now = rememberCurrentMinute()
     val days = rememberSpecialDays(info, now.toLocalDate())
     Crossfade(layout, animationSpec = tween(fadeMillis), label = "panel") { shown ->
         Box(Modifier.fillMaxSize()) {
-            val content = PanelContent(settings, info, days, now, pages.style)
+            val content = PanelContent(settings, info, days, place, now, pages.style)
             val paper = Modifier.place(shown.panel).background(pages.paper)
             if (pages.form == CalendarForm.DAY_LINE) {
                 Box(paper.padding(horizontal = pages.style.panelPadding)) { DayLinePanel(content, pages.dayLine) }
-                return@Box
+            } else {
+                MonthSheet(content, pages.counterHeight, shown.isPanelBelow, paper.padding(pages.style.panelPadding))
             }
-            BoxWithConstraints(paper.padding(pages.style.panelPadding)) {
-                when {
-                    !shown.isPanelBelow || maxWidth / maxHeight < STACK_RATIO -> StackPanel(content, maxWidth)
-                    maxWidth / maxHeight < THREE_COLUMNS_RATIO -> TwoColumns(content, maxWidth, maxHeight)
-                    else -> ThreeColumns(content, maxWidth, maxHeight)
-                }
+        }
+    }
+}
+
+/** The line of the counter keeps its height while a photo without a number is on display. */
+@Composable
+private fun MonthSheet(content: PanelContent, counterHeight: Dp, isBelowPhoto: Boolean, modifier: Modifier) {
+    Column(modifier) {
+        Box(Modifier.height(counterHeight)) {
+            content.place?.let { CounterOverlay(it, content.style) }
+        }
+        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+            when {
+                !isBelowPhoto || maxWidth / maxHeight < STACK_RATIO -> StackPanel(content, maxWidth)
+                maxWidth / maxHeight < THREE_COLUMNS_RATIO -> TwoColumns(content, maxWidth, maxHeight)
+                else -> ThreeColumns(content, maxWidth, maxHeight)
             }
         }
     }

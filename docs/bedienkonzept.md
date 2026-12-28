@@ -115,6 +115,13 @@ Das Foto ist die Hauptsache. Was dauerhaft daneben steht, muss seinen Platz wert
   ganze Breite ein, das Ereignis steht unten. Unter einem hochkanten Foto liegen die Angaben neben dem
   Monat.
 
+Der Bildzähler ist eine Zugabe für alle, die wissen wollen, wie weit die Serie ist, und deshalb ab Werk
+aus. Er steht klein und in gedämpfter Farbe links oben: in der Tagesleiste neben dem Monat, wo sonst
+nichts steht, auf dem Monatsblatt in einer schmalen Zeile über der Uhrzeit. Das Wort „Bild“ davor
+verhindert, dass man die Zahlen für ein Datum hält. In der schmalen Tagesleiste im Hochformat steht links
+der Monat; der Zähler nimmt dort die Lücke vor der Uhrzeit und entfällt, wenn sie zu eng ist. Ein vom
+Handy geschicktes Foto gehört nicht zur Serie und hat keine Nummer.
+
 Die Zeichen im Kalender stammen vom Wandkalender aus Papier. Sie unterscheiden sich in Form und Farbe,
 damit sie auch bei schwachem Farbsehen lesbar sind:
 

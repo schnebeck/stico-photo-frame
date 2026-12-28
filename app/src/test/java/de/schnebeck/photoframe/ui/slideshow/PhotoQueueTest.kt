@@ -8,11 +8,18 @@ package de.schnebeck.photoframe.ui.slideshow
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.PhotoOrientation
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.domain.slideshow.Slide
 import java.io.File
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -90,6 +97,30 @@ class PhotoQueueTest {
         // A page that is gone before the photo is ready has nothing below it
         queue.prepareNext(isCovered = false)
         assertEquals(listOf(photos[3], a), neighbours(isCovered = true))
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `the number changes together with the photo on display`() = runTest(UnconfinedTestDispatcher()) {
+        val shown = MutableStateFlow<String?>("b.jpg")
+        val places = mutableListOf<RoundPlace?>()
+        queue.placeOf(shown).onEach(places::add).launchIn(backgroundScope)
+        assertEquals(listOf(RoundPlace("b.jpg", 2, 4)), places)
+        // The next photo is still loading
+        queue.next()
+        assertEquals(1, places.size)
+        shown.value = "c.jpg"
+        assertEquals(RoundPlace("c.jpg", 3, 4), places.last())
+        // A photo less makes the round shorter at once
+        queue.onInput(PlaylistInput(photos - a, folder = null, shuffle = false, pairPortraits = false))
+        assertEquals(RoundPlace("c.jpg", 2, 3), places.last())
+        queue.wish(photo("wished"))
+        assertEquals(null, places.last())
+        shown.value = "wished.jpg"
+        queue.next()
+        assertEquals(null, places.last())
+        shown.value = "d.jpg"
+        assertEquals(RoundPlace("d.jpg", 3, 3), places.last())
     }
 
     @Test

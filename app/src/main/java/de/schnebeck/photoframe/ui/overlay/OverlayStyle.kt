@@ -48,6 +48,9 @@ class OverlayStyle(private val scale: Float, val ink: Ink) {
 
     /** Room for time and weather side by side. */
     val pairWidth: Dp = 590.dp * scale
+
+    /** Line of the counter at the top of the month sheet. */
+    val counterHeight: Dp = 24.dp * scale
     val minCalendarCell: Dp = 30.dp * scale
 
     /** Row with month, weekday and time above the day line. */
@@ -71,6 +74,7 @@ class OverlayStyle(private val scale: Float, val ink: Ink) {
 
     val lineTitle = text(28f, FontWeight.Medium)
     val lineTime = text(34f, FontWeight.Medium)
+    val counter = text(18f, FontWeight.Normal).copy(color = ink.muted)
     val pictureTitle = text(21f, FontWeight.Medium).copy(textAlign = TextAlign.Center)
     val sceneOrigin = text(24f, FontWeight.Medium)
 

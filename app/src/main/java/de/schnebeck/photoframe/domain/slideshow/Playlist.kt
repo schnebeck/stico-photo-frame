@@ -55,6 +55,10 @@ data class Playlist(
     val current: Slide?
         get() = slides.getOrNull(index)
 
+    /** Null without slides. */
+    val place: RoundPlace?
+        get() = current?.let { RoundPlace(it.id, index + 1, slides.size) }
+
     /** Slide after the current one; null if there is no other. */
     val upcoming: Slide?
         get() = if (slides.size > 1) next().current else null

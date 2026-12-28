@@ -117,11 +117,12 @@ private fun Photo(
     modifier: Modifier,
 ) {
     val slide by viewModel.shown.collectAsStateWithLifecycle()
+    val place by viewModel.place.collectAsStateWithLifecycle()
     val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
     val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
     val timer by viewModel.timer.collectAsStateWithLifecycle()
-    FrameView(slide, settings, timer, isMoving = isPlaying && !isCovered, modifier, lift) { place ->
-        EmptyFrame(syncStatus, activeFolder, place)
+    FrameView(slide, place, settings, timer, isMoving = isPlaying && !isCovered, modifier, lift) { area ->
+        EmptyFrame(syncStatus, activeFolder, area)
     }
 }

@@ -108,7 +108,7 @@ private fun DemoFrame(moment: DemoMoment, timer: SlideTimer?, isPlaying: Boolean
         val beat = shown.beat
         val slideshow = beat.settings.slideshow.copy(displaySeconds = beat.seconds.toInt())
         val settings = beat.settings.copy(slideshow = slideshow)
-        FrameView(shown.slide, settings, timer, isPlaying && beat.isRunning, lift = { lift.value })
+        FrameView(shown.slide, shown.place, settings, timer, isPlaying && beat.isRunning, lift = { lift.value })
     }
     AnimatedContent(
         targetState = moment.takeIf { it.beat.cover != null },

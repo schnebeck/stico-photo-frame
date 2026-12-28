@@ -13,6 +13,9 @@ data class Slide(val photos: List<Photo>) {
         get() = photos.joinToString("|") { it.file.name }
 }
 
+/** Where a slide stands in its round of [count] slides; [number] counts from 1. */
+data class RoundPlace(val slideId: String, val number: Int, val count: Int)
+
 /** Slow camera movement over a slide; offsets are shares of the picture size. */
 data class KenBurnsMotion(
     val startScale: Float,

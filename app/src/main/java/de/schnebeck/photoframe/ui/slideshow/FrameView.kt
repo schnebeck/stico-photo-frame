@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.Density
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.slideshow.PageArea
 import de.schnebeck.photoframe.domain.slideshow.PageLayout
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.ui.calendar.CalendarPages
 import de.schnebeck.photoframe.ui.calendar.CalendarPanel
 import de.schnebeck.photoframe.ui.calendar.place
@@ -46,6 +47,7 @@ fun FixedLetters(content: @Composable () -> Unit) = CompositionLocalProvider(
 @Composable
 fun FrameView(
     slide: LoadedSlide?,
+    place: RoundPlace?,
     settings: FrameSettings,
     timer: SlideTimer?,
     isMoving: Boolean,
@@ -65,12 +67,12 @@ fun FrameView(
         val photos = slide?.slide?.photos.orEmpty()
         val information = Modifier.graphicsLayer { alpha = (1f - lift() * INFORMATION_SPEED).coerceAtLeast(0f) }
         if (pages == null || layout == null) {
-            Box(information) { OverlayLayer(settings.overlays, photos) }
+            Box(information) { OverlayLayer(settings.overlays, photos, place) }
             RunningLine(timer, Modifier.align(Alignment.BottomStart))
         } else {
             Box(information) {
-                CalendarPanel(layout, pages, settings.overlays, settings.slideshow.transitionMillis)
-                OverlayLayer(settings.overlays.captionOnly(), photos, Modifier.place(layout.photo))
+                CalendarPanel(layout, pages, settings.overlays, place, settings.slideshow.transitionMillis)
+                OverlayLayer(settings.overlays.captionOnly(), photos, place, Modifier.place(layout.photo))
             }
             RunningLine(timer, Modifier.place(lineBelowPhoto(layout, maxWidth.value, maxHeight.value)))
         }

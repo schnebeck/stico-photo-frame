@@ -25,6 +25,7 @@ import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.FAVORITES_FOLDER
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsPlanner
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.domain.slideshow.Slide
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -83,6 +84,8 @@ class SlideshowViewModel(
 
     val syncStatus: StateFlow<SyncStatus> = sync.status
     val shown: StateFlow<LoadedSlide?> = mutableShown.asStateFlow()
+    val place: StateFlow<RoundPlace?> = queue.placeOf(shown.map { it?.slide?.id })
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
     val isPlaying: StateFlow<Boolean> = mutablePlaying.asStateFlow()
 
     /** Null while the slideshow stands still. */

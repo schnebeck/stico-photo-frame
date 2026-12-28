@@ -25,8 +25,8 @@ import de.schnebeck.photoframe.ui.overlay.OverlayStyle
 import de.schnebeck.photoframe.ui.slideshow.LoadedSlide
 import de.schnebeck.photoframe.ui.theme.FrameColors
 
-/** Information that has its place on the panel; the caption stays on the photo. */
-private val panelKinds = OverlayKind.entries - OverlayKind.CAPTION
+/** Information that is worth a panel. The caption stays on the photo, and the counter only joins the others. */
+private val panelKinds = OverlayKind.entries - setOf(OverlayKind.CAPTION, OverlayKind.COUNTER)
 
 /** The strip with the day line leaves weather and events to the page with the overview. */
 private val stripKinds = listOf(OverlayKind.CLOCK, OverlayKind.CALENDAR)
@@ -38,10 +38,14 @@ class CalendarPages(
     private val height: Dp,
     val form: CalendarForm,
     isLight: Boolean,
+    hasCounter: Boolean,
 ) {
     val paper: Color = if (isLight) FrameColors.CalendarPaper else FrameColors.Panel
     val style = OverlayStyle.of(width, height, if (isLight) Ink.OnLightPaper else Ink.OnDarkPaper)
     val dayLine = DayLineGrid(width - style.panelPadding * 2, style)
+
+    /** Line at the top of the month sheet; the day line has a free place beside the month. */
+    val counterHeight: Dp = if (hasCounter) style.counterHeight else 0.dp
     private val planner = PagePlanner(
         minPanelWidth = style.minPanelWidth.value,
         minPanelHeight = minPanelHeight().value,
@@ -54,7 +58,8 @@ class CalendarPages(
         planner.plan(width.value, height.value, slide?.ratio ?: USUAL_RATIO)
 
     private fun minPanelHeight(): Dp = when (form) {
-        CalendarForm.MONTH_SHEET -> if (height > width) style.stackPanelHeight else style.minPanelHeight
+        CalendarForm.MONTH_SHEET ->
+            counterHeight + if (height > width) style.stackPanelHeight else style.minPanelHeight
         CalendarForm.DAY_LINE -> dayLine.panelHeight
     }
 
@@ -70,7 +75,8 @@ class CalendarPages(
                 return null
             }
             val isLight = appearance.paper == CalendarPaper.LIGHT
-            return CalendarPages(width, height, appearance.calendarForm, isLight)
+            val hasCounter = settings.overlays.counter.enabled
+            return CalendarPages(width, height, appearance.calendarForm, isLight, hasCounter)
         }
     }
 }

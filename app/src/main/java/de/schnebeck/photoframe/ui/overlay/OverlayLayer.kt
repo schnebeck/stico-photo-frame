@@ -29,6 +29,7 @@ import de.schnebeck.photoframe.domain.model.OverlayPosition
 import de.schnebeck.photoframe.domain.model.OverlaySettings
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.WeatherPlace
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.ui.common.LocalSampleInfo
 import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
@@ -70,7 +71,12 @@ private fun overlayViewModel(): OverlayViewModel =
 
 /** All switched-on overlays at their places on a grid of three by three fields. */
 @Composable
-fun OverlayLayer(settings: OverlaySettings, photos: List<Photo>, modifier: Modifier = Modifier) {
+fun OverlayLayer(
+    settings: OverlaySettings,
+    photos: List<Photo>,
+    place: RoundPlace?,
+    modifier: Modifier = Modifier,
+) {
     val info = rememberFrameInfo()
     val now = rememberCurrentMinute()
     val days = rememberSpecialDays(info, now.toLocalDate())
@@ -78,7 +84,7 @@ fun OverlayLayer(settings: OverlaySettings, photos: List<Photo>, modifier: Modif
         val style = OverlayStyle.of(maxWidth, maxHeight)
         val isPortrait = maxHeight > maxWidth
         Box(Modifier.fillMaxSize().padding(style.padding)) {
-            val content = OverlayContent(settings, info, days, photos, now, style, isPortrait)
+            val content = OverlayContent(settings, info, days, photos, place, now, style, isPortrait)
             overlayRows.forEach { (alignment, positions) -> OverlayRow(alignment, positions, content) }
         }
     }
@@ -89,6 +95,7 @@ private class OverlayContent(
     info: FrameInfo,
     days: SpecialDays,
     val photos: List<Photo>,
+    val place: RoundPlace?,
     val now: LocalDateTime,
     val style: OverlayStyle,
     val isPortrait: Boolean,
@@ -184,6 +191,7 @@ private fun OverlayField(
                 OverlayKind.CALENDAR -> CalendarOverlay(content.today, content.marks, content.style)
                 OverlayKind.WEATHER -> content.weather?.let { WeatherOverlay(it, content.style) }
                 OverlayKind.BIRTHDAYS -> content.event?.let { EventOverlay(it, content.today, content.style) }
+                OverlayKind.COUNTER -> content.place?.let { CounterOverlay(it, content.style) }
                 OverlayKind.CAPTION -> CaptionOverlay(content.photos, content.settings.photoDate, content.style)
             }
         }

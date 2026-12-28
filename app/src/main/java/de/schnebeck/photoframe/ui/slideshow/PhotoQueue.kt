@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.ui.slideshow
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.Playlist
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
+import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.domain.slideshow.Slide
 import de.schnebeck.photoframe.ui.common.Swipe
 import kotlin.random.Random
@@ -17,7 +18,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
 /** The slides in their order, with the photo a client wants to see and the one that waits below a page. */
@@ -86,6 +89,16 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
                 else -> here to list.upcoming
             }
         }
+
+    /**
+     * Where the slide with the id [shownId] stands in its round, or null for a wished photo. While the
+     * current slide is still loading, the slide on display keeps its number.
+     */
+    fun placeOf(shownId: Flow<String?>): Flow<RoundPlace?> =
+        combine(playlist, wished, shownId) { list, wish, id -> list.place.takeIf { wish == null } to id }
+            .filter { (place, id) -> place == null || place.slideId == id }
+            .map { (place, _) -> place }
+            .distinctUntilChanged()
 
     /** Goes to one of the [neighbours]. */
     fun browse(isForward: Boolean, isCovered: Boolean, swipe: Swipe? = null) {
