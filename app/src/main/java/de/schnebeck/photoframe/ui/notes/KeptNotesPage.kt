@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.domain.notes.FrameNote
+import de.schnebeck.photoframe.ui.common.beside
 import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.pages.PageLayout
 import de.schnebeck.photoframe.ui.pages.PagedTitle
@@ -37,6 +38,7 @@ fun KeptNotesPage(notes: List<FrameNote>, now: LocalDateTime, colors: PageColors
             PagingButton(R.string.page_previous, page > 0, style) { page-- }
             PagingButton(R.string.page_next, page < pageCount - 1, style) { page++ }
         },
+        onSwipe = { swipe -> (0 until pageCount).toList().beside(page, swipe)?.also { page = it } != null },
     ) { style ->
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(style.gap)) {
             PagedTitle(R.string.notes_kept_title, page, pageCount, style)

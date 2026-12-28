@@ -9,6 +9,7 @@ import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.Playlist
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
 import de.schnebeck.photoframe.domain.slideshow.Slide
+import de.schnebeck.photoframe.ui.common.Swipe
 import kotlin.random.Random
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,16 +34,22 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
     val current: Flow<Slide?> = combine(playlist, wished) { list, wish -> wish ?: list.current }
         .distinctUntilChanged()
 
+    /** Movement of the hand that has led to the current slide, or null if it came by a button or in time. */
+    var swipe: Swipe? = null
+        private set
+
     val upcoming: Slide?
         get() = playlist.value.upcoming
 
     fun onInput(input: PlaylistInput) = playlist.update { it.with(input) }
 
     fun wish(photo: Photo) {
+        swipe = null
         mutableWished.value = Slide(listOf(photo))
     }
 
     fun next() {
+        swipe = null
         mutableWished.value = null
         playlist.update { it.next() }
     }
@@ -81,12 +88,13 @@ class PhotoQueue(seed: Int = Random.nextInt()) {
         }
 
     /** Goes to one of the [neighbours]. */
-    fun browse(isForward: Boolean, isCovered: Boolean) {
+    fun browse(isForward: Boolean, isCovered: Boolean, swipe: Swipe? = null) {
         val isBelow = isCovered && isForward == isWaiting.value
         when {
             isBelow -> Unit
             isForward -> next()
             else -> previous()
         }
+        this.swipe = swipe
     }
 }

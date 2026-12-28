@@ -227,9 +227,9 @@ Bildschirm. Erst ein Tipp bringt die Knöpfe:
 | Nachrichten | 20 Minuten | Schlagzeilen, nacheinander aus Deutschland, der Welt und dem Bundesland |
 | Spruch des Tages | 60 Minuten | der Spruch, Wort für Wort auf dem Bild des Tages |
 
-Eine Seite bleibt 45 Sekunden, bei den Nachrichten jeder Teil. Dazwischen laufen immer mindestens zwei Fotos. Abstände und
-Anzeigedauer stehen unter *Einstellungen → Diashow*; mit *nur auf Tippen* erscheint eine Seite nie von
-selbst.
+Eine Seite bleibt 45 Sekunden, bei den Nachrichten jeder Teil 15 Sekunden. Dazwischen laufen immer
+mindestens zwei Fotos. Abstände und beide Zeiten stehen unter *Einstellungen → Diashow*; mit *nur auf
+Tippen* erscheint eine Seite nie von selbst.
 
 Der fertige Spruch bleibt sechs Sekunden stehen und blendet aus. Danach ist das Bild mindestens zehn
 Sekunden frei zu sehen.
@@ -251,7 +251,8 @@ Die Nachrichten haben drei Teile, zwischen denen man auf der Seite wechselt:
 - Ob eine Meldung über einen Menschen nach Deutschland oder in die Welt gehört, entscheidet die
   Kurzbeschreibung dieser Person in der deutschen Wikipedia. Antwortet Wikipedia nicht, stehen bis zu vier
   dieser Meldungen auf einer eigenen Seite *Menschen*.
-- Der Rahmen fragt etwa einmal in der Stunde nach. Ist der Bericht älter als sechs Stunden, entfällt die
+- Der Rahmen fragt etwa einmal in der Stunde nach, und schon beim nächsten Abruf wieder, wenn eine der Quellen
+  nicht geantwortet hat. Ist der Bericht älter als sechs Stunden, entfällt die
   Seite, bis es einen frischen gibt.
 - Die Schlagzeilen sind immer deutsch. Ohne Ort in Deutschland fehlt der dritte Teil.
 
@@ -294,6 +295,10 @@ Foto herein, von unten zwei Leisten:
 
 Ein Tipp auf das kleine Foto macht es wieder groß. Auf einer Seite, die von selbst zwischen den Fotos
 erscheint, bringt ein Tipp dieselben Leisten, nur ohne Herz und *Nicht mehr zeigen*.
+
+Wer mag, blättert durch Wischen: Nach links kommt das nächste Foto, nach rechts das vorige. Das geht auch auf
+Seiten mit mehreren Teilen, etwa bei Wetter und Nachrichten. Nötig ist es nie, denn zu jedem Wischen gibt es
+einen Knopf.
 
 Jede Seite hat unten den Knopf *Zurück zum Foto*. Seiten und Leisten verschwinden ohne Berührung von selbst.
 Nur eine ungelesene Notiz bleibt stehen, bis jemand auf den Bildschirm tippt.

@@ -40,7 +40,7 @@ class SettingsTransferTest {
     )
     private val settings = FrameSettings(
         slideshow = SlideshowSettings(displaySeconds = 60, favoriteWeight = 5, activeFolder = "/All_Frames"),
-        interludes = InterludeSettings(overviewMinutes = 30, pageSeconds = 60),
+        interludes = InterludeSettings(overviewMinutes = 30, pageSeconds = 60, newsSeconds = 30),
         appearance = AppearanceSettings(calendarForm = CalendarForm.DAY_LINE),
         overlays = OverlaySettings(photoDate = PhotoDateMode.ALWAYS),
         standby = StandbySettings(scheduleEnabled = true, onMinute = 480),
@@ -80,13 +80,14 @@ class SettingsTransferTest {
     fun `values outside the offered ranges are corrected`() {
         val code = """{"url":"https://a.example","user":"u","appPassword":"p","folders":["/x"],
             "settings":{"slideshow":{"displaySeconds":0,"transitionMillis":-5,"transition":"UNKNOWN"},
-            "interludes":{"overviewMinutes":7,"weatherMinutes":-3,"pageSeconds":100000},
+            "interludes":{"overviewMinutes":7,"weatherMinutes":-3,"pageSeconds":100000,"newsSeconds":1},
             "standby":{"onMinute":99999},"light":{"darkLux":50,"brightLux":10},"syncIntervalMinutes":1}}"""
         val taken = checkNotNull(read(code).settings)
         assertEquals(10, taken.slideshow.displaySeconds)
         assertEquals(SlideshowSettings.MIN_TRANSITION_MILLIS, taken.slideshow.transitionMillis)
         assertEquals(SlideshowSettings().transition, taken.slideshow.transition)
-        assertEquals(InterludeSettings(overviewMinutes = 5, weatherMinutes = 0, pageSeconds = 120), taken.interludes)
+        val interludes = InterludeSettings(overviewMinutes = 5, weatherMinutes = 0, pageSeconds = 120, newsSeconds = 10)
+        assertEquals(interludes, taken.interludes)
         assertEquals(1_439, taken.standby.onMinute)
         assertEquals(LightSettings(darkLux = 50, brightLux = 51), taken.light)
         assertEquals(15, taken.syncIntervalMinutes)

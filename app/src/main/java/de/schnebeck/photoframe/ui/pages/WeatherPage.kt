@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.domain.info.WeatherKind
 import de.schnebeck.photoframe.domain.info.WeatherReport
+import de.schnebeck.photoframe.ui.common.beside
 import de.schnebeck.photoframe.ui.station.MeasurementTiles
 import de.schnebeck.photoframe.ui.station.StationColors
 import java.time.Instant
@@ -58,6 +59,7 @@ fun WeatherPage(
                 }
             }
         },
+        onSwipe = { swipe -> current != null && WeatherTab.entries.beside(tab, swipe)?.also { tab = it } != null },
     ) { style ->
         when {
             current == null -> NoWeather(hasPlace, style)

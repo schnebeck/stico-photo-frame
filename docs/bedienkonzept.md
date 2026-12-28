@@ -19,8 +19,8 @@ man kennen muss.
 | nächstes Ereignis | Kalenderblatt seines Tages |
 | Foto | Knöpfe um das Foto |
 
-Es genügt ein einfacher Tipp. Langes Drücken, Wischen und Doppeltippen kommen nicht vor, weil sie
-unsichtbar sind und eine ruhige Hand verlangen.
+Es genügt ein einfacher Tipp. Langes Drücken und Doppeltippen kommen nicht vor, weil sie unsichtbar sind
+und eine ruhige Hand verlangen.
 
 ## Knöpfe um das Foto
 
@@ -66,6 +66,27 @@ das Foto Platz, dann kommen die Nachbarfotos; auf dem Rückweg gehen sie zuerst.
   Tipp löst so nicht aus, was gerade erst unter dem Finger erschienen ist.
 - Ein Knopf, der gerade nirgends hinführt, fehlt. Sein Platz bleibt frei, damit kein anderer Knopf unter
   den Finger rückt.
+
+## Wischen als Abkürzung
+
+Wer es vom Handy kennt, blättert durch Wischen. Nötig ist es nie: Zu jedem Wischen gibt es einen Knopf,
+deshalb weist auf dem Rahmen auch nichts darauf hin.
+
+| Wischen auf | Es erscheint |
+| --- | --- |
+| großes Foto | das nächste oder vorige Foto, ebenso groß und ohne Knöpfe |
+| Foto mit den Knöpfen | das Nachbarfoto, die Knöpfe bleiben |
+| Seite zwischen den Fotos | der nächste Teil der Seite, nach dem letzten das nächste Foto |
+| Wetter, Nachrichten, Listen, gelesene Notizen | der nächste oder vorige Teil |
+| Kalenderblatt | der nächste oder vorige Tag, an dem etwas ist |
+
+- Nach links kommt das Nächste, nach rechts das Vorige. Der Inhalt bewegt sich mit der Hand. Am Ende einer
+  Reihe gibt er nur ein wenig nach.
+- Als Wischen zählt erst ein Weg von 15 Millimetern, der mindestens doppelt so weit zur Seite führt wie nach
+  oben oder unten. Wer beim Tippen verrutscht, hat trotzdem getippt.
+- Ein versehentliches Wischen richtet nichts an. Das Foto von eben ist eine Bewegung entfernt, und die
+  Diashow läuft weiter.
+- Eine ungelesene Notiz reagiert nicht auf Wischen. Wer blättern will, hat sie noch nicht gelesen.
 
 ## Größen und Farben
 
@@ -140,7 +161,7 @@ größer stehen sie. Ein Tag ohne Eintrag sagt das ausdrücklich und nennt den n
 Die Listen beginnen heute und reichen ein Jahr voraus. Was vorbei ist, hilft niemandem mehr beim
 Gratulieren. Ein Geburtstag, der in diesem Jahr vorbei ist, steht deshalb beim nächsten Mal, mit dem
 Alter, das die Person dann erreicht. Die Listen haben Seiten mit Knöpfen statt einer rollenden Fläche,
-denn ohne Wischen ist sonst nicht erkennbar, dass unten etwas folgt.
+denn einer rollenden Fläche ist nicht anzusehen, dass unten etwas folgt.
 
 ## Wetter
 
@@ -162,8 +183,9 @@ gehört auf ein anderes Gerät, deshalb führt kein Tipp auf eine Meldung irgend
 - Alle Meldungen eines Teils haben dieselbe Schriftgröße. Sie richtet sich nach dem Platz, damit keine
   Schlagzeile abgeschnitten wird.
 - Unter jeder Meldung steht, von wann sie ist, unter allen die Quelle. Wer liest, kann beides einordnen.
-- Erscheint die Seite von selbst, blättert sie durch alle Teile, und jeder bleibt so lange stehen wie ein
-  eigenes Bild. Nach einem Tipp blättert sie nicht weiter, denn dann bestimmt die Hand.
+- Erscheint die Seite von selbst, blättert sie durch alle Teile. Jeder steht 15 Sekunden, denn drei oder vier
+  Schlagzeilen sind schnell gelesen. Die Zeit hat in den Einstellungen einen eigenen Regler.
+- Nach einem Tipp blättert sie nicht weiter, denn dann bestimmt die Hand.
 - Ist nicht bekannt, woher die Menschen in den Meldungen kommen, bekommen sie einen eigenen Teil
   *Menschen*. Eine Meldung im falschen Land wäre schlechter als eine ohne Land.
 

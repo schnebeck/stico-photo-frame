@@ -7,7 +7,10 @@ package de.schnebeck.photoframe.ui.pages
 
 import de.schnebeck.photoframe.domain.info.NewsScope
 import de.schnebeck.photoframe.domain.model.Interlude
+import de.schnebeck.photoframe.domain.model.InterludeSettings
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.ui.common.Swipe
+import de.schnebeck.photoframe.ui.common.beside
 import java.time.LocalDate
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -50,11 +53,16 @@ class OpenPage(
     val page: FramePage,
     /** The page has appeared without a touch and takes its place in the slideshow like a photo. */
     val isAutomatic: Boolean = false,
-    /** Pages that take their turn after this one, as long as nobody touches the display. */
-    private val following: List<FramePage> = emptyList(),
+    /** Pages that belong together with this one, in their order. */
+    private val parts: List<FramePage> = listOf(page),
+    /** Movement of the hand that has led to this part. */
+    val swipe: Swipe? = null,
 ) {
     /** The page whose turn is next, or null after the last one. */
-    fun next(): OpenPage? = following.firstOrNull()?.let { OpenPage(it, isAutomatic, following.drop(1)) }
+    fun next(): OpenPage? = parts.beside(page, Swipe.FORWARD)?.let { OpenPage(it, isAutomatic, parts) }
+
+    /** The part a [swipe] leads to, or null if there is none. */
+    fun turned(swipe: Swipe): OpenPage? = parts.beside(page, swipe)?.let { OpenPage(it, isAutomatic, parts, swipe) }
 
     /** A page among the photos is a picture like them and has no buttons of its own. */
     val isPicture: Boolean
@@ -68,10 +76,11 @@ class OpenPage(
         get() = if (isAutomatic) AUTOMATIC_FADE_MILLIS else FADE_MILLIS
 
     /** Time without a touch until the page closes, or null if it closes with its scene or a confirmation. */
-    fun openTime(base: Duration): Duration? = when {
+    fun openTime(settings: InterludeSettings, isTouched: Boolean): Duration? = when {
         page == FramePage.Quote || page == FramePage.Notes -> null
-        isAutomatic -> base
-        else -> base * page.patience
+        isAutomatic && page is FramePage.News && !isTouched -> settings.newsSeconds.seconds
+        isAutomatic -> settings.pageSeconds.seconds
+        else -> settings.pageSeconds.seconds * page.patience
     }
 
     /** Time without a touch after which the buttons go away again, or null if they stay with the page. */

@@ -40,12 +40,7 @@ class NewsSource(
      * report; only if none answers, the report fails as a whole.
      */
     suspend fun load(state: GermanState?, previous: NewsReport?, now: Instant): String {
-        val parts = listOfNotNull(
-            Part(NewsTopic.POLITICS, NewsScope.HOME) { politics(NewsScope.HOME, "inland", now) },
-            Part(NewsTopic.POLITICS, NewsScope.WORLD) { politics(NewsScope.WORLD, "ausland", now) },
-            Part(NewsTopic.PEOPLE) { people(now) },
-            state?.let { Part(NewsTopic.REGIONAL) { regional(it, now) } },
-        )
+        val parts = partsFor(state, now)
         val results = coroutineScope { parts.map { async { it to attempt(it) } }.awaitAll() }
         val failures = results.mapNotNull { (_, result) -> result.exceptionOrNull() }
         if (failures.size == parts.size) {
@@ -57,12 +52,23 @@ class NewsSource(
         return Json.encodeToString(Stored(state, withoutRepetitions(groups)))
     }
 
+    /** Whether every feed has contributed to the report, even if it had nothing recent. */
+    fun isComplete(report: NewsReport): Boolean =
+        partsFor(report.state, report.fetchedAt).all { part -> report.groups.any(part::covers) }
+
     fun parse(text: String, fetchedAt: Instant): NewsReport = try {
         val stored = Json.decodeFromString<Stored>(text)
         NewsReport(stored.groups, stored.state, fetchedAt)
     } catch (e: SerializationException) {
         throw MalformedResponseException("Unexpected stored news: ${e.message}")
     }
+
+    private fun partsFor(state: GermanState?, now: Instant): List<Part> = listOfNotNull(
+        Part(NewsTopic.POLITICS, NewsScope.HOME) { politics(NewsScope.HOME, "inland", now) },
+        Part(NewsTopic.POLITICS, NewsScope.WORLD) { politics(NewsScope.WORLD, "ausland", now) },
+        Part(NewsTopic.PEOPLE) { people(now) },
+        state?.let { Part(NewsTopic.REGIONAL) { regional(it, now) } },
+    )
 
     private suspend fun politics(scope: NewsScope, department: String, now: Instant): List<NewsGroup> {
         val items = NewsPicker.top(feed("$TAGESSCHAU/$department/$FEED"), NewsTopic.POLITICS, now, TOP) { item ->

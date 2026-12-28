@@ -162,11 +162,12 @@ class InfoRepository(
         }
     }
 
-    /** The state for the regional headlines comes with the holidays. */
+    /** The state for the regional headlines comes with the holidays. A report that lacks a feed is due at once. */
     private suspend fun updateNews(isWanted: Boolean): Boolean {
         val state = holidays.value.value?.codes?.let(GermanState::of)
         val stored = news.value.value
-        val isDue = !news.isYoungerThan(NEWS_MAX_AGE) || stored?.state != state
+        val isWhole = stored != null && stored.state == state && newsSource.isComplete(stored)
+        val isDue = !isWhole || !news.isYoungerThan(NEWS_MAX_AGE)
         val load: Loader? = if (isWanted) ({ newsSource.load(state, stored, Instant.now()) }) else null
         return updater.updateSparingly(news, isDue, load)
     }

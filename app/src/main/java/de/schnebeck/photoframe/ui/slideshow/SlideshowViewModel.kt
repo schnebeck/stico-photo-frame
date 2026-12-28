@@ -26,8 +26,6 @@ import de.schnebeck.photoframe.domain.slideshow.FAVORITES_FOLDER
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsPlanner
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
 import de.schnebeck.photoframe.domain.slideshow.Slide
-import de.schnebeck.photoframe.ui.pages.FramePage
-import de.schnebeck.photoframe.ui.pages.OpenPage
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -43,7 +41,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** Runs the slideshow: order of the slides, loading ahead and the time each slide stays. */
@@ -65,7 +62,6 @@ class SlideshowViewModel(
     private val mutablePlaying = MutableStateFlow(true)
     private val mutableTimer = MutableStateFlow<SlideTimer?>(null)
     private val isAwake = MutableStateFlow(true)
-    private var preparation: Job? = null
 
     val settings: StateFlow<FrameSettings?> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -95,6 +91,8 @@ class SlideshowViewModel(
     val pages = PageDirector(viewModelScope, info.info, { settings.value?.interludes }) { picture ->
         viewport.value?.let { loader.loadDayPicture(picture, it) }
     }
+
+    val leafing = Leafing(viewModelScope, queue, pages)
 
     /** The slides before and after what is on display. */
     val neighbours: StateFlow<Pair<Slide?, Slide?>> = queue.neighbours(pages.page.map { it.isCovering() })
@@ -136,17 +134,6 @@ class SlideshowViewModel(
             viewport.value = Viewport(width, height)
         }
     }
-
-    /** Shows the photo before or after what is on display, together with the controls. */
-    fun onBrowse(isForward: Boolean) {
-        preparation?.cancel()
-        queue.browse(isForward, isCovered = pages.page.value.isCovering())
-        if (pages.page.value?.page != FramePage.Photos) {
-            pages.open(FramePage.Photos)
-        }
-    }
-
-    private fun OpenPage?.isCovering(): Boolean = this?.isPicture == true
 
     override fun showPhoto(photo: Photo) {
         // In this order, because waiting notes would otherwise cover the photo at once
@@ -206,7 +193,7 @@ class SlideshowViewModel(
             queue.next()
             return
         }
-        mutableShown.value = loaded
+        mutableShown.value = loaded.broughtBy(queue.swipe)
         queue.upcoming?.let { loader.preload(it, view) }
     }
 
@@ -222,19 +209,11 @@ class SlideshowViewModel(
                 mutableTimer.value = SlideTimer(SystemClock.uptimeMillis(), duration)
                 delay(duration)
                 if (pages.openDue()) {
-                    changeBelowPage()
+                    leafing.prepareBelowPage()
                     return@collectLatest
                 }
                 queue.next()
             }
-        }
-    }
-
-    /** The next photo waits below the page, once this has covered the current one. */
-    private fun changeBelowPage() {
-        preparation = viewModelScope.launch {
-            delay(OpenPage.AUTOMATIC_FADE_MILLIS.milliseconds)
-            queue.prepareNext(isCovered = pages.page.value.isCovering())
         }
     }
 

@@ -15,6 +15,8 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +28,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import kotlin.time.Duration
+import de.schnebeck.photoframe.domain.model.InterludeSettings
+import de.schnebeck.photoframe.ui.common.Swipe
+import de.schnebeck.photoframe.ui.common.swipes
 import kotlinx.coroutines.delay
 
 /** The page above the photos and what a hand has done with it. */
@@ -59,17 +63,18 @@ fun rememberPageView(open: OpenPage?): PageView {
 @Composable
 fun FramePageLayer(
     view: PageView,
-    pageTime: Duration,
+    settings: InterludeSettings,
     onTouch: () -> Unit,
     onTimeOver: () -> Unit,
+    onSwipe: (Swipe) -> Unit,
     controls: @Composable () -> Unit,
     content: @Composable (OpenPage) -> Unit,
 ) {
     val endTurn by rememberUpdatedState(onTimeOver)
     val open = view.open
     val touches = view.touches
-    LaunchedEffect(open, touches.count, pageTime) {
-        val time = open?.openTime(pageTime)
+    LaunchedEffect(open, touches.count, settings) {
+        val time = open?.openTime(settings, isTouched = touches.count > 0)
         val menuTime = open?.menuTime
         if (time != null) {
             delay(time)
@@ -87,11 +92,15 @@ fun FramePageLayer(
         // The layer waits until page and controls have gone away, each in its own manner
         exit = fadeOut(snap(delayMillis = maxOf(fadeMillis, OpenPage.LIFT_MILLIS))),
     ) {
-        Box(Modifier.fillMaxSize().pageTouches(touches, isOpen = open != null, onTouch)) {
+        val hands = Modifier
+            .pageTouches(touches, isOpen = open != null, onTouch, onSwipe)
+            .swipes(onSwipe.takeIf { view.hasControls })
+        val leaving = touches.swipe?.let(::slideAway) ?: fadeOut(tween(fadeMillis))
+        Box(Modifier.fillMaxSize().then(hands)) {
             // Every opening has a content of its own, even if the same page is open already
             AnimatedContent(
                 targetState = view.shown,
-                modifier = Modifier.animateEnterExit(fadeIn(tween(fadeMillis)), fadeOut(tween(fadeMillis))),
+                modifier = Modifier.animateEnterExit(fadeIn(tween(fadeMillis)), leaving),
                 transitionSpec = { turn(initialState, targetState) },
                 label = "page",
             ) { turned ->
@@ -105,18 +114,25 @@ fun FramePageLayer(
 
 /**
  * Between two pages that come by themselves the new one covers the old one slowly, like a photo. A
- * page that takes the place of a picture covers it, too. From page to page, the buttons stay in place.
+ * page that takes the place of a picture covers it, too. After a swipe both move the way of the hand.
+ * From page to page, the buttons stay in place.
  */
 private fun turn(old: OpenPage?, new: OpenPage?): ContentTransform {
     fun cover(millis: Int) = fadeIn(tween(millis)) togetherWith fadeOut(snap(delayMillis = millis))
+    val swipe = new?.swipe
     return when {
         old == null || new == null -> EnterTransition.None togetherWith ExitTransition.None
+        swipe != null ->
+            slideInHorizontally(tween(OpenPage.FADE_MILLIS)) { swipe.step * it } togetherWith slideAway(swipe)
         old.isAutomatic && new.isAutomatic -> cover(new.fadeMillis)
         new.page == FramePage.Photos -> EnterTransition.None togetherWith fadeOut(tween(OpenPage.FADE_MILLIS))
         old.canHaveControls || new.isPicture -> cover(OpenPage.FADE_MILLIS)
         else -> EnterTransition.None togetherWith ExitTransition.None
     }
 }
+
+private fun slideAway(swipe: Swipe): ExitTransition =
+    slideOutHorizontally(tween(OpenPage.FADE_MILLIS)) { -swipe.step * it }
 
 /** Lets only the first of several quick taps through, for buttons that change what they do. */
 class SteadyTaps {

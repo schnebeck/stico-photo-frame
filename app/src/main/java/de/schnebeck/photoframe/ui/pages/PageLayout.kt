@@ -25,6 +25,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.core.R as CoreR
+import de.schnebeck.photoframe.ui.common.Swipe
+import de.schnebeck.photoframe.ui.common.swipes
 
 /** Whether the page shows its buttons. Without them it is a picture among the photos. */
 val LocalPageMenu = compositionLocalOf { true }
@@ -33,17 +35,28 @@ val LocalPageMenu = compositionLocalOf { true }
  * Common division of all pages: the content, below it the buttons, and as the last one always the
  * way back to the photo. On a display in portrait format it has a line of its own. A page without
  * its menu leaves the whole place to the content.
+ *
+ * [onSwipe] turns the content to what comes before or after and returns whether there was anything.
  */
 @Composable
 fun PageLayout(
     colors: PageColors,
     onClose: () -> Unit,
     buttons: @Composable RowScope.(PageStyle) -> Unit,
+    onSwipe: ((Swipe) -> Boolean)? = null,
     content: @Composable (PageStyle) -> Unit,
 ) {
     val hasMenu = LocalPageMenu.current
+    val turn = rememberPageTurn()
+    val swiped = onSwipe?.takeIf { hasMenu }?.let { action ->
+        { swipe: Swipe -> turn.play(swipe, leadsSomewhere = action(swipe)) }
+    }
     // Taps beside the buttons end here and do not reach the photo below the page
-    val ground = Modifier.fillMaxSize().background(colors.ground).pointerInput(Unit) { swallowTouches() }
+    val ground = Modifier
+        .fillMaxSize()
+        .background(colors.ground)
+        .swipes(swiped)
+        .pointerInput(Unit) { swallowTouches() }
     BoxWithConstraints(ground) {
         val style = remember(maxWidth, maxHeight, colors, hasMenu) {
             PageStyle.of(maxWidth, maxHeight, colors, isPicture = !hasMenu)
@@ -52,7 +65,7 @@ fun PageLayout(
             Modifier.fillMaxSize().padding(style.padding),
             verticalArrangement = Arrangement.spacedBy(style.gap),
         ) {
-            Box(Modifier.fillMaxWidth().weight(1f)) { content(style) }
+            Box(Modifier.fillMaxWidth().weight(1f).then(turn.modifier)) { content(style) }
             if (hasMenu) {
                 PageButtons(style, onClose, buttons)
             }

@@ -22,6 +22,7 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -136,6 +137,16 @@ class NewsSourceTest {
         assertEquals(listOf("Summit"), second.texts(NewsScope.WORLD, NewsTopic.POLITICS))
         assertEquals(listOf("Ann Lee: Back on stage"), second.texts(NewsScope.WORLD, NewsTopic.PEOPLE))
         assertTrue(load(previous = null).texts(NewsScope.WORLD, NewsTopic.POLITICS).isEmpty())
+    }
+
+    @Test
+    fun `a report is complete as soon as every feed has answered`() = runTest {
+        assertTrue(source.isComplete(load()))
+        answer("spiegel.de", feed())
+        assertTrue(source.isComplete(load()))
+        refuse("spiegel.de")
+        assertFalse(source.isComplete(load()))
+        assertFalse(source.isComplete(load(state = null)))
     }
 
     @Test

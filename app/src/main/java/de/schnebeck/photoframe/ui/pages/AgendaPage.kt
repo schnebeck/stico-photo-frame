@@ -34,6 +34,7 @@ import de.schnebeck.photoframe.core.R as CoreR
 import de.schnebeck.photoframe.domain.info.AgendaColumns
 import de.schnebeck.photoframe.domain.info.AgendaRow
 import de.schnebeck.photoframe.domain.info.SpecialDays
+import de.schnebeck.photoframe.ui.common.beside
 import de.schnebeck.photoframe.ui.common.rememberClockFormats
 import de.schnebeck.photoframe.ui.common.shortName
 
@@ -70,6 +71,7 @@ fun AgendaPage(
             PagingButton(R.string.page_previous, page > 0, style) { page-- }
             PagingButton(R.string.page_next, page < pageCount - 1, style) { page++ }
         },
+        onSwipe = { swipe -> (0 until pageCount).toList().beside(page, swipe)?.also { page = it } != null },
     ) { style ->
         if (months.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

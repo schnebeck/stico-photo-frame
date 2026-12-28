@@ -30,12 +30,16 @@ import de.schnebeck.photoframe.ui.calendar.place
 import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.common.FrameTouch
 import de.schnebeck.photoframe.ui.common.LocalFrameTouch
+import de.schnebeck.photoframe.ui.common.swipes
 import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.OpenPage
 import de.schnebeck.photoframe.ui.pages.rememberPageView
 import java.time.LocalDate
 
-/** Full-screen slideshow. A tap on some information opens the page about it, one on the photo the controls. */
+/**
+ * Full-screen slideshow. A tap on some information opens the page about it, one on the photo the controls.
+ * A swipe turns the photos in their full size.
+ */
 @Composable
 fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
     val viewModel = viewModel<SlideshowViewModel>(
@@ -87,7 +91,8 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
                 settings?.let { current ->
                     // A screen reader only reads what is visible, not the frame below an open page
                     val semantics = if (open == null) Modifier else Modifier.clearAndSetSemantics { }
-                    Photo(viewModel, current, isCovered = open != null, { lift.value }, semantics)
+                    val turned = semantics.swipes { viewModel.leafing.onSwipe(it, hasControls = false) }
+                    Photo(viewModel, current, isCovered = open != null, { lift.value }, turned)
                     SlideshowPages(view, lift, viewModel, current, isAwake, onOpenSettings)
                 }
             }

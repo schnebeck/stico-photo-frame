@@ -8,6 +8,8 @@ package de.schnebeck.photoframe.ui.slideshow
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.EaseInOutCubic
+import androidx.compose.animation.core.EaseOutCubic
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -30,13 +32,16 @@ import de.schnebeck.photoframe.ui.controls.PhotoLift
 /** Part of the width a slide moves during the subtle slide transition. */
 private const val SLIDE_DISTANCE_DIVISOR = 10
 
-/** Time of the change from photo to photo while the controls are up. */
+/** The same for a slide that follows a swipe. */
+private const val SWIPE_DISTANCE_DIVISOR = 4
+
+/** Time of the change from photo to photo after a swipe and while the controls are up. */
 private const val LEAF_MILLIS = 250
 
 /**
  * Shows the current slide and changes to the next one with the chosen transition. With [pages], the
- * photo lies on the page of a calendar. While the controls are up, whoever leafs through the photos
- * does not have to wait for a slow transition.
+ * photo lies on the page of a calendar. Whoever leafs through the photos does not have to wait for a
+ * slow transition, and after a swipe the slide moves the way of the hand.
  */
 @Composable
 fun SlideStage(
@@ -53,10 +58,11 @@ fun SlideStage(
         targetState = shown,
         modifier = Modifier.fillMaxSize().background(ground),
         transitionSpec = {
-            if (lift.progress() > 0f) {
-                transitionFor(TransitionStyle.CROSSFADE, LEAF_MILLIS)
-            } else {
-                transitionFor(slideshow.transition, slideshow.transitionMillis)
+            val swipe = targetState.swipe
+            when {
+                swipe != null -> slideBy(swipe.step, SWIPE_DISTANCE_DIVISOR, LEAF_MILLIS, EaseOutCubic)
+                lift.progress() > 0f -> transitionFor(TransitionStyle.CROSSFADE, LEAF_MILLIS)
+                else -> transitionFor(slideshow.transition, slideshow.transitionMillis)
             }
         },
         contentKey = { it.slide.id },
@@ -86,13 +92,14 @@ private fun transitionFor(style: TransitionStyle, millis: Int): ContentTransform
         initialContentExit = fadeOut(tween(millis / 2)),
         sizeTransform = null,
     )
-    TransitionStyle.SUBTLE_SLIDE -> ContentTransform(
-        targetContentEnter = slideInHorizontally(tween(millis, easing = EaseInOutCubic)) {
-            it / SLIDE_DISTANCE_DIVISOR
-        } + fadeIn(tween(millis)),
-        initialContentExit = slideOutHorizontally(tween(millis, easing = EaseInOutCubic)) {
-            -it / SLIDE_DISTANCE_DIVISOR
-        } + fadeOut(tween(millis)),
-        sizeTransform = null,
-    )
+    TransitionStyle.SUBTLE_SLIDE -> slideBy(step = 1, SLIDE_DISTANCE_DIVISOR, millis, EaseInOutCubic)
 }
+
+/** The new slide comes in from the right with a [step] of 1, from the left with -1. */
+private fun slideBy(step: Int, divisor: Int, millis: Int, easing: Easing) = ContentTransform(
+    targetContentEnter = slideInHorizontally(tween(millis, easing = easing)) { step * it / divisor } +
+        fadeIn(tween(millis)),
+    initialContentExit = slideOutHorizontally(tween(millis, easing = easing)) { -step * it / divisor } +
+        fadeOut(tween(millis)),
+    sizeTransform = null,
+)

@@ -27,6 +27,7 @@ import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.domain.info.GermanState
 import de.schnebeck.photoframe.domain.info.NewsReport
 import de.schnebeck.photoframe.domain.info.NewsScope
+import de.schnebeck.photoframe.ui.common.beside
 import de.schnebeck.photoframe.ui.common.momentText
 import java.time.Instant
 import java.time.LocalDateTime
@@ -61,6 +62,7 @@ fun NewsPage(
                 BigButton(names[index], style, { chosen = scope }, Modifier.weight(shares[index]), look = look)
             }
         },
+        onSwipe = { swipe -> shown?.let { scopes.beside(it, swipe) }?.also { chosen = it } != null },
     ) { style ->
         if (report == null || shown == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

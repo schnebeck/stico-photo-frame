@@ -5,6 +5,8 @@
 
 package de.schnebeck.photoframe.ui.pages
 
+import de.schnebeck.photoframe.domain.model.InterludeSettings
+import de.schnebeck.photoframe.ui.common.Swipe
 import kotlin.time.Duration.Companion.seconds
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -15,6 +17,7 @@ import org.junit.jupiter.api.Test
 
 class PageTouchesTest {
     private var now = 1_000L
+    private val settings = InterludeSettings(pageSeconds = 20, newsSeconds = 10)
 
     @Test
     fun `the first touch on a picture only brings the menu`() {
@@ -30,6 +33,15 @@ class PageTouchesTest {
         touches.hideMenu()
         assertFalse(touches.onTouch())
         assertTrue(touches.hasMenu)
+    }
+
+    @Test
+    fun `a swipe turns a picture without bringing the menu`() {
+        val touches = PageTouches(startsWithMenu = false) { now }
+        touches.onSwipe(Swipe.BACK)
+        assertFalse(touches.hasMenu)
+        assertEquals(Swipe.BACK, touches.swipe)
+        assertEquals(1, touches.count)
     }
 
     @Test
@@ -57,10 +69,17 @@ class PageTouchesTest {
     @Test
     fun `notes have neither an end nor a menu that goes away`() {
         val notes = OpenPage(FramePage.Notes)
-        assertNull(notes.openTime(20.seconds))
+        assertNull(notes.openTime(settings, isTouched = false))
         assertNull(notes.menuTime)
         assertNotNull(OpenPage(FramePage.Quote).menuTime)
-        assertEquals(20.seconds, OpenPage(FramePage.News(), isAutomatic = true).openTime(20.seconds))
-        assertEquals(60.seconds, OpenPage(FramePage.News()).openTime(20.seconds))
+    }
+
+    @Test
+    fun `news have a time of their own as long as nobody touches them`() {
+        val news = OpenPage(FramePage.News(), isAutomatic = true)
+        assertEquals(10.seconds, news.openTime(settings, isTouched = false))
+        assertEquals(20.seconds, news.openTime(settings, isTouched = true))
+        assertEquals(20.seconds, OpenPage(FramePage.Weather, isAutomatic = true).openTime(settings, isTouched = false))
+        assertEquals(60.seconds, OpenPage(FramePage.News()).openTime(settings, isTouched = false))
     }
 }

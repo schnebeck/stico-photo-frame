@@ -22,6 +22,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,24 +58,29 @@ fun DayPage(
     onDay: (LocalDate) -> Unit,
     onClose: () -> Unit,
 ) {
+    var shown by remember(date) { mutableStateOf(date) }
     PageLayout(
         colors = colors,
         onClose = onClose,
         buttons = { style ->
-            NeighbourButton(R.string.day_before, days.before(date), style, onDay)
-            NeighbourButton(R.string.day_after, days.after(date), style, onDay)
+            NeighbourButton(R.string.day_before, days.before(shown), style, onDay)
+            NeighbourButton(R.string.day_after, days.after(shown), style, onDay)
+        },
+        onSwipe = { swipe ->
+            val next = if (swipe.isForward) days.after(shown) else days.before(shown)
+            next?.also { shown = it.date } != null
         },
     ) { style ->
-        val day = days.on(date)
+        val day = days.on(shown)
         if (style.isWide) {
             Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(style.padding * 2)) {
-                Leaf(date, day, style, Modifier.weight(LEAF_WEIGHT).fillMaxHeight())
-                Events(date, day, days, today, style, Modifier.weight(1f).fillMaxHeight())
+                Leaf(shown, day, style, Modifier.weight(LEAF_WEIGHT).fillMaxHeight())
+                Events(shown, day, days, today, style, Modifier.weight(1f).fillMaxHeight())
             }
         } else {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(style.padding)) {
-                Leaf(date, day, style, Modifier.weight(1f).fillMaxWidth())
-                Events(date, day, days, today, style, Modifier.weight(1f).fillMaxWidth())
+                Leaf(shown, day, style, Modifier.weight(1f).fillMaxWidth())
+                Events(shown, day, days, today, style, Modifier.weight(1f).fillMaxWidth())
             }
         }
     }

@@ -372,7 +372,7 @@
     <string name="demo_day">Kalenderblatt</string>
     <string name="demo_day_hint">Öffnet sich nach einem Tippen auf einen Tag im Kalender.</string>
     <string name="demo_agenda_hint">Alle Tage der nächsten zwölf Monate. Der Knopf „Termine“ führt dorthin.</string>
-    <string name="demo_photos_hint">Ein Tippen auf das Foto bringt die Knöpfe. Das Foto bleibt dabei stehen und wird nur kleiner.</string>
+    <string name="demo_photos_hint">Ein Tippen auf das Foto bringt die Knöpfe. Wischen blättert auch ohne sie.</string>
     <string name="demo_favorites_hint">Sobald ein Foto ein Herz hat, gibt es diesen Ordner. Lieblingsfotos erscheinen häufiger.</string>
     <string name="demo_state">Wiedergabe</string>
     <string name="demo_state_running">läuft</string>

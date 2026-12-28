@@ -12,6 +12,7 @@ import de.schnebeck.photoframe.domain.info.Quotes
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.InterludeSettings
 import de.schnebeck.photoframe.domain.slideshow.InterludePlanner
+import de.schnebeck.photoframe.ui.common.Swipe
 import de.schnebeck.photoframe.ui.day.DayScene
 import de.schnebeck.photoframe.ui.day.DayScenePlayer
 import de.schnebeck.photoframe.ui.day.LoadedDayPicture
@@ -69,6 +70,12 @@ class PageDirector(
         show(null)
     }
 
+    /** Turns to the part before or after the open one and returns whether there is one. */
+    fun turn(swipe: Swipe): Boolean {
+        val part = mutablePage.value?.turned(swipe) ?: return false
+        return show(part)
+    }
+
     /** To be called when the time of the open page is over. Whoever has touched it has seen enough. */
     fun onTimeOver() {
         show(mutablePage.value?.takeIf { touchedAtMillis == null }?.next())
@@ -96,7 +103,7 @@ class PageDirector(
     /** The parts of the news follow one another, because all of it at once would be too much to read. */
     private suspend fun openNews(): Boolean {
         val parts = info.first().news?.scopes(Instant.now()).orEmpty().map(FramePage::News)
-        return parts.isNotEmpty() && show(OpenPage(parts.first(), isAutomatic = true, parts.drop(1)))
+        return parts.isNotEmpty() && show(OpenPage(parts.first(), isAutomatic = true, parts))
     }
 
     /** A page without content would only take the place of a photo. */

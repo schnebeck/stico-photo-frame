@@ -22,6 +22,7 @@ import de.schnebeck.photoframe.domain.info.DayPicture
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsMotion
 import de.schnebeck.photoframe.domain.slideshow.Slide
+import de.schnebeck.photoframe.ui.common.Swipe
 import de.schnebeck.photoframe.ui.day.LoadedDayPicture
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -45,10 +46,14 @@ class LoadedSlide(
     val pictures: List<LoadedPicture>,
     val motion: KenBurnsMotion,
     val backdrop: ImageBitmap?,
+    /** Movement of the hand that has brought the slide. */
+    val swipe: Swipe? = null,
 ) {
     /** Width of the pictures side by side divided by their height. */
     val ratio: Float
         get() = pictures.map { it.ratio }.sum()
+
+    fun broughtBy(swipe: Swipe?) = LoadedSlide(slide, pictures, motion, backdrop, swipe)
 }
 
 data class Viewport(val width: Int, val height: Int) {

@@ -7,6 +7,7 @@ package de.schnebeck.photoframe.ui.pages
 
 import android.os.SystemClock
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -17,6 +18,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import de.schnebeck.photoframe.ui.common.Swipe
+import de.schnebeck.photoframe.ui.common.awaitSwipe
 
 /** The second tap of an unsteady hand would hit a button that has just appeared. */
 const val GUARD_MILLIS = 450L
@@ -31,6 +34,10 @@ class PageTouches(startsWithMenu: Boolean, private val clock: () -> Long = Syste
 
     /** Whether the page shows its buttons. */
     var hasMenu by mutableStateOf(startsWithMenu)
+        private set
+
+    /** Movement with which a hand has turned the page away, or null. */
+    var swipe by mutableStateOf<Swipe?>(null)
         private set
 
     /** Returns whether the touch goes on to the buttons. The first one on a picture only brings them up. */
@@ -48,14 +55,28 @@ class PageTouches(startsWithMenu: Boolean, private val clock: () -> Long = Syste
         return false
     }
 
+    /** A swipe turns a picture and does not bring the buttons. */
+    fun onSwipe(swipe: Swipe) {
+        count++
+        this.swipe = swipe
+    }
+
     /** Makes the page a picture again; the next touch brings the buttons back. */
     fun hideMenu() {
         hasMenu = false
     }
 }
 
-/** Lets only those touches through to the page that [touches] accepts, and none while it closes. */
-fun Modifier.pageTouches(touches: PageTouches, isOpen: Boolean, onTouch: () -> Unit): Modifier {
+/**
+ * Lets only those touches through to the page that [touches] accepts, and none while it closes. A picture
+ * waits for what the finger does: a swipe turns it, everything else brings the buttons.
+ */
+fun Modifier.pageTouches(
+    touches: PageTouches,
+    isOpen: Boolean,
+    onTouch: () -> Unit,
+    onSwipe: (Swipe) -> Unit,
+): Modifier {
     fun accept(): Boolean {
         val isForButtons = isOpen && touches.onTouch()
         if (isOpen) {
@@ -67,9 +88,14 @@ fun Modifier.pageTouches(touches: PageTouches, isOpen: Boolean, onTouch: () -> U
     val forReaders = if (touches.hasMenu) Modifier else Modifier.semantics { onClick { !accept() } }
     return then(forReaders).pointerInput(touches, isOpen) {
         awaitEachGesture {
-            val event = awaitPointerEvent(PointerEventPass.Initial)
-            if (!accept()) {
-                event.changes.forEach { it.consume() }
+            // A finger that has turned the previous page may still be on its way across this one
+            val down = awaitFirstDown(requireUnconsumed = false, PointerEventPass.Initial)
+            val swipe = if (isOpen && !touches.hasMenu) awaitSwipe(down) else null
+            if (swipe != null) {
+                touches.onSwipe(swipe)
+                onSwipe(swipe)
+            } else if (!accept()) {
+                down.consume()
             }
         }
     }

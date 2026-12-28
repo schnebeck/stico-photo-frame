@@ -34,7 +34,6 @@ import de.schnebeck.photoframe.ui.pages.MorePage
 import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.pages.PageView
 import de.schnebeck.photoframe.ui.pages.hasHeadlines
-import kotlin.time.Duration.Companion.seconds
 
 /** The page that is open above the photo, with the data it shows, and the controls as far as [lift] says. */
 @Composable
@@ -50,9 +49,10 @@ fun SlideshowPages(
     val pages = viewModel.pages
     FramePageLayer(
         view = view,
-        pageTime = settings.interludes.pageSeconds.seconds,
+        settings = settings.interludes,
         onTouch = pages::onTouched,
         onTimeOver = pages::onTimeOver,
+        onSwipe = { viewModel.leafing.onSwipe(it, view.hasControls) },
         controls = { Controls(view, lift, viewModel, settings, actions) },
     ) { open ->
         if (open.isPicture) {
@@ -152,7 +152,7 @@ private class FrameConnection(
 
     override fun close() = viewModel.pages.close()
 
-    override fun browse(isForward: Boolean) = viewModel.onBrowse(isForward)
+    override fun browse(isForward: Boolean) = viewModel.leafing.onBrowse(isForward)
 
     override fun togglePlaying() = viewModel.onTogglePlaying()
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.domain.notes.FrameNote
+import de.schnebeck.photoframe.ui.common.swipes
 import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.pages.PageStyle
 import java.time.LocalDateTime
@@ -58,7 +59,8 @@ fun NotesPage(
         indication = null,
         onClickLabel = stringResource(R.string.notes_confirm),
     ) { reader.confirmed().takeIf { it.isNotEmpty() }?.let(onConfirm) }
-    BoxWithConstraints(Modifier.fillMaxSize().background(colors.ground).then(confirm)) {
+    // Whoever swipes wants to leaf and has not read anything yet
+    BoxWithConstraints(Modifier.fillMaxSize().background(colors.ground).swipes { }.then(confirm)) {
         val style = remember(maxWidth, maxHeight, colors) {
             PageStyle.of(maxWidth, maxHeight, colors, isPicture = true)
         }

@@ -372,7 +372,7 @@
     <string name="demo_day">Calendar sheet</string>
     <string name="demo_day_hint">Opens after a tap on a day in the calendar.</string>
     <string name="demo_agenda_hint">All days of the next twelve months. The button “Dates” leads there.</string>
-    <string name="demo_photos_hint">A tap on the photo brings the buttons. The photo stays in place and only gets smaller.</string>
+    <string name="demo_photos_hint">A tap on the photo brings the buttons. A swipe turns the photos without them.</string>
     <string name="demo_favorites_hint">This folder exists as soon as a photo has a heart. Favourite photos appear more often.</string>
     <string name="demo_state">Slideshow</string>
     <string name="demo_state_running">running</string>
