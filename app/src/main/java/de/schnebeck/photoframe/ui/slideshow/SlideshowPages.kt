@@ -6,80 +6,142 @@
 package de.schnebeck.photoframe.ui.slideshow
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
+import de.schnebeck.photoframe.ui.controls.ControlsContent
+import de.schnebeck.photoframe.ui.controls.ControlsLayer
+import de.schnebeck.photoframe.ui.controls.LiftedPage
 import de.schnebeck.photoframe.ui.day.DaySceneView
 import de.schnebeck.photoframe.ui.notes.KeptNotesPage
 import de.schnebeck.photoframe.ui.notes.NotesPage
+import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
 import de.schnebeck.photoframe.ui.pages.FrameActions
 import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.FramePageLayer
 import de.schnebeck.photoframe.ui.pages.InformationPage
+import de.schnebeck.photoframe.ui.pages.LocalPageMenu
 import de.schnebeck.photoframe.ui.pages.MorePage
-import de.schnebeck.photoframe.ui.pages.OpenPage
 import de.schnebeck.photoframe.ui.pages.PageColors
-import de.schnebeck.photoframe.ui.pages.PhotosContent
-import de.schnebeck.photoframe.ui.pages.PhotosPage
+import de.schnebeck.photoframe.ui.pages.PageView
+import de.schnebeck.photoframe.ui.pages.hasHeadlines
 import kotlin.time.Duration.Companion.seconds
 
-/** The page that is open above the photo, with the data it shows. */
+/** The page that is open above the photo, with the data it shows, and the controls as far as [lift] says. */
 @Composable
 fun SlideshowPages(
-    open: OpenPage?,
+    view: PageView,
+    lift: State<Float>,
     viewModel: SlideshowViewModel,
     settings: FrameSettings,
     isAwake: Boolean,
     onOpenSettings: () -> Unit,
 ) {
-    val colors = PageColors.of(settings.appearance.paper)
     val actions = remember(viewModel, onOpenSettings) { FrameConnection(viewModel, onOpenSettings) }
     val pages = viewModel.pages
-    FramePageLayer(open, settings.interludes.pageSeconds.seconds, pages::onTouched, actions::close) { page ->
-        when (page) {
-            FramePage.Photos -> PhotosOf(viewModel, colors, actions)
-            FramePage.More -> {
-                val folders by viewModel.folders.collectAsStateWithLifecycle()
-                val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
-                val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
-                MorePage(folders, activeFolder, hasNotes = kept.isNotEmpty(), colors, actions)
+    FramePageLayer(
+        view = view,
+        pageTime = settings.interludes.pageSeconds.seconds,
+        onTouch = pages::onTouched,
+        onTimeOver = pages::onTimeOver,
+        controls = { Controls(view, lift, viewModel, settings, actions) },
+    ) { open ->
+        if (open.isPicture) {
+            LiftedPage(settings.appearance.paper, { lift.value }) {
+                CompositionLocalProvider(LocalPageMenu provides false) {
+                    Page(open.page, viewModel, settings, isAwake, actions)
+                }
             }
-            FramePage.Notes -> {
-                val unread by viewModel.notes.unread.collectAsStateWithLifecycle()
-                NotesPage(unread, rememberCurrentMinute(), colors, isAwake, viewModel.notes::confirm)
-            }
-            FramePage.KeptNotes -> {
-                val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
-                KeptNotesPage(kept, rememberCurrentMinute(), colors, actions::close)
-            }
-            FramePage.Quote -> {
-                val scene by viewModel.pages.scene.collectAsStateWithLifecycle()
-                DaySceneView(scene, onRepeat = { actions.open(FramePage.Quote) }, actions::close)
-            }
-            else -> {
-                val shown by viewModel.shown.collectAsStateWithLifecycle()
-                InformationPage(page, hasPhotos = shown != null, settings, colors, actions)
-            }
+        } else {
+            Page(open.page, viewModel, settings, isAwake, actions)
         }
     }
 }
 
 @Composable
-private fun PhotosOf(viewModel: SlideshowViewModel, colors: PageColors, actions: FrameActions) {
+private fun Page(
+    page: FramePage,
+    viewModel: SlideshowViewModel,
+    settings: FrameSettings,
+    isAwake: Boolean,
+    actions: FrameActions,
+) {
+    val colors = PageColors.of(settings.appearance.paper)
+    val shown by viewModel.shown.collectAsStateWithLifecycle()
+    when (page) {
+        // The slideshow itself shows the photo. Without one there is nothing to control
+        FramePage.Photos -> if (shown == null) {
+            LaunchedEffect(Unit) { actions.open(FramePage.Overview) }
+        }
+        FramePage.More -> {
+            val folders by viewModel.folders.collectAsStateWithLifecycle()
+            val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
+            val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
+            MorePage(folders, activeFolder, hasNotes = kept.isNotEmpty(), colors, actions)
+        }
+        FramePage.Notes -> {
+            val unread by viewModel.notes.unread.collectAsStateWithLifecycle()
+            NotesPage(unread, rememberCurrentMinute(), colors, isAwake, viewModel.notes::confirm)
+        }
+        FramePage.KeptNotes -> {
+            val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
+            KeptNotesPage(kept, rememberCurrentMinute(), colors, actions::close)
+        }
+        FramePage.Quote -> {
+            val scene by viewModel.pages.scene.collectAsStateWithLifecycle()
+            DaySceneView(scene)
+        }
+        else -> InformationPage(page, hasPhotos = shown != null, settings, colors, actions)
+    }
+}
+
+@Composable
+private fun Controls(
+    view: PageView,
+    lift: State<Float>,
+    viewModel: SlideshowViewModel,
+    settings: FrameSettings,
+    actions: FrameActions,
+) {
+    // The controls keep what they show while they go away
+    var base by remember { mutableStateOf(view.shown) }
+    if (view.hasControls && base != view.shown) {
+        base = view.shown
+    }
+    val isVisible by remember(lift) { derivedStateOf { lift.value > 0f } }
+    if (!isVisible && !view.hasControls) {
+        return
+    }
     val slide by viewModel.shown.collectAsStateWithLifecycle()
     val neighbours by viewModel.neighbours.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
-    val shown = slide
-    if (shown == null) {
-        // The last photo has been hidden, so there is nothing left to choose from
-        LaunchedEffect(Unit) { actions.open(FramePage.Overview) }
-    } else {
-        PhotosPage(PhotosContent(shown, neighbours.first, neighbours.second, isPlaying), colors, actions)
-    }
+    val info = rememberFrameInfo()
+    val open = base ?: return
+    val content = ControlsContent(
+        slide = slide.takeUnless { open.isPicture },
+        previous = neighbours.first,
+        next = neighbours.second,
+        isPlaying = isPlaying,
+        hasNews = settings.interludes.hasNews && info.hasHeadlines(),
+        hasQuote = settings.interludes.hasQuote && info.hasQuote,
+    )
+    ControlsLayer(content, settings, { lift.value }, actions, onEnlarge = {
+        when (open.page) {
+            FramePage.Photos -> actions.close()
+            // The scene plays on in its full size
+            FramePage.Quote -> view.touches.hideMenu()
+            else -> actions.open(open.page)
+        }
+    })
 }
 
 private class FrameConnection(
@@ -90,9 +152,7 @@ private class FrameConnection(
 
     override fun close() = viewModel.pages.close()
 
-    override fun previousPhoto() = viewModel.onPrevious()
-
-    override fun nextPhoto() = viewModel.onNext()
+    override fun browse(isForward: Boolean) = viewModel.onBrowse(isForward)
 
     override fun togglePlaying() = viewModel.onTogglePlaying()
 

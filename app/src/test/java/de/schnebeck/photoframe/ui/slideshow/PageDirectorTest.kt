@@ -47,24 +47,43 @@ class PageDirectorTest {
     fun `a page wished by a client is a picture without buttons`() = runTest {
         val director = director()
         assertTrue(director.openIfAvailable(Interlude.OVERVIEW))
-        assertFalse(director.page.value!!.startsWithMenu)
+        assertTrue(director.page.value!!.isPicture)
         // Without a report there is nothing to show
         assertFalse(director.openIfAvailable(Interlude.WEATHER))
     }
 
-    @Test
-    fun `the news show another part each time`() = runTest {
+    private fun report(): NewsReport {
         val now = Instant.now()
         val groups = listOf(NewsScope.HOME, NewsScope.REGION).map { scope ->
             NewsGroup(scope, NewsTopic.POLITICS, listOf(Headline("Text", now.epochSecond, "Source")))
         }
-        val director = director(news = NewsReport(groups, state = null, fetchedAt = now))
+        return NewsReport(groups, state = null, fetchedAt = now)
+    }
+
+    @Test
+    fun `the parts of the news follow one another`() = runTest {
+        val director = director(news = report())
+        assertTrue(director.openIfAvailable(Interlude.NEWS))
         val shown = List(3) {
-            assertTrue(director.openIfAvailable(Interlude.NEWS))
-            director.page.value?.page
+            val open = director.page.value
+            director.onTimeOver()
+            open?.page
         }
-        assertEquals(listOf(NewsScope.HOME, NewsScope.REGION, NewsScope.HOME).map(FramePage::News), shown)
+        assertEquals(listOf(FramePage.News(NewsScope.HOME), FramePage.News(NewsScope.REGION), null), shown)
         assertFalse(director().openIfAvailable(Interlude.NEWS))
+    }
+
+    @Test
+    fun `a touched page has no successor`() = runTest {
+        val director = director(news = report())
+        director.openIfAvailable(Interlude.NEWS)
+        director.onTouched()
+        director.onTimeOver()
+        assertNull(director.page.value)
+        // A page somebody has opened leads nowhere by itself
+        director.open(FramePage.News())
+        director.onTimeOver()
+        assertNull(director.page.value)
     }
 
     @Test

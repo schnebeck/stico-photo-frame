@@ -5,9 +5,11 @@
 
 package de.schnebeck.photoframe.data.info
 
+import android.util.Log
 import de.schnebeck.photoframe.data.net.MalformedResponseException
 import de.schnebeck.photoframe.data.net.SourceFetcher
 import de.schnebeck.photoframe.domain.info.HeadlineNames
+import java.io.IOException
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -18,18 +20,37 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
  * describes each person in a few words that begin with the nationality.
  */
 class PeopleFinder(private val fetcher: SourceFetcher) {
-    /** Those of [headlines] that are about people from abroad. One request answers for all of them. */
-    suspend fun foreignOnes(headlines: List<String>): Set<String> {
+    private val pause = ServicePause()
+
+    /**
+     * Those of [headlines] that are about people from abroad, or null if the encyclopedia does not
+     * answer. One request answers for all of them.
+     */
+    suspend fun foreignOnes(headlines: List<String>): Set<String>? {
         val names = headlines.associateWith(HeadlineNames::candidates)
         val asked = names.values.flatten().distinct().take(MAX_TITLES)
         if (asked.isEmpty()) {
             return emptySet()
         }
-        val descriptions = parse(fetcher.fetchText(urlFor(asked), credentials = null))
+        val descriptions = describe(asked) ?: return null
         return names.filterValues { isForeign(it, descriptions) }.keys
     }
 
+    private suspend fun describe(names: List<String>): Map<String, String>? {
+        if (!pause.isOver) {
+            return null
+        }
+        return try {
+            parse(fetcher.fetchText(urlFor(names), credentials = null))
+        } catch (e: IOException) {
+            Log.w(TAG, "No descriptions of people: ${e.message}")
+            pause.beginAfter(e)
+            null
+        }
+    }
+
     companion object {
+        private const val TAG = "PeopleFinder"
         private const val ENDPOINT = "https://de.wikipedia.org/w/api.php"
 
         /** Limit of the service for one request. */

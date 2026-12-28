@@ -45,7 +45,6 @@ class PageDirector(
     private val scenes = DayScenePlayer()
     private var sceneJob: Job? = null
     private var touchedAtMillis: Long? = null
-    private var newsCount = 0
     private val mutablePage = MutableStateFlow<OpenPage?>(null)
 
     val page: StateFlow<OpenPage?> = mutablePage.asStateFlow()
@@ -70,6 +69,11 @@ class PageDirector(
         show(null)
     }
 
+    /** To be called when the time of the open page is over. Whoever has touched it has seen enough. */
+    fun onTimeOver() {
+        show(mutablePage.value?.takeIf { touchedAtMillis == null }?.next())
+    }
+
     /** To be called with every touch on the open page. */
     fun onTouched() {
         touchedAtMillis = clock()
@@ -89,13 +93,10 @@ class PageDirector(
         Interlude.QUOTE -> openQuote(isAutomatic = true)
     }
 
-    /** Each time another part of the news, because all of it at once would be too much to read. */
+    /** The parts of the news follow one another, because all of it at once would be too much to read. */
     private suspend fun openNews(): Boolean {
-        val scopes = info.first().news?.scopes(Instant.now()).orEmpty()
-        if (scopes.isEmpty()) {
-            return false
-        }
-        return show(OpenPage(FramePage.News(scopes[newsCount++ % scopes.size]), isAutomatic = true))
+        val parts = info.first().news?.scopes(Instant.now()).orEmpty().map(FramePage::News)
+        return parts.isNotEmpty() && show(OpenPage(parts.first(), isAutomatic = true, parts.drop(1)))
     }
 
     /** A page without content would only take the place of a photo. */

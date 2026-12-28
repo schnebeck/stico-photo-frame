@@ -195,7 +195,7 @@
     <string name="device_settings">Android-Einstellungen öffnen</string>
     <string name="device_settings_hint">Zum Beispiel für das WLAN. Der Rahmen kommt nach zehn Minuten zurück.</string>
     <string name="device_about">Über diese App</string>
-    <string name="device_about_value">Fotorahmen %1$s. Freie Software unter der GNU General Public License 3. Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Wikimedia Commons, Urheber und Lizenz stehen am Bild. Schlagzeilen von tagesschau.de und spiegel.de, die Rechte liegen bei den Redaktionen.</string>
+    <string name="device_about_value">Fotorahmen %1$s. Freie Software unter der GNU General Public License 3. Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Microsoft Bing oder, als Ersatz, von Unsplash über Lorem Picsum; die Rechteinhaber stehen am Bild. Schlagzeilen von tagesschau.de und spiegel.de, die Rechte liegen bei den Redaktionen.</string>
 
     <!-- Special days -->
     <string name="day_today">heute</string>
@@ -245,7 +245,7 @@
     <string name="overview_events">Geburtstage und Feiertage</string>
     <string name="overview_photos">Fotos ansehen</string>
     <string name="touch_overview">Überblick zeigen</string>
-    <string name="quote_repeat">Noch einmal zeigen</string>
+    <string name="controls_dates">Termine</string>
 
     <!-- Photos -->
     <string name="photo_favorite">Lieblingsfoto</string>
@@ -289,6 +289,7 @@
     <string name="news_home_title">Nachrichten aus Deutschland</string>
     <string name="news_world_title">Nachrichten aus aller Welt</string>
     <string name="news_region_title">Nachrichten aus %1$s</string>
+    <string name="news_people_title">Menschen in den Nachrichten</string>
     <string name="news_saarland_title">Nachrichten aus dem Saarland</string>
     <string name="news_politics">Politik</string>
     <string name="news_people">Menschen</string>
@@ -362,7 +363,7 @@
     <string name="demo_places_hint">Auf dem ganzen Bildschirm hat jede Angabe einen von neun Plätzen.</string>
     <string name="demo_overview_hint">Erscheint als Bild zwischen den Fotos und nach einem Tippen auf Monat oder Uhrzeit.</string>
     <string name="demo_menu">Menü nach einem Tippen</string>
-    <string name="demo_menu_hint">Ein Tippen auf das Bild bringt die Knöpfe. Ohne weiteres Tippen läuft die Diashow weiter.</string>
+    <string name="demo_menu_hint">Ein Tippen bringt die Knöpfe. Ohne weiteres Tippen verschwinden sie, und die Diashow läuft weiter.</string>
     <string name="demo_weather_hint">Erscheint als Bild zwischen den Fotos und nach einem Tippen auf das Wetter.</string>
     <string name="demo_news_hint">Zeigt nacheinander Deutschland, die Welt und dein Bundesland. Diese Meldungen sind erfunden.</string>
     <string name="demo_notes">Notizen vom Handy</string>
@@ -370,8 +371,8 @@
     <string name="demo_notes_hint">Wer die Notiz geschickt hat, erfährt dann, wann sie gelesen wurde.</string>
     <string name="demo_day">Kalenderblatt</string>
     <string name="demo_day_hint">Öffnet sich nach einem Tippen auf einen Tag im Kalender.</string>
-    <string name="demo_agenda_hint">Alle Tage der nächsten zwölf Monate. Der Weg dorthin führt über den Überblick.</string>
-    <string name="demo_photos_hint">Öffnet sich nach einem Tippen auf das Foto. Ein Tippen auf die Vorschau blättert.</string>
+    <string name="demo_agenda_hint">Alle Tage der nächsten zwölf Monate. Der Knopf „Termine“ führt dorthin.</string>
+    <string name="demo_photos_hint">Ein Tippen auf das Foto bringt die Knöpfe. Das Foto bleibt dabei stehen und wird nur kleiner.</string>
     <string name="demo_favorites_hint">Sobald ein Foto ein Herz hat, gibt es diesen Ordner. Lieblingsfotos erscheinen häufiger.</string>
     <string name="demo_state">Wiedergabe</string>
     <string name="demo_state_running">läuft</string>

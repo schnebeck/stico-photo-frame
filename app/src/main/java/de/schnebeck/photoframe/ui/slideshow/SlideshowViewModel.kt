@@ -24,27 +24,26 @@ import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.slideshow.FAVORITES_FOLDER
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsPlanner
-import de.schnebeck.photoframe.domain.slideshow.Playlist
 import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
 import de.schnebeck.photoframe.domain.slideshow.Slide
+import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.OpenPage
-import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** Runs the slideshow: order of the slides, loading ahead and the time each slide stays. */
@@ -61,13 +60,12 @@ class SlideshowViewModel(
 ) : ViewModel(), DisplayTarget {
     private val kenBurns = KenBurnsPlanner()
     private val viewport = MutableStateFlow<Viewport?>(null)
-    private val playlist = MutableStateFlow(Playlist(seed = Random.nextInt()))
-    /** Photo a client wants to see now; it stands outside the order of the slideshow. */
-    private val wished = MutableStateFlow<Slide?>(null)
+    private val queue = PhotoQueue()
     private val mutableShown = MutableStateFlow<LoadedSlide?>(null)
     private val mutablePlaying = MutableStateFlow(true)
     private val mutableTimer = MutableStateFlow<SlideTimer?>(null)
     private val isAwake = MutableStateFlow(true)
+    private var preparation: Job? = null
 
     val settings: StateFlow<FrameSettings?> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -94,14 +92,13 @@ class SlideshowViewModel(
     /** Null while the slideshow stands still. */
     val timer: StateFlow<SlideTimer?> = mutableTimer.asStateFlow()
 
-    /** The slides before and after the one on display. */
-    val neighbours: StateFlow<Pair<Slide?, Slide?>> = combine(playlist, wished) { list, wish ->
-        if (wish == null) list.preceding to list.upcoming else list.current to list.upcoming
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null to null)
-
     val pages = PageDirector(viewModelScope, info.info, { settings.value?.interludes }) { picture ->
         viewport.value?.let { loader.loadDayPicture(picture, it) }
     }
+
+    /** The slides before and after what is on display. */
+    val neighbours: StateFlow<Pair<Slide?, Slide?>> = queue.neighbours(pages.page.map { it.isCovering() })
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null to null)
 
     /** Time of one slide together with its transition. */
     private val slideTime = settings.filterNotNull()
@@ -113,7 +110,7 @@ class SlideshowViewModel(
         viewModelScope,
         noteRepository,
         pages,
-        combine(wished, slideTime) { wish, time -> if (wish == null) Duration.ZERO else time },
+        combine(queue.wished, slideTime) { wish, time -> if (wish == null) Duration.ZERO else time },
     )
 
     init {
@@ -125,10 +122,13 @@ class SlideshowViewModel(
                 viewport.filterNotNull(),
             ) { list, slideshow, folder, view ->
                 PlaylistInput.of(slideshow, list, folder, view.isLandscape)
-            }.distinctUntilChanged().collect { input -> playlist.update { it.with(input) } }
+            }.distinctUntilChanged().collect(queue::onInput)
         }
         viewModelScope.launch { loadCurrentSlides() }
         viewModelScope.launch { advanceInTime() }
+        viewModelScope.launch {
+            pages.page.collect { if (!it.isCovering()) queue.onUncovered() }
+        }
     }
 
     fun onViewportChanged(width: Int, height: Int) {
@@ -137,21 +137,20 @@ class SlideshowViewModel(
         }
     }
 
-    fun onNext() {
-        wished.value = null
-        playlist.update { it.next() }
-    }
-
-    fun onPrevious() {
-        // The way back from a wished photo leads to the one before it
-        if (wished.getAndUpdate { null } == null) {
-            playlist.update { it.previous() }
+    /** Shows the photo before or after what is on display, together with the controls. */
+    fun onBrowse(isForward: Boolean) {
+        preparation?.cancel()
+        queue.browse(isForward, isCovered = pages.page.value.isCovering())
+        if (pages.page.value?.page != FramePage.Photos) {
+            pages.open(FramePage.Photos)
         }
     }
 
+    private fun OpenPage?.isCovering(): Boolean = this?.isPicture == true
+
     override fun showPhoto(photo: Photo) {
         // In this order, because waiting notes would otherwise cover the photo at once
-        wished.value = Slide(listOf(photo))
+        queue.wish(photo)
         pages.close()
     }
 
@@ -184,14 +183,13 @@ class SlideshowViewModel(
 
     /** The photo stays on the device and in the Nextcloud; only the slideshow leaves it out. */
     fun onHide(photo: Photo) {
-        onNext()
+        queue.next()
         viewModelScope.launch { marks.setHidden(setOf(photo.id), isHidden = true) }
     }
 
     private suspend fun loadCurrentSlides() {
         val hasBackdrop = settings.filterNotNull().map { it.appearance.background == BackgroundStyle.ADAPTIVE_BLUR }
-        val slide = combine(playlist, wished) { list, wish -> wish ?: list.current }.distinctUntilChanged()
-        combine(slide, viewport.filterNotNull(), hasBackdrop, ::Triple)
+        combine(queue.current, viewport.filterNotNull(), hasBackdrop, ::Triple)
             .distinctUntilChanged()
             .collectLatest { (current, view, withBackdrop) -> show(current, view, withBackdrop) }
     }
@@ -205,11 +203,11 @@ class SlideshowViewModel(
         val loaded = loader.load(slide, view, motion, withBackdrop)
         if (loaded == null) {
             delay(UNREADABLE_PAUSE)
-            onNext()
+            queue.next()
             return
         }
         mutableShown.value = loaded
-        playlist.value.upcoming?.let { loader.preload(it, view) }
+        queue.upcoming?.let { loader.preload(it, view) }
     }
 
     private suspend fun advanceInTime() {
@@ -227,16 +225,16 @@ class SlideshowViewModel(
                     changeBelowPage()
                     return@collectLatest
                 }
-                onNext()
+                queue.next()
             }
         }
     }
 
     /** The next photo waits below the page, once this has covered the current one. */
     private fun changeBelowPage() {
-        viewModelScope.launch {
+        preparation = viewModelScope.launch {
             delay(OpenPage.AUTOMATIC_FADE_MILLIS.milliseconds)
-            onNext()
+            queue.prepareNext(isCovered = pages.page.value.isCovering())
         }
     }
 

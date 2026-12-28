@@ -16,7 +16,8 @@ Rahmen und bedienen ihn aus der Ferne. Alles läuft über die eigene Nextcloud, 
   Fotos
 - Große Seiten auf Tippen für Wetter, einzelne Tage, Geburtstage und Feiertage, lesbar und bedienbar
   auch im hohen Alter
-- Blättern mit Vorschau, Lieblingsfotos mit Herz, einzelne Fotos ausblenden
+- Ein Tipp bringt die Knöpfe um das Foto, das dabei zu sehen bleibt: blättern mit Vorschau, Lieblingsfotos
+  mit Herz, einzelne Fotos ausblenden
 - Konto und Einstellungen per QR-Code auf ein anderes Gerät übertragen
 - Fotos vom Handy schicken, Fotos und Seiten aus der Ferne zeigen
 - Notizen vom Handy, die auf dem Rahmen bleiben, bis jemand sie mit einem Tipp bestätigt
@@ -142,7 +143,7 @@ sieht im Rahmen-Begleiter, wann das war.
   späteren nach dem Bestätigen der ersten. Ein Tipp bestätigt nur, was gerade zu sehen ist.
 - In den ersten zwei Sekunden zählt ein Tipp nicht. So bestätigt niemand eine Notiz, die gerade erst
   erschienen ist.
-- Gelesene Notizen liegen unter *Überblick → Mehr … → Notizen*, je Teilnehmer die letzten 20.
+- Gelesene Notizen liegen unter *Mehr … → Notizen*, je Teilnehmer die letzten 20.
 - Von einem Teilnehmer nimmt der Rahmen höchstens zehn ungelesene Notizen an.
 - Die Notizen liegen auf dem Gerät und überstehen einen Neustart. Wird ein Teilnehmer ausgeschlossen,
   verschwinden auch seine Notizen.
@@ -217,16 +218,16 @@ Neben dem Foto stehen Himmel und Temperatur. Die Wetterseite zeigt den Rest in d
 ## Seiten zwischen den Fotos
 
 Zwischen zwei Fotos erscheint ab und zu eine Seite. Sie ist ein Bild ohne Knöpfe und füllt den ganzen
-Bildschirm. Erst ein Tipp blendet die Knöpfe ein:
+Bildschirm. Erst ein Tipp bringt die Knöpfe:
 
 | Seite | Abstand | Inhalt |
 | --- | --- | --- |
 | Überblick | 10 Minuten | Uhrzeit, Datum, Wetter und die nächsten Geburtstage und Feiertage |
 | Wetter | 15 Minuten | die Wetterseite, solange ein aktueller Bericht vorliegt |
-| Nachrichten | 20 Minuten | Schlagzeilen, abwechselnd aus Deutschland, der Welt und dem Bundesland |
+| Nachrichten | 20 Minuten | Schlagzeilen, nacheinander aus Deutschland, der Welt und dem Bundesland |
 | Spruch des Tages | 60 Minuten | der Spruch, Wort für Wort auf dem Bild des Tages |
 
-Eine Seite bleibt 45 Sekunden. Dazwischen laufen immer mindestens zwei Fotos. Abstände und
+Eine Seite bleibt 45 Sekunden, bei den Nachrichten jeder Teil. Dazwischen laufen immer mindestens zwei Fotos. Abstände und
 Anzeigedauer stehen unter *Einstellungen → Diashow*; mit *nur auf Tippen* erscheint eine Seite nie von
 selbst.
 
@@ -248,7 +249,8 @@ Die Nachrichten haben drei Teile, zwischen denen man auf der Seite wechselt:
 - Fragen, Quiz, Podcasts, Liveblogs und Werbung lässt der Rahmen aus. Sie ergeben nur einen Sinn, wenn man
   weiterlesen kann.
 - Ob eine Meldung über einen Menschen nach Deutschland oder in die Welt gehört, entscheidet die
-  Kurzbeschreibung dieser Person in der deutschen Wikipedia.
+  Kurzbeschreibung dieser Person in der deutschen Wikipedia. Antwortet Wikipedia nicht, stehen bis zu vier
+  dieser Meldungen auf einer eigenen Seite *Menschen*.
 - Der Rahmen fragt etwa einmal in der Stunde nach. Ist der Bericht älter als sechs Stunden, entfällt die
   Seite, bis es einen frischen gibt.
 - Die Schlagzeilen sind immer deutsch. Ohne Ort in Deutschland fehlt der dritte Teil.
@@ -260,7 +262,7 @@ Nachrichten ab oder klärt das mit den Redaktionen.
 
 ## Lieblingsfotos und ausgeblendete Fotos
 
-Ein Tipp auf das Foto öffnet die Fotoansicht. Dort bekommt es ein Herz oder wird ausgeblendet:
+Ein Tipp auf das Foto bringt die Knöpfe. Mit ihnen bekommt es ein Herz oder wird ausgeblendet:
 
 - **Lieblingsfoto**: Fotos mit Herz erscheinen bei zufälliger Reihenfolge dreimal so oft wie andere. Der
   Faktor ist einstellbar. Sobald es ein Herz gibt, steht bei den Ordnern auch *Lieblingsfotos*.
@@ -273,20 +275,28 @@ Konto löscht sie.
 
 ## Bedienen
 
-Es gibt eine Regel: antippen, was man größer sehen will.
+Es gibt eine Regel: antippen, was man meint.
 
-| Tippen auf | Es öffnet sich |
+| Tippen auf | Es erscheint |
 | --- | --- |
-| das Foto | die Fotoansicht mit vorigem und nächstem Foto, Herz, Ausblenden und Anhalten |
+| das Foto | die Knöpfe um das Foto |
 | Monat oder Uhrzeit | der Überblick |
 | einen Tag im Kalender | das Kalenderblatt dieses Tages mit Geburtstagen und Feiertagen |
 | das Wetter | die Wetterseite |
 | das nächste Ereignis | das Kalenderblatt seines Tages |
 
-Vom Überblick führt jedes Feld zu seiner großen Seite. Knöpfe öffnen die Fotoansicht, die Nachrichten und
-den Spruch des Tages. Ordner, gelesene Notizen und Einstellungen liegen dort hinter *Mehr …*. Jede Seite hat
-unten den Knopf *Zurück zum Foto* und schließt sich ohne Berührung von selbst. Nur eine ungelesene Notiz
-bleibt stehen, bis jemand auf den Bildschirm tippt.
+Das Foto bleibt dabei zu sehen und wird nur kleiner. Von links und rechts kommen das vorige und das nächste
+Foto herein, von unten zwei Leisten:
+
+- **oben** das Herz, *Voriges Foto*, *Anhalten*, *Nächstes Foto* und *Nicht mehr zeigen*
+- **unten** Wetter, Termine, Nachrichten, Spruch des Tages, *Mehr …* und *Zurück zum Foto*. Überblick,
+  Ordner, gelesene Notizen und Einstellungen liegen hinter *Mehr …*.
+
+Ein Tipp auf das kleine Foto macht es wieder groß. Auf einer Seite, die von selbst zwischen den Fotos
+erscheint, bringt ein Tipp dieselben Leisten, nur ohne Herz und *Nicht mehr zeigen*.
+
+Jede Seite hat unten den Knopf *Zurück zum Foto*. Seiten und Leisten verschwinden ohne Berührung von selbst.
+Nur eine ungelesene Notiz bleibt stehen, bis jemand auf den Bildschirm tippt.
 
 Unter dem Foto wächst eine feine Linie, bis das nächste Foto kommt. Ist die Diashow angehalten, fehlt die
 Linie und das Foto steht still.
@@ -352,8 +362,8 @@ Von Sicherungen sind sie ausgenommen, ebenso die Fotos. Das App-Passwort geht nu
 eingerichtete Nextcloud, nie an andere Adressen für Kalender oder Sprüche.
 
 Ohne Anmeldung und ohne Schlüssel fragt der Rahmen diese Dienste. Ohne gewählten Ort entfallen Wetter,
-Feiertage und regionale Meldungen. Zitat-Service und Wikimedia Commons fragt er nur für den Spruch des Tages,
-Tagesschau, SPIEGEL und Wikipedia nur für die Nachrichten:
+Feiertage und regionale Meldungen. Zitat-Service, Bing und Lorem Picsum fragt er nur für den Spruch des
+Tages, Tagesschau, SPIEGEL und Wikipedia nur für die Nachrichten:
 
 | Dienst | Zweck | Was er erfährt |
 | --- | --- | --- |
@@ -361,7 +371,8 @@ Tagesschau, SPIEGEL und Wikipedia nur für die Nachrichten:
 | [Nominatim](https://nominatim.org/) von OpenStreetMap | Land und Region des Ortes | Position auf etwa einen Kilometer gerundet, Sprache |
 | [OpenHolidays](https://www.openholidaysapi.org/) | Feiertage | Land, Region, Sprache |
 | [zitat-service.de](https://www.zitat-service.de/) | Spruch des Tages | Sprache |
-| [Wikimedia Commons](https://commons.wikimedia.org/) | Bild des Tages | Sprache |
+| [Bing](https://www.bing.com/) | Bild des Tages, einmal am Tag | Sprache |
+| [Lorem Picsum](https://picsum.photos/) | Bild des Tages, wenn Bing keines liefert | nichts |
 | [tagesschau.de](https://www.tagesschau.de/) | Politik und regionale Meldungen | Bundesland |
 | [spiegel.de](https://www.spiegel.de/) | Meldungen über bekannte Menschen | nichts |
 | [Wikipedia](https://de.wikipedia.org/) | Herkunft der Menschen in den Schlagzeilen | Namen aus den Schlagzeilen |
@@ -414,4 +425,8 @@ Wetterdaten von [Open-Meteo.com](https://open-meteo.com/), Ortsnamen von
 Feiertage von [OpenHolidays](https://www.openholidaysapi.org/), Regionen von
 © [OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright), beide ODbL 1.0.
 
-Beim Bild des Tages von Wikimedia Commons stehen Urheber und Lizenz am Bild.
+Das Bild des Tages ist das Tagesbild von [Bing](https://www.bing.com/). Die Rechte liegen bei den
+Fotografen und Agenturen, die am Bild genannt sind. Microsoft erlaubt nur die Verwendung als
+Hintergrundbild; wer den Rahmen öffentlich aufstellt, schaltet den Spruch des Tages ab oder klärt das mit
+Microsoft. Liefert Bing kein Bild, kommt eines aus der Sammlung [Unsplash](https://unsplash.com/license),
+deren Fotos frei verwendet werden dürfen.

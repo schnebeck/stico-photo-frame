@@ -51,8 +51,8 @@ class NewsSourceTest {
         coEvery { fetcher.fetchText(match { part in it }, null) } returns text
     }
 
-    private fun refuse(part: String) {
-        coEvery { fetcher.fetchText(match { part in it }, null) } throws HttpStatusException(503)
+    private fun refuse(part: String, code: Int = 503) {
+        coEvery { fetcher.fetchText(match { part in it }, null) } throws HttpStatusException(code)
     }
 
     @BeforeEach
@@ -114,6 +114,20 @@ class NewsSourceTest {
     }
 
     @Test
+    fun `people have a page of their own while nobody knows their country`() = runTest {
+        refuse("wikipedia.org", code = 403)
+        val report = load()
+        assertEquals(NewsScope.entries, report.scopes(now))
+        val shown = report.texts(NewsScope.PEOPLE, NewsTopic.PEOPLE)
+        val names = listOf("Ann Lee", "Paul Muster", "Eva Beispiel")
+        assertEquals(names, names.zip(shown).filter { (name, title) -> title.startsWith(name) }.map { it.first })
+        assertTrue(report.texts(NewsScope.HOME, NewsTopic.PEOPLE).isEmpty())
+        // After a refusal the encyclopedia is left alone
+        load(previous = report)
+        coVerify(exactly = 1) { fetcher.fetchText(match { "wikipedia" in it }, null) }
+    }
+
+    @Test
     fun `a feed that does not answer keeps its headlines`() = runTest {
         val first = load()
         refuse("/ausland/index")
@@ -142,7 +156,7 @@ class NewsSourceTest {
     @Test
     fun `headlines disappear when they are old`() = runTest {
         val report = load()
-        assertEquals(NewsScope.entries, report.scopes(now))
+        assertEquals(listOf(NewsScope.HOME, NewsScope.WORLD, NewsScope.REGION), report.scopes(now))
         // The budget has grown too old meanwhile, the report as a whole has not
         val later = now.plus(Duration.ofHours(6))
         val politics = report.page(NewsScope.HOME, later).first { it.topic == NewsTopic.POLITICS }

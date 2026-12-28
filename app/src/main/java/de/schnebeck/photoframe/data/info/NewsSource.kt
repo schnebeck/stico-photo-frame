@@ -75,11 +75,15 @@ class NewsSource(
     private suspend fun people(now: Instant): List<NewsGroup> {
         val items = NewsPicker.top(feed(SPIEGEL_PEOPLE), NewsTopic.PEOPLE, now, MAX_PEOPLE)
         val foreign = people.foreignOnes(items.map { it.title })
+            ?: return listOf(groupOf(NewsScope.PEOPLE, items.take(MAX_UNSORTED)))
         val (abroad, home) = items.partition { it.title in foreign }
         return listOf(NewsScope.HOME to home, NewsScope.WORLD to abroad).map { (scope, chosen) ->
-            NewsGroup(scope, NewsTopic.PEOPLE, chosen.take(TOP).map { it.toHeadline(SPIEGEL_NAME) })
+            groupOf(scope, chosen.take(TOP))
         }
     }
+
+    private fun groupOf(scope: NewsScope, people: List<FeedItem>) =
+        NewsGroup(scope, NewsTopic.PEOPLE, people.map { it.toHeadline(SPIEGEL_NAME) })
 
     private suspend fun regional(state: GermanState, now: Instant): List<NewsGroup> {
         val name = state.name.lowercase(Locale.ROOT).replace("_", "")
@@ -132,6 +136,9 @@ class NewsSource(
 
         /** Enough to find two of both kinds, and few enough for one question about all names. */
         const val MAX_PEOPLE = 12
+
+        /** As many as the pages about the country and the world show together. */
+        const val MAX_UNSORTED = 2 * TOP
 
         /** Departments whose reports are not about politics or have a page of their own. */
         val otherSubjects = listOf("/inland/gesellschaft/", "/inland/regional/")

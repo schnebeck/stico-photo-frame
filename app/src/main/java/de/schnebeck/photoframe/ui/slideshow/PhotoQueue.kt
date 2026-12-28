@@ -1,0 +1,92 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.ui.slideshow
+
+import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.slideshow.Playlist
+import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
+import de.schnebeck.photoframe.domain.slideshow.Slide
+import kotlin.random.Random
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.update
+
+/** The slides in their order, with the photo a client wants to see and the one that waits below a page. */
+class PhotoQueue(seed: Int = Random.nextInt()) {
+    private val playlist = MutableStateFlow(Playlist(seed = seed))
+    private val mutableWished = MutableStateFlow<Slide?>(null)
+
+    /** Whether the current slide lies below a page and has not been seen yet. */
+    private val isWaiting = MutableStateFlow(false)
+
+    /** Photo a client wants to see now; it stands outside the order of the slideshow. */
+    val wished: StateFlow<Slide?> = mutableWished.asStateFlow()
+
+    val current: Flow<Slide?> = combine(playlist, wished) { list, wish -> wish ?: list.current }
+        .distinctUntilChanged()
+
+    val upcoming: Slide?
+        get() = playlist.value.upcoming
+
+    fun onInput(input: PlaylistInput) = playlist.update { it.with(input) }
+
+    fun wish(photo: Photo) {
+        mutableWished.value = Slide(listOf(photo))
+    }
+
+    fun next() {
+        mutableWished.value = null
+        playlist.update { it.next() }
+    }
+
+    fun previous() {
+        // The way back from a wished photo leads to the one before it
+        if (mutableWished.getAndUpdate { null } == null) {
+            playlist.update { it.previous() }
+        }
+    }
+
+    /** The next slide waits below the page, if that still covers the display. */
+    fun prepareNext(isCovered: Boolean) {
+        next()
+        isWaiting.value = isCovered
+    }
+
+    /** To be called when no page covers the current slide any more. */
+    fun onUncovered() {
+        isWaiting.value = false
+    }
+
+    /**
+     * The slides before and after what is on display. A page that covers the photos stands between
+     * two slides itself, and the one below it is its neighbour on one side.
+     */
+    fun neighbours(isCovered: Flow<Boolean>): Flow<Pair<Slide?, Slide?>> =
+        combine(playlist, wished, isWaiting, isCovered) { list, wish, waiting, covered ->
+            val before = if (wish == null) list.preceding else list.current
+            val here = wish ?: list.current
+            when {
+                !covered -> before to list.upcoming
+                waiting -> before to here
+                else -> here to list.upcoming
+            }
+        }
+
+    /** Goes to one of the [neighbours]. */
+    fun browse(isForward: Boolean, isCovered: Boolean) {
+        val isBelow = isCovered && isForward == isWaiting.value
+        when {
+            isBelow -> Unit
+            isForward -> next()
+            else -> previous()
+        }
+    }
+}

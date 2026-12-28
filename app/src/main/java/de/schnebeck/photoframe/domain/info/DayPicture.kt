@@ -7,10 +7,10 @@ package de.schnebeck.photoframe.domain.info
 
 import java.io.File
 
-/** Picture of the day with everything its licence asks to be named. */
+/** Picture of the day and where it comes from. */
 data class DayPicture(
     val file: File,
     val title: String?,
-    /** Artist, licence and collection. */
+    /** Photographer and collection. */
     val credits: List<String>,
 )

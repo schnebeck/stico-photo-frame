@@ -5,14 +5,6 @@
 
 package de.schnebeck.photoframe.domain.slideshow
 
-/** Part of the display; all values of a layout have the same unit. */
-data class PageArea(
-    val left: Float,
-    val top: Float,
-    val width: Float,
-    val height: Float,
-)
-
 /** Page of a photo calendar: the photo and the panel with calendar and other information. */
 data class PageLayout(
     val photo: PageArea,
@@ -46,7 +38,7 @@ class PagePlanner(
         val unused = width - 2 * margin - (height - 2 * margin) * ratio
         val panel = panelSize(unused, minPanelWidth, width * MAX_WIDTH_SHARE)
         return PageLayout(
-            photo = fit(PageArea(panel, 0f, width - panel, height), ratio),
+            photo = PageArea(panel, 0f, width - panel, height).inset(margin).fit(ratio),
             panel = PageArea(0f, 0f, panel, height),
             isPanelBelow = false,
         )
@@ -56,7 +48,7 @@ class PagePlanner(
         val unused = height - 2 * margin - (width - 2 * margin) / ratio
         val panel = panelSize(if (isStrip) 0f else unused, minPanelHeight, height * MAX_HEIGHT_SHARE)
         return PageLayout(
-            photo = fit(PageArea(0f, 0f, width, height - panel), ratio),
+            photo = PageArea(0f, 0f, width, height - panel).inset(margin).fit(ratio),
             panel = PageArea(0f, height - panel, width, panel),
             isPanelBelow = true,
         )
@@ -65,20 +57,6 @@ class PagePlanner(
     /** The panel takes what the photo leaves free, within limits. */
     private fun panelSize(unused: Float, minimum: Float, maximum: Float): Float =
         unused.coerceIn(minOf(minimum, maximum), maximum)
-
-    /** Largest area of the wanted format in the middle of [space]. */
-    private fun fit(space: PageArea, ratio: Float): PageArea {
-        val maxWidth = space.width - 2 * margin
-        val maxHeight = space.height - 2 * margin
-        val width = minOf(maxWidth, maxHeight * ratio)
-        val height = width / ratio
-        return PageArea(
-            left = space.left + (space.width - width) / 2,
-            top = space.top + (space.height - height) / 2,
-            width = width,
-            height = height,
-        )
-    }
 
     private companion object {
         const val MAX_WIDTH_SHARE = 0.5f

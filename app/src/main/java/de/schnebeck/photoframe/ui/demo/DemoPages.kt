@@ -23,8 +23,8 @@ class DemoPages(private val base: FrameSettings) {
     fun steps(): List<DemoStep> = listOf(
         DemoStep(
             CoreR.string.page_overview,
-            page(intervalText(Interlude.OVERVIEW), R.string.demo_overview_hint, DemoCover.Overview(hasMenu = false)),
-            page(DemoText(R.string.demo_menu), R.string.demo_menu_hint, DemoCover.Overview(hasMenu = true)),
+            page(intervalText(Interlude.OVERVIEW), R.string.demo_overview_hint, DemoCover.Overview(false)),
+            page(DemoText(R.string.demo_menu), R.string.demo_menu_hint, DemoCover.Overview(true)),
         ),
         DemoStep(
             CoreR.string.overlay_weather,

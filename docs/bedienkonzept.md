@@ -7,27 +7,60 @@ richten sich an die Person, die das Gerät betreut, und bleiben kompakt.
 
 ## Eine Regel
 
-**Antippen, was man größer sehen will.** Was auf dem Rahmen klein steht, öffnet sich beim Antippen groß.
-Diese Regel erklärt sich beim ersten Versuch selbst und braucht keine Symbole, die man kennen muss.
+**Antippen, was man meint.** Angaben, die klein auf dem Rahmen stehen, öffnen sich groß. Um das Foto
+erscheinen die Knöpfe. Diese Regel erklärt sich beim ersten Versuch selbst und braucht keine Symbole, die
+man kennen muss.
 
-| Tippen auf | Es öffnet sich |
+| Tippen auf | Es erscheint |
 | --- | --- |
 | Wetter | Wetterseite |
 | Tag im Kalender | Kalenderblatt dieses Tages |
 | Monat oder Uhrzeit | Überblick |
 | nächstes Ereignis | Kalenderblatt seines Tages |
-| Foto | Fotoansicht |
+| Foto | Knöpfe um das Foto |
 
 Es genügt ein einfacher Tipp. Langes Drücken, Wischen und Doppeltippen kommen nicht vor, weil sie
 unsichtbar sind und eine ruhige Hand verlangen.
+
+## Knöpfe um das Foto
+
+Ein Tipp auf das Foto öffnet keine neue Seite. Das Foto bleibt zu sehen und wird nur kleiner. Von unten
+fahren zwei Leisten herauf, von links und rechts kommen das vorige und das nächste Foto herein. Weil das
+Foto stehen bleibt, muss sich niemand neu zurechtfinden, und der Rückweg ist sichtbar: Auf demselben Weg
+verschwindet alles wieder.
+
+- Die **obere Leiste** gehört zum Foto. Links steht das Herz, in der Mitte unter dem Foto *Voriges Foto*,
+  *Anhalten* und *Nächstes Foto*, rechts *Nicht mehr zeigen*. Herz und Ausblenden liegen weit
+  auseinander, damit niemand das eine statt des anderen trifft.
+- Die **untere Leiste** führt zu den Seiten: Wetter, Termine, Nachrichten, Spruch des Tages und *Mehr …*.
+  Sie hat einen eigenen Grund, denn ihre Knöpfe führen vom Foto weg. Ordner, gelesene Notizen, Überblick
+  und Einstellungen liegen hinter *Mehr …*, damit niemand sie versehentlich öffnet.
+- Ein Tipp auf das kleine Foto macht es wieder groß. Das tut auch der messingfarbene Knopf, denn nicht jeder
+  probiert, ob das Foto selbst reagiert.
+- Ein Tipp auf eines der Nachbarfotos blättert, und die Knöpfe bleiben an ihrem Platz. So lassen sich viele
+  Fotos nacheinander ansehen. Beim Blättern wechselt das Foto schnell, gleichgültig, welcher Übergang für die
+  Diashow eingestellt ist.
+- Das Herz ist ein Schalter: gefüllt auf dunklem Grund heißt Lieblingsfoto.
+- *Nicht mehr zeigen* fragt nach. An der Stelle des Knopfes steht dann *Nein, behalten*; ein doppelter
+  Tipp blendet also nichts aus. Der Rahmen liest die Fotoordner nur, deshalb bleibt das Foto dort
+  erhalten.
+- Von zwei Hochkantbildern hat das gemeinte einen messingfarbenen Rahmen. Ein Tipp wählt das andere.
+- Im Hochformat liegen die Nachbarfotos unter dem Foto und tragen ihren Namen selbst. Die untere Leiste hat
+  dort zwei Reihen, damit jeder Knopf seine Größe behält.
+
+Die Nachbarfotos sind immer deutlich kleiner als das Foto, auch wenn sie hochkant sind. So ist auf einen
+Blick klar, welchem Foto die Knöpfe gelten.
+
+Die Bewegung dauert 0,4 Sekunden. Sie ist damit fertig, bevor die Knöpfe Berührungen annehmen. Zuerst macht
+das Foto Platz, dann kommen die Nachbarfotos; auf dem Rückweg gehen sie zuerst.
 
 ## Der Rückweg
 
 - Jede Seite hat unten rechts oder über die ganze Breite denselben messingfarbenen Knopf *Zurück zum
   Foto*. Kein anderer Knopf hat diese Farbe.
 - Jede Seite außer einer ungelesenen Notiz schließt sich ohne Berührung von selbst. Niemand kann den Rahmen
-  in einem falschen Zustand zurücklassen. Voreingestellt sind 45 Sekunden. Wetter und Listen bleiben nach
-  einem Tippen doppelt so lange, weil es dort mehr zu lesen gibt. Jede Berührung beginnt die Zeit von vorn.
+  in einem falschen Zustand zurücklassen. Voreingestellt sind 45 Sekunden. Geöffnete Seiten mit
+  mehr Text, zum Beispiel Wetter und Listen, bleiben länger. Jede Berührung beginnt die Zeit von vorn.
 - Ein Tipp neben einen Knopf bewirkt nichts. Ein Fehlgriff schließt also keine Seite.
 - In den ersten 450 Millisekunden nimmt eine Seite keine Berührung an. Ein zitternder oder doppelter
   Tipp löst so nicht aus, was gerade erst unter dem Finger erschienen ist.
@@ -80,12 +113,15 @@ So erfährt auch jemand davon, der den Rahmen nie berührt.
 
 - Die Seite ist ein Bild und hat keine Knöpfe. Zwischen Fotos wirken Knöpfe wie eine Aufforderung, etwas
   zu tun. Ihr Platz gehört dem Inhalt, der dadurch größer steht und quer durch das Zimmer lesbar ist.
-- Der erste Tipp blendet nur die Knöpfe ein, gleichgültig, wohin er trifft. Der zweite wählt aus. Bleibt
-  es dabei, verschwinden die Knöpfe wieder, und die Diashow läuft weiter.
+- Der erste Tipp bringt dieselben Knöpfe wie bei einem Foto, gleichgültig, wohin er trifft: Die Seite wird
+  kleiner, die Leisten fahren herauf. Nur Herz und *Nicht mehr zeigen* fehlen, denn sie gelten einem Foto.
+  Bleibt es bei dem einen Tipp, verschwinden die Knöpfe wieder, und die Diashow läuft weiter.
+- *Voriges Foto* und *Nächstes Foto* führen zu den Fotos, zwischen denen die Seite steht.
+- Ein Tipp auf die verkleinerte Seite öffnet sie groß mit ihren eigenen Knöpfen.
 - Wer Wetter, Uhr oder einen Tag neben dem Foto antippt, hat sich schon entschieden und sieht die Seite
   sofort mit Knöpfen.
-- Der Spruch des Tages spielt von selbst bis zum Ende. Ein Tipp zeigt *Noch einmal zeigen* und *Zurück zum
-  Foto*, ohne ihn anzuhalten.
+- Der Spruch des Tages spielt von selbst bis zum Ende, auch während die Knöpfe zu sehen sind. Der Knopf
+  *Spruch des Tages* spielt ihn noch einmal.
 - Zwischen zwei Seiten laufen immer mindestens zwei Fotos. Sind mehrere Seiten fällig, kommt die
   seltenste zuerst.
 - Wer eine Seite selbst geöffnet hat, sieht sie erst nach dem vollen Abstand wieder von selbst.
@@ -126,27 +162,17 @@ gehört auf ein anderes Gerät, deshalb führt kein Tipp auf eine Meldung irgend
 - Alle Meldungen eines Teils haben dieselbe Schriftgröße. Sie richtet sich nach dem Platz, damit keine
   Schlagzeile abgeschnitten wird.
 - Unter jeder Meldung steht, von wann sie ist, unter allen die Quelle. Wer liest, kann beides einordnen.
-- Erscheint die Seite von selbst, zeigt sie jedes Mal den nächsten Teil.
+- Erscheint die Seite von selbst, blättert sie durch alle Teile, und jeder bleibt so lange stehen wie ein
+  eigenes Bild. Nach einem Tipp blättert sie nicht weiter, denn dann bestimmt die Hand.
+- Ist nicht bekannt, woher die Menschen in den Meldungen kommen, bekommen sie einen eigenen Teil
+  *Menschen*. Eine Meldung im falschen Land wäre schlechter als eine ohne Land.
 
 ## Überblick
 
 Der Überblick beantwortet drei Fragen: Wie spät ist es? Wie ist das Wetter? Wer hat Geburtstag? Jede
 Antwort ist ein Feld und führt beim Antippen zu ihrer großen Seite. Von Geburtstagen und Feiertagen
 stehen nur die nächsten vier da, die ganze Liste ist einen Tipp entfernt. Darunter führen Knöpfe zu Fotos,
-Nachrichten und Spruch des Tages. Ordner, gelesene Notizen und Einstellungen liegen hinter *Mehr …*, damit
-niemand sie versehentlich öffnet.
-
-## Fotoansicht
-
-In der Mitte steht das Foto, daneben oder darunter die Vorschau auf das vorige und das nächste. Ein Tipp
-auf die Vorschau blättert, und die Ansicht bleibt offen. So lassen sich viele Fotos nacheinander ansehen,
-ohne dass ein Knopf seinen Platz wechselt.
-
-- Das Herz ist ein Schalter: gefüllt auf dunklem Grund heißt Lieblingsfoto.
-- *Nicht mehr zeigen* fragt nach. An der Stelle des Knopfes steht dann *Nein, behalten*; ein doppelter
-  Tipp blendet also nichts aus. Der Rahmen liest die Fotoordner nur, deshalb bleibt das Foto dort
-  erhalten.
-- Von zwei Hochkantbildern hat das gemeinte einen messingfarbenen Rahmen. Ein Tipp wählt das andere.
+Nachrichten, Spruch des Tages und *Mehr …*.
 
 ## Läuft oder steht
 

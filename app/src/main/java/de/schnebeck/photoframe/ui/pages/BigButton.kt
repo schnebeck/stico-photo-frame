@@ -9,25 +9,27 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.TextStyle
 import de.schnebeck.photoframe.ui.theme.FrameColors
 
 private const val TEXT_LINES = 2
@@ -67,10 +69,39 @@ fun BigButton(
     }
 }
 
-/** Name on a button or a tile, cut after two lines. */
+/**
+ * Button with the symbol above the name, for a bar with many of them. All of them have the same height,
+ * and the symbols stand in one line, whether a name needs one line or two.
+ */
 @Composable
-fun ButtonText(text: String, style: TextStyle) {
-    Text(text, style = style, maxLines = TEXT_LINES, overflow = TextOverflow.Ellipsis)
+fun StackButton(
+    text: String,
+    @DrawableRes icon: Int?,
+    style: PageStyle,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    look: ButtonLook = ButtonLook.PLAIN,
+) {
+    val color = contentColor(look, style.colors)
+    Column(
+        modifier
+            .buttonGround(look, style, onClick)
+            .height(style.buttonHeight)
+            .padding(style.gap / 2),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        icon?.let { Icon(painterResource(it), null, Modifier.size(style.smallIcon), color) }
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            ButtonText(text, style.button.copy(color = color, textAlign = TextAlign.Center))
+        }
+    }
+}
+
+/** Name on a button or a tile, cut after [maxLines]. */
+@Composable
+fun ButtonText(text: String, style: TextStyle, maxLines: Int = TEXT_LINES) {
+    Text(text, style = style, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
 }
 
 /** Ground of everything that opens or changes something when it is touched; a picture has none. */

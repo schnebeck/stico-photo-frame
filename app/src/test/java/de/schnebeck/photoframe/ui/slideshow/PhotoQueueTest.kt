@@ -1,0 +1,107 @@
+// SPDX-FileCopyrightText: (C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Producer: thorsten.schnebeck@gmx.net
+// Generator: Claude Opus 5.6
+
+package de.schnebeck.photoframe.ui.slideshow
+
+import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.model.PhotoOrientation
+import de.schnebeck.photoframe.domain.slideshow.PlaylistInput
+import de.schnebeck.photoframe.domain.slideshow.Slide
+import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
+
+class PhotoQueueTest {
+    private val photos = listOf("a", "b", "c", "d").map(::photo)
+    private val queue = PhotoQueue(seed = 1)
+
+    @BeforeEach
+    fun fill() {
+        queue.onInput(PlaylistInput(photos, folder = null, shuffle = false, pairPortraits = false))
+        queue.next()
+    }
+
+    private fun photo(id: String) = Photo(
+        id = id,
+        folder = "/A",
+        file = File("$id.jpg"),
+        caption = null,
+        takenAt = null,
+        orientation = PhotoOrientation.LANDSCAPE,
+        stats = null,
+    )
+
+    private fun current(): Photo? = runBlocking { queue.current.first()?.photos?.first() }
+
+    private fun neighbours(isCovered: Boolean): List<Photo?> = runBlocking {
+        queue.neighbours(flowOf(isCovered)).first().toList().map { slide: Slide? -> slide?.photos?.first() }
+    }
+
+    private val a = photos[0]
+    private val b = photos[1]
+    private val c = photos[2]
+
+    @Test
+    fun `a photo stands between its neighbours`() {
+        assertEquals(b, current())
+        assertEquals(listOf(a, c), neighbours(isCovered = false))
+        queue.browse(isForward = true, isCovered = false)
+        assertEquals(c, current())
+        queue.browse(isForward = false, isCovered = false)
+        assertEquals(b, current())
+    }
+
+    @Test
+    fun `a page that comes by itself stands before the photo that waits below it`() {
+        // The page appears after b, and c is prepared below it
+        queue.prepareNext(isCovered = true)
+        assertEquals(listOf(b, c), neighbours(isCovered = true))
+        queue.browse(isForward = true, isCovered = true)
+        assertEquals(c, current())
+    }
+
+    @Test
+    fun `the way back from such a page leads to the photo before it`() {
+        queue.prepareNext(isCovered = true)
+        queue.browse(isForward = false, isCovered = true)
+        assertEquals(b, current())
+    }
+
+    @Test
+    fun `a page opened above a photo stands behind it`() {
+        assertEquals(listOf(b, c), neighbours(isCovered = true))
+        queue.browse(isForward = false, isCovered = true)
+        assertEquals(b, current())
+        queue.browse(isForward = true, isCovered = true)
+        assertEquals(c, current())
+    }
+
+    @Test
+    fun `once a photo has been seen it does not wait any more`() {
+        queue.prepareNext(isCovered = true)
+        queue.onUncovered()
+        assertEquals(listOf(c, photos[3]), neighbours(isCovered = true))
+        // A page that is gone before the photo is ready has nothing below it
+        queue.prepareNext(isCovered = false)
+        assertEquals(listOf(photos[3], a), neighbours(isCovered = true))
+    }
+
+    @Test
+    fun `a wished photo has the photos around it as neighbours`() {
+        val wished = photo("wished")
+        queue.wish(wished)
+        assertEquals(wished, current())
+        assertEquals(listOf(b, c), neighbours(isCovered = false))
+        queue.browse(isForward = false, isCovered = false)
+        assertEquals(b, current())
+        queue.wish(wished)
+        queue.browse(isForward = true, isCovered = false)
+        assertEquals(c, current())
+    }
+}

@@ -6,12 +6,16 @@
 package de.schnebeck.photoframe.ui.pages
 
 import androidx.compose.runtime.Composable
+import de.schnebeck.photoframe.data.info.FrameInfo
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.common.rememberSpecialDays
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
 import de.schnebeck.photoframe.ui.overlay.rememberWeatherPlace
 import java.time.Instant
+
+/** Whether there are headlines that are recent enough to be shown. */
+fun FrameInfo.hasHeadlines(): Boolean = news?.scopes(Instant.now())?.isNotEmpty() == true
 
 /** Pages with weather, headlines, birthdays and holidays. */
 @Composable
@@ -36,7 +40,7 @@ fun InformationPage(
                 days = days,
                 hasPhotos = hasPhotos,
                 hasQuote = settings.interludes.hasQuote && info.hasQuote,
-                hasNews = settings.interludes.hasNews && info.news?.scopes(Instant.now())?.isNotEmpty() == true,
+                hasNews = settings.interludes.hasNews && info.hasHeadlines(),
             )
             OverviewPage(content, colors, actions)
         }

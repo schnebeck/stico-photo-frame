@@ -195,7 +195,7 @@
     <string name="device_settings">Open the Android settings</string>
     <string name="device_settings_hint">For example for the Wi-Fi. The frame comes back after ten minutes.</string>
     <string name="device_about">About this app</string>
-    <string name="device_about_value">Photo Frame %1$s. Free software under the GNU General Public License 3. Weather data by Open-Meteo.com, place names by GeoNames, quotes by zitat-service.de (all CC BY 4.0). Holidays by OpenHolidays, states by OpenStreetMap (both ODbL 1.0). Picture of the day by Wikimedia Commons, artist and licence are shown with the picture. Headlines by tagesschau.de and spiegel.de, all rights remain with the publishers.</string>
+    <string name="device_about_value">Photo Frame %1$s. Free software under the GNU General Public License 3. Weather data by Open-Meteo.com, place names by GeoNames, quotes by zitat-service.de (all CC BY 4.0). Holidays by OpenHolidays, states by OpenStreetMap (both ODbL 1.0). Picture of the day by Microsoft Bing or, as a substitute, by Unsplash through Lorem Picsum; the holders of the rights are shown with the picture. Headlines by tagesschau.de and spiegel.de, all rights remain with the publishers.</string>
 
     <!-- Special days -->
     <string name="day_today">today</string>
@@ -245,7 +245,7 @@
     <string name="overview_events">Birthdays and holidays</string>
     <string name="overview_photos">Look at photos</string>
     <string name="touch_overview">Show the overview</string>
-    <string name="quote_repeat">Show again</string>
+    <string name="controls_dates">Dates</string>
 
     <!-- Photos -->
     <string name="photo_favorite">Favourite photo</string>
@@ -289,6 +289,7 @@
     <string name="news_home_title">News from Germany</string>
     <string name="news_world_title">News from around the world</string>
     <string name="news_region_title">News from %1$s</string>
+    <string name="news_people_title">People in the news</string>
     <string name="news_saarland_title">News from Saarland</string>
     <string name="news_politics">Politics</string>
     <string name="news_people">People</string>
@@ -362,7 +363,7 @@
     <string name="demo_places_hint">On the whole display, each overlay has one of nine places.</string>
     <string name="demo_overview_hint">Appears as a picture between the photos and after a tap on the month or the time.</string>
     <string name="demo_menu">Menu after a tap</string>
-    <string name="demo_menu_hint">A tap on the picture brings the buttons. Without another tap the slideshow goes on.</string>
+    <string name="demo_menu_hint">A tap brings the buttons. Without another tap they go away, and the slideshow goes on.</string>
     <string name="demo_weather_hint">Appears as a picture between the photos and after a tap on the weather.</string>
     <string name="demo_news_hint">Shows Germany, the world and your state in turn. These reports are invented.</string>
     <string name="demo_notes">Notes from a phone</string>
@@ -370,8 +371,8 @@
     <string name="demo_notes_hint">Whoever has sent the note then learns when it was read.</string>
     <string name="demo_day">Calendar sheet</string>
     <string name="demo_day_hint">Opens after a tap on a day in the calendar.</string>
-    <string name="demo_agenda_hint">All days of the next twelve months. The overview leads there.</string>
-    <string name="demo_photos_hint">Opens after a tap on the photo. A tap on a preview goes on to that photo.</string>
+    <string name="demo_agenda_hint">All days of the next twelve months. The button “Dates” leads there.</string>
+    <string name="demo_photos_hint">A tap on the photo brings the buttons. The photo stays in place and only gets smaller.</string>
     <string name="demo_favorites_hint">This folder exists as soon as a photo has a heart. Favourite photos appear more often.</string>
     <string name="demo_state">Slideshow</string>
     <string name="demo_state_running">running</string>

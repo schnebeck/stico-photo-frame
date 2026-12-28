@@ -42,19 +42,25 @@ class PageTouchesTest {
     }
 
     @Test
-    fun `only pages opened by a hand start with their buttons`() {
-        assertTrue(OpenPage(FramePage.Overview).startsWithMenu)
-        assertFalse(OpenPage(FramePage.Overview, isAutomatic = true).startsWithMenu)
-        assertFalse(OpenPage(FramePage.Quote).startsWithMenu)
+    fun `pages opened by a hand have buttons, pictures get the controls`() {
+        assertFalse(OpenPage(FramePage.Overview).isPicture)
+        assertFalse(OpenPage(FramePage.Overview).canHaveControls)
+        assertTrue(OpenPage(FramePage.Overview, isAutomatic = true).isPicture)
+        assertTrue(OpenPage(FramePage.Overview, isAutomatic = true).canHaveControls)
+        assertTrue(OpenPage(FramePage.Quote).isPicture)
+        assertFalse(OpenPage(FramePage.Photos).isPicture)
+        assertTrue(OpenPage(FramePage.Photos).canHaveControls)
+        // While the controls come, no touch gets through to them
+        assertTrue(OpenPage.LIFT_MILLIS < GUARD_MILLIS)
     }
 
     @Test
     fun `notes have neither an end nor a menu that goes away`() {
         val notes = OpenPage(FramePage.Notes)
-        assertNull(notes.openTime(20.seconds, isTouched = true))
+        assertNull(notes.openTime(20.seconds))
         assertNull(notes.menuTime)
         assertNotNull(OpenPage(FramePage.Quote).menuTime)
-        assertEquals(20.seconds, OpenPage(FramePage.News(), isAutomatic = true).openTime(20.seconds, isTouched = false))
-        assertEquals(60.seconds, OpenPage(FramePage.News()).openTime(20.seconds, isTouched = false))
+        assertEquals(20.seconds, OpenPage(FramePage.News(), isAutomatic = true).openTime(20.seconds))
+        assertEquals(60.seconds, OpenPage(FramePage.News()).openTime(20.seconds))
     }
 }

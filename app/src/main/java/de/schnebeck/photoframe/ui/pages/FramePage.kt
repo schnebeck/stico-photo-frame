@@ -27,7 +27,7 @@ sealed class FramePage(
 
     data class Day(val date: LocalDate) : FramePage()
 
-    /** Large photo with those before and after it. */
+    /** The photo on display with the controls around it. */
     data object Photos : FramePage()
 
     /** Folders and settings. */
@@ -50,18 +50,27 @@ class OpenPage(
     val page: FramePage,
     /** The page has appeared without a touch and takes its place in the slideshow like a photo. */
     val isAutomatic: Boolean = false,
+    /** Pages that take their turn after this one, as long as nobody touches the display. */
+    private val following: List<FramePage> = emptyList(),
 ) {
-    /** A page among the photos is a picture like them; it shows its buttons only after a touch. */
-    val startsWithMenu: Boolean
-        get() = !isAutomatic && page != FramePage.Quote
+    /** The page whose turn is next, or null after the last one. */
+    fun next(): OpenPage? = following.firstOrNull()?.let { OpenPage(it, isAutomatic, following.drop(1)) }
+
+    /** A page among the photos is a picture like them and has no buttons of its own. */
+    val isPicture: Boolean
+        get() = isAutomatic || page == FramePage.Quote
+
+    /** Pictures get the controls after a touch; the other pages have their own buttons. */
+    val canHaveControls: Boolean
+        get() = isPicture || page == FramePage.Photos
 
     val fadeMillis: Int
         get() = if (isAutomatic) AUTOMATIC_FADE_MILLIS else FADE_MILLIS
 
-    /** Time until the page closes, or null if it closes with its scene or with a confirmation. */
-    fun openTime(base: Duration, isTouched: Boolean): Duration? = when {
+    /** Time without a touch until the page closes, or null if it closes with its scene or a confirmation. */
+    fun openTime(base: Duration): Duration? = when {
         page == FramePage.Quote || page == FramePage.Notes -> null
-        isAutomatic && !isTouched -> base
+        isAutomatic -> base
         else -> base * page.patience
     }
 
@@ -72,6 +81,9 @@ class OpenPage(
     companion object {
         const val AUTOMATIC_FADE_MILLIS = 1_500
         const val FADE_MILLIS = 300
+
+        /** Time the controls need to come; shorter than the pause in which a page ignores touches. */
+        const val LIFT_MILLIS = 400
 
         /** Time the menu of a running scene waits for the next touch. */
         val MENU_TIME = 15.seconds
@@ -84,9 +96,8 @@ interface FrameActions {
 
     fun close()
 
-    fun previousPhoto()
-
-    fun nextPhoto()
+    /** Goes to the photo before or after what is on display. */
+    fun browse(isForward: Boolean)
 
     fun togglePlaying()
 

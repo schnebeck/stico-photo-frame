@@ -8,40 +8,46 @@ package de.schnebeck.photoframe.ui.slideshow
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import de.schnebeck.photoframe.domain.model.AppearanceSettings
 import de.schnebeck.photoframe.domain.model.SlideshowSettings
+import de.schnebeck.photoframe.domain.slideshow.AreaShift
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsMotion
 import de.schnebeck.photoframe.domain.slideshow.PageArea
 import de.schnebeck.photoframe.ui.calendar.place
+import de.schnebeck.photoframe.ui.controls.lifted
+import de.schnebeck.photoframe.ui.controls.PhotoLift
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
 
-private val PairGap = 8.dp
+val PairGap = 8.dp
 private val BackdropShade = Color(0xFF6E6E6E)
 
 /**
  * One slide: border or blurred backdrop, and in front of it the photos, if given on [photoArea]. The
- * slow camera movement rests unless [isMoving].
+ * slow camera movement rests unless [isMoving]. The [lift] takes the photos to their smaller place
+ * beside the controls by means of [shift].
  */
 @Composable
 fun SlideView(
@@ -51,6 +57,8 @@ fun SlideView(
     borderColor: Color,
     photoArea: PageArea?,
     isMoving: Boolean,
+    lift: PhotoLift,
+    shift: AreaShift,
 ) {
     Box(Modifier.fillMaxSize().background(borderColor)) {
         slide.backdrop?.let { backdrop ->
@@ -62,6 +70,7 @@ fun SlideView(
                 colorFilter = ColorFilter.tint(BackdropShade, BlendMode.Modulate),
             )
         }
+        Spacer(Modifier.fillMaxSize().drawBehind { drawRect(lift.ground, alpha = lift.progress()) })
         val progress = remember(slide.slide.id) { Animatable(0f) }
         LaunchedEffect(slide.slide.id, slideshow.kenBurns, isMoving) {
             if (slideshow.kenBurns && isMoving) {
@@ -71,25 +80,30 @@ fun SlideView(
         }
         val motion = if (slideshow.kenBurns) slide.motion else KenBurnsMotion.NONE
         val space = if (photoArea == null) Modifier.fillMaxSize() else Modifier.place(photoArea)
-        Row(space, horizontalArrangement = Arrangement.spacedBy(PairGap)) {
-            slide.pictures.forEach { picture ->
-                Picture(
-                    picture = picture,
-                    motion = motion,
-                    progress = { progress.value },
-                    isEnhanced = appearance.autoEnhance,
-                    modifier = Modifier.weight(if (photoArea == null) 1f else picture.ratio).fillMaxHeight(),
-                )
+        Box(Modifier.fillMaxSize().lifted(shift, lift.progress)) {
+            Row(space, horizontalArrangement = Arrangement.spacedBy(PairGap)) {
+                slide.pictures.forEach { picture ->
+                    Picture(
+                        picture = picture,
+                        motion = motion,
+                        progress = { progress.value },
+                        calm = lift.progress,
+                        isEnhanced = appearance.autoEnhance,
+                        modifier = Modifier.weight(if (photoArea == null) 1f else picture.ratio).fillMaxHeight(),
+                    )
+                }
             }
         }
     }
 }
 
+/** The camera movement goes back to the whole picture as [calm] approaches 1. */
 @Composable
 private fun Picture(
     picture: LoadedPicture,
     motion: KenBurnsMotion,
     progress: () -> Float,
+    calm: () -> Float,
     isEnhanced: Boolean,
     modifier: Modifier,
 ) {
@@ -102,11 +116,12 @@ private fun Picture(
             contentDescription = picture.photo.caption,
             modifier = Modifier.fillMaxSize().graphicsLayer {
                 val position = progress()
-                val scale = lerp(motion.startScale, motion.endScale, position)
+                val strength = 1f - calm()
+                val scale = lerp(1f, lerp(motion.startScale, motion.endScale, position), strength)
                 scaleX = scale
                 scaleY = scale
-                translationX = lerp(motion.startOffsetX, motion.endOffsetX, position) * size.width
-                translationY = lerp(motion.startOffsetY, motion.endOffsetY, position) * size.height
+                translationX = lerp(motion.startOffsetX, motion.endOffsetX, position) * strength * size.width
+                translationY = lerp(motion.startOffsetY, motion.endOffsetY, position) * strength * size.height
             },
             contentScale = ContentScale.Fit,
             colorFilter = filter,

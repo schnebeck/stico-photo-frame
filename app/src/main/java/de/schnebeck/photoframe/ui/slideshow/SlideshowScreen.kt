@@ -6,6 +6,8 @@
 package de.schnebeck.photoframe.ui.slideshow
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -13,25 +15,27 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.ui.calendar.place
+import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.common.FrameTouch
 import de.schnebeck.photoframe.ui.common.LocalFrameTouch
-import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.pages.FramePage
+import de.schnebeck.photoframe.ui.pages.OpenPage
+import de.schnebeck.photoframe.ui.pages.rememberPageView
 import java.time.LocalDate
 
-/** Full-screen slideshow. A tap on some information or on the photo opens the page about it. */
+/** Full-screen slideshow. A tap on some information opens the page about it, one on the photo the controls. */
 @Composable
 fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
     val viewModel = viewModel<SlideshowViewModel>(
@@ -74,11 +78,17 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
                         }
                     },
             ) {
+                val view = rememberPageView(open)
+                val lift = animateFloatAsState(
+                    targetValue = if (view.hasControls) 1f else 0f,
+                    animationSpec = tween(OpenPage.LIFT_MILLIS),
+                    label = "lift",
+                )
                 settings?.let { current ->
                     // A screen reader only reads what is visible, not the frame below an open page
                     val semantics = if (open == null) Modifier else Modifier.clearAndSetSemantics { }
-                    Photo(viewModel, current, isCovered = open != null, semantics)
-                    SlideshowPages(open, viewModel, current, isAwake, onOpenSettings)
+                    Photo(viewModel, current, isCovered = open != null, { lift.value }, semantics)
+                    SlideshowPages(view, lift, viewModel, current, isAwake, onOpenSettings)
                 }
             }
         }
@@ -94,13 +104,19 @@ private class PageTouch(private val pages: PageDirector) : FrameTouch {
 }
 
 @Composable
-private fun Photo(viewModel: SlideshowViewModel, settings: FrameSettings, isCovered: Boolean, modifier: Modifier) {
+private fun Photo(
+    viewModel: SlideshowViewModel,
+    settings: FrameSettings,
+    isCovered: Boolean,
+    lift: () -> Float,
+    modifier: Modifier,
+) {
     val slide by viewModel.shown.collectAsStateWithLifecycle()
     val activeFolder by viewModel.activeFolder.collectAsStateWithLifecycle()
     val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
     val timer by viewModel.timer.collectAsStateWithLifecycle()
-    FrameView(slide, settings, timer, isMoving = isPlaying && !isCovered, modifier) { place ->
+    FrameView(slide, settings, timer, isMoving = isPlaying && !isCovered, modifier, lift) { place ->
         EmptyFrame(syncStatus, activeFolder, place)
     }
 }

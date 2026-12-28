@@ -91,7 +91,7 @@ private fun NewsColumn(
     }
 }
 
-/** Each subject has a column; the headlines of the region need no heading and share the columns. */
+/** Each subject has a column; the headlines of a page with a single subject share the columns. */
 @Composable
 private fun columnsOf(groups: List<NewsGroup>, isWide: Boolean): List<List<NewsLine>> {
     val politics = stringResource(R.string.news_politics)
@@ -99,10 +99,11 @@ private fun columnsOf(groups: List<NewsGroup>, isWide: Boolean): List<List<NewsL
     return remember(groups, isWide, politics, people) {
         val columns = groups.flatMap { group ->
             val reports = group.headlines.map(NewsLine::Report)
-            when (group.topic) {
-                NewsTopic.POLITICS -> listOf(listOf(NewsLine.Heading(politics)) + reports)
-                NewsTopic.PEOPLE -> listOf(listOf(NewsLine.Heading(people)) + reports)
-                NewsTopic.REGIONAL -> reports.chunked(ceil(reports.size / WIDE_COLUMNS.toFloat()).toInt())
+            if (group.scope.hasOneSubject) {
+                reports.chunked(ceil(reports.size / WIDE_COLUMNS.toFloat()).toInt())
+            } else {
+                val heading = if (group.topic == NewsTopic.PEOPLE) people else politics
+                listOf(listOf(NewsLine.Heading(heading)) + reports)
             }
         }
         if (isWide) columns else listOf(columns.flatten()).filter { it.isNotEmpty() }

@@ -7,6 +7,7 @@ package de.schnebeck.photoframe.ui.demo
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -38,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.schnebeck.photoframe.PhotoFrameApp
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.ui.common.LocalSampleInfo
+import de.schnebeck.photoframe.ui.pages.OpenPage
 import de.schnebeck.photoframe.ui.slideshow.FixedLetters
 import de.schnebeck.photoframe.ui.slideshow.FrameView
 import de.schnebeck.photoframe.ui.slideshow.SlideTimer
@@ -92,6 +94,11 @@ fun DemoScreen(occasion: DemoOccasion, base: FrameSettings, onClose: () -> Unit)
 
 @Composable
 private fun DemoFrame(moment: DemoMoment, timer: SlideTimer?, isPlaying: Boolean, player: DemoPlayer) {
+    val lift = animateFloatAsState(
+        targetValue = if (moment.beat.cover?.hasControls == true) 1f else 0f,
+        animationSpec = tween(OpenPage.LIFT_MILLIS),
+        label = "lift",
+    )
     AnimatedContent(
         targetState = moment,
         transitionSpec = { fadeIn(tween(LOOK_FADE_MILLIS)) togetherWith fadeOut(snap(LOOK_FADE_MILLIS)) },
@@ -101,21 +108,26 @@ private fun DemoFrame(moment: DemoMoment, timer: SlideTimer?, isPlaying: Boolean
         val beat = shown.beat
         val slideshow = beat.settings.slideshow.copy(displaySeconds = beat.seconds.toInt())
         val settings = beat.settings.copy(slideshow = slideshow)
-        FrameView(shown.slide, settings, timer, isMoving = isPlaying && beat.isRunning)
+        FrameView(shown.slide, settings, timer, isPlaying && beat.isRunning, lift = { lift.value })
     }
     AnimatedContent(
         targetState = moment.takeIf { it.beat.cover != null },
         transitionSpec = { fadeIn(tween(COVER_FADE_MILLIS)) togetherWith fadeOut(tween(COVER_FADE_MILLIS)) },
-        contentKey = { it?.index },
+        contentKey = { it?.coverKey },
         label = "cover",
     ) { shown ->
         Box(Modifier.fillMaxSize()) {
             if (shown != null) {
-                DemoCoverPage(shown, isPlaying, player)
+                DemoCoverPage(shown, { lift.value }, player)
             }
         }
     }
+    DemoControls(moment, isPlaying, lift)
 }
+
+/** The overview stays where it is while its controls come. */
+private val DemoMoment.coverKey: Any
+    get() = if (beat.cover is DemoCover.Overview) DemoCover.Overview::class else index
 
 /** The frame of the demo only shows; it is controlled by the bar below it. */
 private suspend fun PointerInputScope.ignoreTouches() = awaitPointerEventScope {

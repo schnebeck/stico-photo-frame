@@ -27,6 +27,9 @@ class PageColors(
     /** Holidays. */
     val red: Color,
 ) {
+    /** Ground and buttons change places on the shelf, which sets it apart from the rest. */
+    fun onShelf() = PageColors(ground = button, text = text, muted = muted, button = ground, red = red)
+
     companion object {
         private val Light = PageColors(
             ground = FrameColors.CalendarPaper,
@@ -80,6 +83,9 @@ class PageStyle(
     /** Margin of a note, and the size of its folded corner. */
     val slipPadding: Dp = 22.dp * scale
     val listRow: Dp = 62.dp * scale
+
+    /** One line below a photo. */
+    val captionHeight: Dp = 38.dp * scale
     val shape = RoundedCornerShape(18.dp * scale)
     val leafShape = RoundedCornerShape(8.dp * scale)
 

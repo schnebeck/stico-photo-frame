@@ -101,11 +101,13 @@ private fun PartColumn(part: PartForecast, today: LocalDate, style: PageStyle, m
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(names[part.part.ordinal], style = style.tileHint.copy(textAlign = TextAlign.Center), maxLines = 1)
         Row(
-            horizontalArrangement = Arrangement.spacedBy(style.gap),
+            horizontalArrangement = Arrangement.spacedBy(style.gap / 2),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SkyIcon(part.kind, isDay = part.part != DayPart.NIGHT, style.largeIcon)
-            Text(degrees(part.temperature), style = style.number)
+            // The columns are narrow in portrait format, and the temperature may have a sign and two digits
+            val size = if (style.isWide) style.largeIcon else style.icon
+            SkyIcon(part.kind, isDay = part.part != DayPart.NIGHT, size)
+            Text(degrees(part.temperature), style = style.number, maxLines = 1, softWrap = false)
         }
         RainText(part.rainChance, style)
     }

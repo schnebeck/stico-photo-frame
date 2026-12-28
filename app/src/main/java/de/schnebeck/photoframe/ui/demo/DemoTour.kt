@@ -33,7 +33,11 @@ class DemoText(@StringRes val id: Int, vararg val arguments: Any) {
 
 /** What covers the photo during a beat. */
 sealed interface DemoCover {
-    data class Overview(val hasMenu: Boolean) : DemoCover
+    /** Whether the controls stand around what is on display. */
+    val hasControls: Boolean
+        get() = false
+
+    data class Overview(override val hasControls: Boolean) : DemoCover
 
     data class Weather(val tab: WeatherTab, val hasMenu: Boolean) : DemoCover
 
@@ -47,7 +51,10 @@ sealed interface DemoCover {
 
     data class Agenda(val tab: AgendaTab) : DemoCover
 
-    data class Photos(val isFavorite: Boolean = false, val isAsking: Boolean = false) : DemoCover
+    /** The photo itself with the controls. */
+    data class Photos(val isFavorite: Boolean = false, val isAsking: Boolean = false) : DemoCover {
+        override val hasControls = true
+    }
 
     data object Folders : DemoCover
 

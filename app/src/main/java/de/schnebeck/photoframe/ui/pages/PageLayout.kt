@@ -5,7 +5,6 @@
 
 package de.schnebeck.photoframe.ui.pages
 
-import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.layout.Arrangement
@@ -42,24 +41,20 @@ fun PageLayout(
     buttons: @Composable RowScope.(PageStyle) -> Unit,
     content: @Composable (PageStyle) -> Unit,
 ) {
-    Crossfade(
-        targetState = LocalPageMenu.current,
-        // Taps beside the buttons end here and do not reach the photo below the page
-        modifier = Modifier.fillMaxSize().background(colors.ground).pointerInput(Unit) { swallowTouches() },
-        label = "menu",
-    ) { hasMenu ->
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            val style = remember(maxWidth, maxHeight, colors) {
-                PageStyle.of(maxWidth, maxHeight, colors, isPicture = !hasMenu)
-            }
-            Column(
-                Modifier.fillMaxSize().padding(style.padding),
-                verticalArrangement = Arrangement.spacedBy(style.gap),
-            ) {
-                Box(Modifier.fillMaxWidth().weight(1f)) { content(style) }
-                if (hasMenu) {
-                    PageButtons(style, onClose, buttons)
-                }
+    val hasMenu = LocalPageMenu.current
+    // Taps beside the buttons end here and do not reach the photo below the page
+    val ground = Modifier.fillMaxSize().background(colors.ground).pointerInput(Unit) { swallowTouches() }
+    BoxWithConstraints(ground) {
+        val style = remember(maxWidth, maxHeight, colors, hasMenu) {
+            PageStyle.of(maxWidth, maxHeight, colors, isPicture = !hasMenu)
+        }
+        Column(
+            Modifier.fillMaxSize().padding(style.padding),
+            verticalArrangement = Arrangement.spacedBy(style.gap),
+        ) {
+            Box(Modifier.fillMaxWidth().weight(1f)) { content(style) }
+            if (hasMenu) {
+                PageButtons(style, onClose, buttons)
             }
         }
     }
@@ -91,6 +86,6 @@ fun BackButton(style: PageStyle, onClose: () -> Unit, modifier: Modifier) {
     )
 }
 
-private suspend fun PointerInputScope.swallowTouches() = awaitEachGesture {
+suspend fun PointerInputScope.swallowTouches() = awaitEachGesture {
     awaitPointerEvent().changes.forEach { it.consume() }
 }

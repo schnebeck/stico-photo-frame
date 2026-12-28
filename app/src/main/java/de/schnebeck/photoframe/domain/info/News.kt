@@ -10,12 +10,18 @@ import java.time.Instant
 import kotlinx.serialization.Serializable
 
 /** How far away something has happened. Each scope is a page of its own. */
-enum class NewsScope {
+enum class NewsScope(
+    /** The title of the page names the only subject, so that the headlines need no heading. */
+    val hasOneSubject: Boolean = false,
+) {
     HOME,
     WORLD,
 
+    /** People from anywhere, while nobody answers the question where they come from. */
+    PEOPLE(hasOneSubject = true),
+
     /** The federal state of the chosen place. */
-    REGION,
+    REGION(hasOneSubject = true),
 }
 
 /** Subject of some headlines, and the age up to which they are news. */
