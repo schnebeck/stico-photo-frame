@@ -19,8 +19,8 @@ android {
         minSdk = 24
         targetSdk = 34
         // The frame and its companion carry the same version, because they speak the same protocol
-        versionCode = 11
-        versionName = "0.9.0"
+        versionCode = 12
+        versionName = "1.0.0"
     }
 
     buildTypes {
