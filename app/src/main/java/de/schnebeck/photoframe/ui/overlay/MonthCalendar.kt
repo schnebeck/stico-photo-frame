@@ -31,6 +31,7 @@ import de.schnebeck.photoframe.domain.info.MonthGrid
 import de.schnebeck.photoframe.domain.info.SpecialDays
 import de.schnebeck.photoframe.ui.common.LocalFrameTouch
 import de.schnebeck.photoframe.ui.common.rememberClockFormats
+import de.schnebeck.photoframe.ui.common.rememberTextLocale
 import de.schnebeck.photoframe.ui.common.columnName
 import de.schnebeck.photoframe.ui.theme.FrameColors
 import java.time.DayOfWeek
@@ -65,9 +66,10 @@ class CalendarMarks(private val birthdays: Set<Int>, private val holidays: Set<I
  */
 @Composable
 fun MonthCalendar(today: LocalDate, marks: CalendarMarks, style: OverlayStyle, cell: Dp, cellWidth: Dp = cell) {
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = rememberTextLocale()
+    val region = LocalConfiguration.current.locales[0]
     val month = YearMonth.from(today)
-    val grid = remember(month, locale) { MonthGrid.of(month, WeekFields.of(locale).firstDayOfWeek) }
+    val grid = remember(month, region) { MonthGrid.of(month, WeekFields.of(region).firstDayOfWeek) }
     val onDay = dayTouch(today, marks, grid.weekdays.size, grid.weeks.first().indexOfFirst { it != null })
     val title = rememberClockFormats().month.format(today)
     val text = style.calendarText(cell)

@@ -12,8 +12,8 @@ import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.domain.model.WeatherPlace
 import de.schnebeck.photoframe.system.DeviceLocation
+import de.schnebeck.photoframe.system.TextLanguage
 import java.io.IOException
-import java.util.Locale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +41,7 @@ enum class PlaceProblem {
 /** Finds the place for the weather by name or with the location service. */
 class PlaceViewModel(
     private val finder: PlaceFinder,
+    private val texts: TextLanguage,
     private val location: DeviceLocation,
     private val settings: SettingsRepository,
     private val scheduler: WorkScheduler,
@@ -55,7 +56,7 @@ class PlaceViewModel(
         }
         run {
             try {
-                val places = finder.find(name, Locale.getDefault().language)
+                val places = finder.find(name, texts.code)
                 if (places.isEmpty()) PlaceSearch.Failed(PlaceProblem.NOTHING_FOUND) else PlaceSearch.Found(places)
             } catch (_: IOException) {
                 PlaceSearch.Failed(PlaceProblem.NO_ANSWER)

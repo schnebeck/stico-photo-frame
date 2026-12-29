@@ -24,6 +24,11 @@ android {
         versionName = "1.1.0"
     }
 
+    androidResources {
+        // Libraries bring further languages, which would keep a device from its second choice
+        localeFilters += listOf("en", "de")
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true

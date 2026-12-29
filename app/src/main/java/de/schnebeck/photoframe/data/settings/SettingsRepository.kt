@@ -53,6 +53,15 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         }
     }
 
+    /** Lets [change] adapt the defaults. Settings that somebody has stored stay as they are. */
+    suspend fun initialize(change: (FrameSettings) -> FrameSettings) {
+        store.edit { preferences ->
+            if (KEY_SETTINGS !in preferences) {
+                preferences[KEY_SETTINGS] = json.encodeToString(FrameSettings.serializer(), change(FrameSettings()))
+            }
+        }
+    }
+
     suspend fun saveSources(sources: FrameSources) {
         store.edit { it[KEY_SOURCES] = json.encodeToString(FrameSources.serializer(), sources) }
     }

@@ -65,6 +65,7 @@ import de.schnebeck.photoframe.system.KioskController
 import de.schnebeck.photoframe.system.LightSensor
 import de.schnebeck.photoframe.system.MorningAlarm
 import de.schnebeck.photoframe.system.NightRest
+import de.schnebeck.photoframe.system.TextLanguage
 import de.schnebeck.photoframe.ui.slideshow.SlideLoader
 import java.io.File
 import kotlinx.coroutines.flow.Flow
@@ -97,6 +98,7 @@ class AppContainer(context: Context) {
         PhotoSyncer(webDav, importer, database.photos(), database.folders(), photoFiles)
     }
 
+    val texts = TextLanguage(appContext)
     val credentials by lazy { CredentialStore(appContext) }
     val settings by lazy { SettingsRepository(appContext.settingsStore) }
     val marks by lazy { PhotoMarkStore(appContext.settingsStore) }
@@ -130,7 +132,7 @@ class AppContainer(context: Context) {
     }
     val connectionTester by lazy { ConnectionTester(webDav) }
     val account by lazy {
-        AccountRepository(credentials, settings, database, scheduler, info, photoFiles, marks, access, notes)
+        AccountRepository(credentials, settings, database, scheduler, info, photoFiles, marks, access, notes, texts)
     }
     private val fetcher by lazy { SourceFetcher(http) }
     val placeFinder by lazy { PlaceFinder(fetcher) }
@@ -146,6 +148,7 @@ class AppContainer(context: Context) {
             birthdaySource = BirthdaySource(fetcher, webDav),
             holidaySource = HolidaySource(fetcher, placeResolver, RegionFinder(fetcher)),
             newsSource = NewsSource(fetcher, FeedParser { Xml.newPullParser() }, PeopleFinder(fetcher)),
+            texts = texts,
         )
     }
     val lightSensor by lazy { LightSensor(appContext) }

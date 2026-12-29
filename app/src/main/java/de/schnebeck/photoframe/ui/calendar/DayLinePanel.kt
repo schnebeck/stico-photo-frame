@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -27,6 +26,7 @@ import de.schnebeck.photoframe.ui.common.LocalFrameTouch
 import de.schnebeck.photoframe.ui.common.columnName
 import de.schnebeck.photoframe.ui.common.opens
 import de.schnebeck.photoframe.ui.common.rememberClockFormats
+import de.schnebeck.photoframe.ui.common.rememberTextLocale
 import de.schnebeck.photoframe.ui.common.timeText
 import de.schnebeck.photoframe.ui.overlay.CalendarCell
 import de.schnebeck.photoframe.ui.overlay.CounterOverlay
@@ -118,7 +118,7 @@ private fun DayLine(content: PanelContent, grid: DayLineGrid) {
 private fun DayColumn(content: PanelContent, month: YearMonth, day: Int, cell: Dp) {
     val style = content.style
     val date = month.atDay(day)
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = rememberTextLocale()
     val nameHeight = cell * DayLineGrid.WEEKDAY_SHARE
     val nameColor = if (date.dayOfWeek == DayOfWeek.SUNDAY) style.ink.sunday else style.ink.muted
     Column(horizontalAlignment = Alignment.CenterHorizontally) {

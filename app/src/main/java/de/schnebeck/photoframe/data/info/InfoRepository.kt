@@ -19,6 +19,7 @@ import de.schnebeck.photoframe.domain.info.Quotes
 import de.schnebeck.photoframe.domain.info.WeatherReport
 import de.schnebeck.photoframe.domain.model.FrameCredentials
 import de.schnebeck.photoframe.domain.model.WeatherPlace
+import de.schnebeck.photoframe.system.TextLanguage
 import java.io.File
 import java.io.IOException
 import java.time.Duration
@@ -58,6 +59,7 @@ class InfoRepository(
     private val birthdaySource: BirthdaySource,
     private val holidaySource: HolidaySource,
     private val newsSource: NewsSource,
+    private val texts: TextLanguage,
 ) {
     private val mutex = Mutex()
     private val updater = SourceUpdater()
@@ -118,10 +120,10 @@ class InfoRepository(
 
     private suspend fun refresh(account: FrameCredentials, isForced: Boolean): List<Boolean> {
         val origins = settings.currentSources()
-        val language = Locale.getDefault().language
+        val language = texts.code
         val ownSource = origins.quotesSource
         val loadQuotes: Loader? = ownSource?.let { source -> { fetcher.fetchText(source, account) } }
-        val loadDaily: Loader? = if (ownSource == null) ({ QuoteService.load(fetcher, language) }) else null
+        val loadDaily: Loader? = if (ownSource == null) ({ loadQuote() }) else null
         val results = mutableListOf<Boolean>()
         val loadWeather: Loader? = origins.weatherPlace?.let { place -> { weatherSource.load(place, language) } }
         results += updater.update(weather, isForced || !weather.isYoungerThan(WEATHER_MAX_AGE), loadWeather)
@@ -141,6 +143,9 @@ class InfoRepository(
         }
         return results
     }
+
+    /** The quote stands alone on its page, so it may be in a language the texts do not have. */
+    private suspend fun loadQuote(): String = QuoteService.load(fetcher, Locale.getDefault().language)
 
     /** Never forced: holidays change with the place only. Those of another place are not shown. */
     private suspend fun updateHolidays(place: WeatherPlace?, language: String): Boolean {

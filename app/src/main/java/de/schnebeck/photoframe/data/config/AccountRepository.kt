@@ -14,7 +14,9 @@ import de.schnebeck.photoframe.data.settings.PhotoMarkStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.domain.model.FrameConfig
+import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.FrameSources
+import de.schnebeck.photoframe.system.TextLanguage
 
 /** Connects the frame with an account and disconnects it again. */
 class AccountRepository(
@@ -27,6 +29,7 @@ class AccountRepository(
     private val marks: PhotoMarkStore,
     private val access: ClientAccess,
     private val notes: NoteRepository,
+    private val texts: TextLanguage,
 ) {
     /** Stores a tested configuration. Photos of another account are removed first. */
     suspend fun activate(config: FrameConfig) {
@@ -40,11 +43,18 @@ class AccountRepository(
         // A setup without a place keeps the one chosen in the settings
         settings.updateSources { it.keepPlaceFor(config.sources) }
         config.settings?.let { taken -> settings.update { taken } }
+        if (previous == null) {
+            settings.initialize { it.suitedTo(texts.isGerman) }
+        }
         credentials.save(config.credentials)
         scheduler.schedule(settings.currentSettings().syncIntervalMinutes)
         scheduler.syncNow()
         scheduler.refreshInfoNow()
     }
+
+    /** All headlines are in German. */
+    private fun FrameSettings.suitedTo(isGerman: Boolean): FrameSettings =
+        copy(interludes = interludes.copy(hasNews = isGerman))
 
     private fun FrameSources.keepPlaceFor(next: FrameSources): FrameSources =
         next.copy(weatherPlace = next.weatherPlace ?: weatherPlace)

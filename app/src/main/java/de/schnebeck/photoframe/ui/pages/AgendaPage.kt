@@ -25,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -36,6 +35,7 @@ import de.schnebeck.photoframe.domain.info.AgendaRow
 import de.schnebeck.photoframe.domain.info.SpecialDays
 import de.schnebeck.photoframe.ui.common.beside
 import de.schnebeck.photoframe.ui.common.rememberClockFormats
+import de.schnebeck.photoframe.ui.common.rememberTextLocale
 import de.schnebeck.photoframe.ui.common.shortName
 
 private const val WIDE_COLUMNS = 2
@@ -109,7 +109,7 @@ private fun AgendaSheet(columns: List<List<AgendaRow>>, columnCount: Int, style:
 @Composable
 private fun AgendaLine(row: AgendaRow, style: PageStyle, height: Dp) {
     val formats = rememberClockFormats()
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = rememberTextLocale()
     Row(Modifier.fillMaxWidth().height(height), verticalAlignment = Alignment.CenterVertically) {
         when (row) {
             is AgendaRow.Heading ->

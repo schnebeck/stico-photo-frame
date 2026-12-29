@@ -47,7 +47,7 @@ import de.schnebeck.photoframe.ui.settings.rows.SettingsRowPadding
 fun PlaceSection(place: WeatherPlace?) {
     val viewModel = viewModel<PlaceViewModel>(
         factory = containerFactory {
-            PlaceViewModel(it.placeFinder, it.deviceLocation, it.settings, it.scheduler)
+            PlaceViewModel(it.placeFinder, it.texts, it.deviceLocation, it.settings, it.scheduler)
         },
     )
     val search by viewModel.search.collectAsStateWithLifecycle()

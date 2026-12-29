@@ -133,7 +133,22 @@ use only. Both can be switched off.
 | Client Push | not needed | recommended: With the Nextcloud app [Client Push](https://github.com/nextcloud/notify_push), the frame reacts within one or two seconds. Without it, photos and notes arrive with the next sync, by default every 30 minutes, and nothing can be shown at once. |
 
 The apps were tested with Nextcloud 35 and with Android 7, 14 and 16 on emulators. Both apps should have the same
-version. They speak German and English, depending on the language of the device.
+version. They speak German on devices set to German, and English on all others.
+
+### Outside Germany
+
+Stico was made in Germany, and in a few places it still shows. This is what you can expect elsewhere:
+
+| | |
+| --- | --- |
+| Language | There are only German and English texts. On a device set to any other language, the apps speak English, with the day in front of the month. The quote of the day also comes in Spanish, Japanese and Ukrainian. |
+| Public holidays | They come from OpenHolidays, which covers more than 30 countries, most of them in Europe. For others, such as the United Kingdom, the United States or Canada, the calendar shows no holidays. Birthdays appear everywhere. |
+| News | All headlines are in German and come from German publishers, regional ones only for the German federal states. News is therefore switched off on a device that is not set to German. If you read German, turn it on under *Settings → Slideshow → News*. |
+| Weather | The forecast works worldwide, but only in °C, km/h and hPa. |
+
+The format of the clock and the first day of the week follow the settings of the device. Do you know a free source of holidays or
+headlines for your country that needs no account? Then please open an
+[issue](https://github.com/schnebeck/stico-photo-frame/issues).
 
 ## Download
 

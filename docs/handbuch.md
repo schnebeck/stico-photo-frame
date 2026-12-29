@@ -257,6 +257,8 @@ Die Nachrichten haben drei Teile, zwischen denen man auf der Seite wechselt:
   nicht geantwortet hat. Ist der Bericht älter als sechs Stunden, entfällt die
   Seite, bis es einen frischen gibt.
 - Die Schlagzeilen sind immer deutsch. Ohne Ort in Deutschland fehlt der Teil über das Bundesland.
+- Auf einem Gerät, das bei der ersten Einrichtung nicht auf Deutsch steht, sind die Nachrichten zunächst
+  ausgeschaltet.
 
 Unter *Einstellungen → Diashow* lassen sich die Nachrichten ganz abschalten. Der Rahmen ruft sie dann auch
 nicht ab. Die Schlagzeilen gehören den Redaktionen. Die Tagesschau erlaubt die private, nicht kommerzielle

@@ -146,7 +146,8 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
   alle 30 Minuten, und vom Handy aus lässt sich nichts sofort einblenden.
 
 Getestet sind die Apps mit Nextcloud 35 sowie mit Android 7, 14 und 16 im Emulator. Auf Tablet und Handy sollte dieselbe
-Version laufen. Die Apps sprechen Deutsch und Englisch, die Schlagzeilen gibt es nur auf Deutsch.
+Version laufen. Ist das Gerät auf Deutsch eingestellt, sprechen die Apps Deutsch, sonst Englisch. Die Schlagzeilen gibt
+es nur auf Deutsch.
 
 ## Herunterladen
 
