@@ -13,7 +13,7 @@ import de.schnebeck.photoframe.domain.model.GeoPoint
 import de.schnebeck.photoframe.domain.model.WeatherPlace
 import kotlinx.serialization.SerializationException
 
-/** Reads the JSON document of a setup code and checks everything in it. */
+/** Reads the JSON document of a setup code or the login code of a Nextcloud and checks everything in it. */
 object QrConfigParser {
     private const val MAX_PAYLOAD_LENGTH = 8_192
     private const val MAX_PLACE_LENGTH = 80
@@ -24,6 +24,7 @@ object QrConfigParser {
         if (payload.length > MAX_PAYLOAD_LENGTH) {
             return ConfigResult.Invalid(ConfigError.NOT_A_FRAME_CODE)
         }
+        NextcloudLoginCode.parse(payload)?.let { return check(it) }
         val decoded = try {
             QrPayload.json.decodeFromString<QrPayload>(payload)
         } catch (_: SerializationException) {
@@ -42,6 +43,11 @@ object QrConfigParser {
                 settings = decoded.settings?.let(SettingsLimits::apply),
             ),
         )
+    }
+
+    private fun check(login: NextcloudLogin): ConfigResult {
+        val result = ConfigValidator.validate(RawConfig(login.server, login.user, login.password, emptyList()))
+        return if (result is ConfigResult.WithoutFolders) result.copy(isOneTime = login.isOneTime) else result
     }
 
     /** A place without a usable position is looked up by its name; without both there is none. */

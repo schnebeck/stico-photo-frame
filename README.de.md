@@ -166,8 +166,8 @@ eigenen Rahmen gibt es eine [Anleitung mit Bildern](docs/einrichtung/README.md):
 
 1. [**Nextcloud vorbereiten:**](docs/einrichtung/nextcloud.md) ein Konto für den Rahmen anlegen, die Fotoordner mit ihm
    teilen und ein App-Passwort erstellen
-2. [**Rahmen einrichten:**](docs/einrichtung/rahmen.md) die Zugangsdaten eintippen oder als QR-Code vor die Kamera
-   halten, dann den Ort für das Wetter wählen
+2. [**Rahmen einrichten:**](docs/einrichtung/rahmen.md) den QR-Code der Nextcloud vor die Kamera halten, die Fotoordner
+   antippen und den Ort für das Wetter wählen
 3. [**Handys einladen:**](docs/einrichtung/handy.md) am Rahmen einen Code anzeigen und mit Stico Frame Control scannen
 
 Zum Nachschlagen sind die Handbücher für das [Tablet](docs/handbuch.md) und für das

@@ -35,7 +35,17 @@ nach unten zu *Geräte & Sitzungen*. Trage einen Namen ein und klicke auf *Neues
   <img src="../screenshots/de/setup_password.png" width="760" alt="Nextcloud, Einstellungen, Sicherheit: Feld App-Name und Knopf Neues App-Passwort erstellen">
 </p>
 
-Die Nextcloud zeigt das Passwort nur dieses eine Mal. Lass die Seite offen, bis der Rahmen verbunden ist.
+Klicke danach auf *QR-Code für mobile Apps anzeigen*. Diesen Code liest der Rahmen gleich mit seiner Kamera, du musst
+also nichts abtippen.
+
+<p align="center">
+  <img src="../screenshots/de/setup_code.png" width="560" alt="Nextcloud, Neues App-Passwort: Benutzername, Passwort und darunter der QR-Code">
+</p>
+
+Die Nextcloud zeigt Passwort und Code nur dieses eine Mal. Lass die Seite offen, bis der Rahmen verbunden ist.
+
+In neueren Versionen gibt es auch im Kontomenü oben rechts, gleich neben dem Namen, einen QR-Code. Er geht genauso, gilt
+aber nur zwei Minuten.
 
 ## 4. Geburtstage
 

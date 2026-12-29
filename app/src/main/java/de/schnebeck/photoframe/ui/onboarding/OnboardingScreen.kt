@@ -53,7 +53,7 @@ private const val SCANNER_WEIGHT = 1.1f
 @Composable
 fun OnboardingScreen(onClose: (() -> Unit)? = null, onDemo: (() -> Unit)? = null) {
     val viewModel = viewModel<OnboardingViewModel>(
-        factory = containerFactory { OnboardingViewModel(it.account, it.connectionTester) },
+        factory = containerFactory { OnboardingViewModel(it.account, it.connectionTester, it.folderFinder) },
     )
     val state by viewModel.state.collectAsStateWithLifecycle()
     val packageManager = LocalContext.current.packageManager
@@ -64,8 +64,13 @@ fun OnboardingScreen(onClose: (() -> Unit)? = null, onDemo: (() -> Unit)? = null
     LaunchedEffect(viewModel) {
         viewModel.finished.collect { currentOnClose?.invoke() }
     }
-    BackHandler(enabled = onClose != null || (state.isManual && hasCamera)) {
-        if (state.isManual && hasCamera) viewModel.onManualChanged(false) else onClose?.invoke()
+    val folders = state.offeredFolders
+    BackHandler(enabled = onClose != null || folders != null || (state.isManual && hasCamera)) {
+        when {
+            folders != null -> viewModel.onFoldersDismissed()
+            state.isManual && hasCamera -> viewModel.onManualChanged(false)
+            else -> onClose?.invoke()
+        }
     }
 
     Box(
@@ -75,7 +80,15 @@ fun OnboardingScreen(onClose: (() -> Unit)? = null, onDemo: (() -> Unit)? = null
             .imePadding()
             .padding(ScreenPadding),
     ) {
-        if (showsForm) {
+        if (folders != null) {
+            FolderStep(
+                state = state,
+                folders = folders,
+                onFormChanged = viewModel::onFormChanged,
+                onSubmit = viewModel::onSubmitForm,
+                onBack = viewModel::onFoldersDismissed,
+            )
+        } else if (showsForm) {
             ManualSetup(
                 state = state,
                 hasCamera = hasCamera,

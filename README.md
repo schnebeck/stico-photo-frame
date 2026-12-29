@@ -166,8 +166,8 @@ own, there is an [illustrated guide](docs/setup/README.md):
 
 1. [**Prepare the Nextcloud:**](docs/setup/nextcloud.md) create an account for the frame, share the photo folders with
    it and create an app password
-2. [**Set up the frame:**](docs/setup/frame.md) type in the access data or hold it in front of the camera as a QR code,
-   then choose the place for the weather
+2. [**Set up the frame:**](docs/setup/frame.md) hold the QR code of the Nextcloud in front of the camera, tap the photo
+   folders and choose the place for the weather
 3. [**Invite phones:**](docs/setup/phone.md) show a code on the frame and scan it with Stico Frame Control
 
 The details are described in the [manual of Stico Photo Frame](docs/handbuch.md) and the

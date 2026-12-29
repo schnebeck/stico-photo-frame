@@ -12,9 +12,23 @@ Einzelheiten zum Nachschlagen.
 
 1. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort für den Rahmen anlegen. Ein
    eigener Benutzer, mit dem nur die Fotoordner geteilt sind, ist die sicherste Wahl.
-2. Die Zugangsdaten als QR-Code vor die Kamera halten oder von Hand eintippen.
+2. Den QR-Code, den die Nextcloud dazu anzeigt, vor die Kamera halten und die Fotoordner antippen. Von Hand
+   lässt sich alles auch eintippen.
 
-Der QR-Code enthält diesen JSON-Text. Nötig sind nur die ersten vier Angaben:
+Diese QR-Codes liest der Rahmen:
+
+| Code | Inhalt |
+| --- | --- |
+| App-Passwort, unter *Einstellungen → Sicherheit* der Nextcloud | Adresse, Benutzername und Passwort (`nc://login/…`). Die Fotoordner fragt der Rahmen danach ab. |
+| Anmeldung für mobile Apps, im Kontomenü der Nextcloud neben dem Namen | dasselbe mit einem Einmalpasswort (`nc://onetime-login/…`), das zwei Minuten gilt. Der Rahmen tauscht es gegen ein App-Passwort. Es steht dann in der Nextcloud unter *Geräte & Sitzungen*. |
+| Anderer Fotorahmen | Konto, Ordner, Ort und alle Einstellungen |
+| Eigener Code | der JSON-Text unten |
+
+Zur Auswahl stehen die Ordner, die im Konto ganz oben liegen. Tiefere kommen als Pfad in das Feld *Weitere
+Ordner*. Gehört der Code zu dem Konto, das der Rahmen schon benutzt, sind seine Ordner bereits angehakt, und
+Einstellungen und Teilnehmer bleiben erhalten.
+
+Für einen eigenen Code sind nur die ersten drei Angaben nötig. Ohne `folders` fragt der Rahmen nach den Ordnern:
 
 ```json
 {

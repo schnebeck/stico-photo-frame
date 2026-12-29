@@ -57,6 +57,8 @@ fun SetupStatus(state: OnboardingState) {
 @Composable
 private fun problemText(problem: SetupProblem): String = when (problem) {
     is SetupProblem.Config -> stringResource(problem.error.textId())
+    is SetupProblem.AccountUnknown -> stringResource(R.string.error_account_unknown, problem.user)
+    SetupProblem.CodeExpired -> stringResource(R.string.error_code_expired)
     is SetupProblem.Connection -> stringResource(problem.error.textId(), problem.detail.orEmpty())
 }
 

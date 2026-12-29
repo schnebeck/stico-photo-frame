@@ -67,7 +67,7 @@ fun SetupFormFields(
 }
 
 @Composable
-private fun SetupField(
+fun SetupField(
     value: String,
     label: String,
     hint: String? = null,

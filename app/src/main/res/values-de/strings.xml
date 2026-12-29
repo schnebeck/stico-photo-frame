@@ -13,7 +13,7 @@
 
     <!-- Setup -->
     <string name="setup_title">Stico Photo Frame einrichten</string>
-    <string name="setup_scan_hint">Halte den QR-Code mit den Zugangsdaten oder den Code eines anderen Fotorahmens vor die Kamera. Der Rahmen verbindet sich dann von selbst mit deiner Nextcloud.</string>
+    <string name="setup_scan_hint">Erstelle in deiner Nextcloud unter Einstellungen, Sicherheit ein App-Passwort und halte den QR-Code, den sie dazu anzeigt, vor die Kamera. Der Code eines anderen Fotorahmens geht auch.</string>
     <string name="setup_scan_again">Noch einmal scannen</string>
     <string name="setup_enter_manually">Von Hand eingeben</string>
     <string name="setup_use_scanner">QR-Code scannen</string>
@@ -29,7 +29,17 @@
     <string name="setup_demo_hint">Der Rahmen zeigt in vier Minuten, was er kann. Dafür braucht er weder die Nextcloud noch eigene Fotos.</string>
     <string name="setup_checking">Verbindung wird geprüft …</string>
 
+    <!-- Choice of folders after a login code -->
+    <string name="folders_title">Welche Fotos soll der Rahmen zeigen?</string>
+    <string name="folders_account">Angemeldet als %1$s bei %2$s</string>
+    <string name="folders_hint">Tippe jeden Ordner an, dessen Fotos du sehen möchtest. Unterordner zählen nicht mit.</string>
+    <string name="folders_empty">In diesem Konto gibt es noch keine Ordner. Teile in der Nextcloud einen Fotoordner mit ihm oder lege dort einen an. Geh dann zurück und verbinde den Rahmen noch einmal.</string>
+    <string name="folders_other">Weitere Ordner</string>
+    <string name="folders_other_hint">Für Unterordner, zum Beispiel /Fotos/Familie. Mehrere mit Komma trennen.</string>
+
     <!-- Problems -->
+    <string name="error_code_expired">Dieser Code gilt nicht mehr. Lass dir in der Nextcloud einen neuen anzeigen und scanne ihn innerhalb von zwei Minuten.</string>
+    <string name="error_account_unknown">In der Nextcloud gibt es kein Konto mit dem Namen %1$s. Melde dich dort mit dem Benutzernamen statt mit der E-Mail-Adresse an und erstelle das App-Passwort noch einmal.</string>
     <string name="error_not_a_frame_code">Dieser QR-Code enthält keine Zugangsdaten für den Fotorahmen.</string>
     <string name="error_url_invalid">Die Adresse der Nextcloud ist ungültig.</string>
     <string name="error_url_not_https">Der Rahmen verbindet sich nur verschlüsselt. Die Adresse muss mit https:// beginnen.</string>

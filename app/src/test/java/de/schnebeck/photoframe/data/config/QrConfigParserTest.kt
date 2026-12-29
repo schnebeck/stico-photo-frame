@@ -7,10 +7,12 @@ package de.schnebeck.photoframe.data.config
 
 import de.schnebeck.photoframe.domain.config.ConfigError
 import de.schnebeck.photoframe.domain.config.ConfigResult
+import de.schnebeck.photoframe.domain.model.FrameCredentials
 import de.schnebeck.photoframe.domain.model.WeatherPlace
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
@@ -91,8 +93,55 @@ class QrConfigParserTest {
         assertEquals(ConfigError.URL_NOT_HTTPS, error(code(url = "http://a.example")))
         assertEquals(ConfigError.URL_INVALID, error(code(url = "ftp://a.example")))
         assertEquals(ConfigError.FOLDER_INVALID, error(code(folder = "/x/../../other")))
-        assertEquals(ConfigError.NO_FOLDERS, error(code(folder = " ")))
         assertEquals(ConfigError.SOURCE_URL_INVALID, error(code(extra = ""","birthdayIcsUrl":"http://b.example"""")))
         assertEquals(ConfigError.SOURCE_URL_INVALID, error(code(extra = ""","quotesPath":"file:///etc/hosts"""")))
+    }
+
+    private fun login(payload: String) = QrConfigParser.parse(payload) as ConfigResult.WithoutFolders
+
+    @Test
+    fun `a code without folders keeps its other values`() {
+        val code = """{"url":"https://a.example","user":"u","appPassword":"p","folders":[" "],"weather":"Berlin"}"""
+        val config = login(code).config
+        assertEquals("u", config.credentials.user)
+        assertEquals(WeatherPlace("Berlin"), config.sources.weatherPlace)
+        assertTrue(config.sources.folders.isEmpty())
+    }
+
+    @Test
+    fun `reads the login code of an app password`() {
+        val result = login("nc://login/user:frame&password:aaaaa-bbbbb&server:https://cloud.example.com/nextcloud")
+        assertEquals(
+            FrameCredentials("https://cloud.example.com/nextcloud", "frame", "aaaaa-bbbbb"),
+            result.config.credentials,
+        )
+        assertFalse(result.isOneTime)
+        assertFalse("aaaaa" in result.toString())
+    }
+
+    @Test
+    fun `reads the login code of the account menu`() {
+        val result = login("nc://onetime-login/user:frame&password:secret&server:https://cloud.example.com")
+        assertTrue(result.isOneTime)
+        assertEquals("secret", result.config.credentials.appPassword)
+    }
+
+    @ParameterizedTest
+    @CsvSource(
+        "anna+frame@example.com, anna+frame@example.com",
+        "Anna Berg, Anna Berg",
+        "anna%40a.example, anna@a.example",
+    )
+    fun `names in a login code may hold special characters`(written: String, expected: String) {
+        val code = "nc://login/server:https://a.example&user:$written&password:p"
+        assertEquals(expected, login(code).config.credentials.user)
+    }
+
+    @Test
+    fun `incomplete login codes are refused`() {
+        assertEquals(ConfigError.URL_NOT_HTTPS, error("nc://login/user:u&password:p&server:http://a.example"))
+        assertEquals(ConfigError.URL_INVALID, error("nc://login/user:u&password:p"))
+        assertEquals(ConfigError.PASSWORD_MISSING, error("nc://login/user:u&server:https://a.example"))
+        assertEquals(ConfigError.NOT_A_FRAME_CODE, error("nc://open/user:u&password:p&server:https://a.example"))
     }
 }

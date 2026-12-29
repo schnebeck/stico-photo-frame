@@ -17,15 +17,23 @@ data class SetupForm(
     val user: String = "",
     val appPassword: String = "",
     val folders: String = "",
+    /** Folders picked from the list of the account, in addition to the typed ones. */
+    val chosenFolders: List<String> = emptyList(),
     /** Optional sources of a scanned code; the form does not show them. */
     val optionalSources: FrameSources = FrameSources(),
 ) {
+    val hasFolders: Boolean
+        get() = chosenFolders.isNotEmpty() || folders.isNotBlank()
+
+    fun toggled(folder: String): SetupForm =
+        copy(chosenFolders = if (folder in chosenFolders) chosenFolders - folder else chosenFolders + folder)
+
     fun toConfig(): ConfigResult = ConfigValidator.validate(
         RawConfig(
             url = url,
             user = user,
             appPassword = appPassword,
-            folders = folders.split(*folderSeparators),
+            folders = chosenFolders + folders.split(*folderSeparators),
             weatherPlace = optionalSources.weatherPlace?.name,
             birthdayIcsUrl = optionalSources.birthdayIcsUrl,
             quotesSource = optionalSources.quotesSource,
@@ -35,11 +43,13 @@ data class SetupForm(
     companion object {
         private val folderSeparators = charArrayOf(',', ';', '\n')
 
-        fun from(config: FrameConfig) = SetupForm(
+        /** Folders of [config] that the account has [offered] appear as chosen ones, all others as text. */
+        fun from(config: FrameConfig, offered: List<String> = emptyList()) = SetupForm(
             url = config.credentials.serverUrl,
             user = config.credentials.user,
             appPassword = config.credentials.appPassword,
-            folders = config.sources.folders.joinToString(", "),
+            folders = config.sources.folders.filterNot { it in offered }.joinToString(", "),
+            chosenFolders = config.sources.folders.filter { it in offered },
             optionalSources = config.sources,
         )
     }

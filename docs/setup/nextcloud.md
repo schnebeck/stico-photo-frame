@@ -35,7 +35,16 @@ sessions*. Enter a name and click *Create new app password*.
   <img src="../screenshots/en/setup_password.png" width="760" alt="Nextcloud, Settings, Security: field App name and button Create new app password">
 </p>
 
-The Nextcloud shows the password only once. Leave the page open until the frame is connected.
+Then click *Show QR code for mobile apps*. The frame reads this code with its camera, so there is nothing to type.
+
+<p align="center">
+  <img src="../screenshots/en/setup_code.png" width="560" alt="Nextcloud, New app password: login, password and the QR code below">
+</p>
+
+The Nextcloud shows password and code only once. Leave the page open until the frame is connected.
+
+Newer versions also have a QR code in the account menu at the top right, next to the name. It works just as well, but
+only for two minutes.
 
 ## 4. Birthdays
 

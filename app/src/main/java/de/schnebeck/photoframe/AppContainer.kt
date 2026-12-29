@@ -55,6 +55,8 @@ import de.schnebeck.photoframe.data.sync.PhotoSyncer
 import de.schnebeck.photoframe.data.sync.SyncCoordinator
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.data.webdav.ConnectionTester
+import de.schnebeck.photoframe.data.webdav.FolderFinder
+import de.schnebeck.photoframe.data.webdav.OneTimeLogin
 import de.schnebeck.photoframe.data.webdav.PropfindParser
 import de.schnebeck.photoframe.data.webdav.WebDavClient
 import de.schnebeck.photoframe.system.DeviceLocation
@@ -131,6 +133,7 @@ class AppContainer(context: Context) {
         )
     }
     val connectionTester by lazy { ConnectionTester(webDav) }
+    val folderFinder by lazy { FolderFinder(webDav, OneTimeLogin(http)) }
     val account by lazy {
         AccountRepository(credentials, settings, database, scheduler, info, photoFiles, marks, access, notes, texts)
     }

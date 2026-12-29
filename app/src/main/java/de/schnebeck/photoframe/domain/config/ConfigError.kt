@@ -22,5 +22,11 @@ enum class ConfigError {
 sealed interface ConfigResult {
     data class Valid(val config: FrameConfig) : ConfigResult
 
+    /**
+     * Access data without a photo folder; the folders in [config] are empty. With [isOneTime] the
+     * password only serves to get a lasting one.
+     */
+    data class WithoutFolders(val config: FrameConfig, val isOneTime: Boolean = false) : ConfigResult
+
     data class Invalid(val error: ConfigError) : ConfigResult
 }

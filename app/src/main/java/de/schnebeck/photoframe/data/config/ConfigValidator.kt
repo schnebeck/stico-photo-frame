@@ -46,7 +46,7 @@ object ConfigValidator {
             raw.appPassword.isBlank() -> ConfigError.PASSWORD_MISSING
             else -> sourcesError(sources)
         }
-        if (error != null || url == null) {
+        if (url == null || (error != null && error != ConfigError.NO_FOLDERS)) {
             return ConfigResult.Invalid(error ?: ConfigError.URL_INVALID)
         }
         val credentials = FrameCredentials(
@@ -54,7 +54,8 @@ object ConfigValidator {
             user = raw.user.trim(),
             appPassword = raw.appPassword.trim(),
         )
-        return ConfigResult.Valid(FrameConfig(credentials, sources))
+        val config = FrameConfig(credentials, sources)
+        return if (error == null) ConfigResult.Valid(config) else ConfigResult.WithoutFolders(config)
     }
 
     /** Checks normalised sources; null means that all of them are usable. */

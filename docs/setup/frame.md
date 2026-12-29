@@ -12,21 +12,32 @@ apps from this source may be installed.
 
 ## 2. Connect it to the Nextcloud
 
-When it starts for the first time, the frame asks for the access data.
+When it starts for the first time, the frame waits for a QR code.
 
 <p align="center">
   <img src="../screenshots/en/setup_first.png" width="760" alt="First start: the camera on the left, Enter by hand and Watch the demo on the right">
 </p>
 
-**By hand:** Tap *Enter by hand* and type in what you have created in the Nextcloud. Separate several folders with
-commas.
+**With the code of the Nextcloud:** Hold the QR code that the Nextcloud shows [with the app
+password](nextcloud.md#3-create-an-app-password) in front of the camera. The frame signs in and lists the folders of the
+account. Tap all those whose photos you want to see, then *Connect*.
+
+<p align="center">
+  <img src="../screenshots/en/setup_folders.png" width="760" alt="Which photos should the frame show? The folders Family and Holidays are ticked">
+</p>
+
+Subfolders are not included. If your photos are in one, enter it under *Other folders*, for example `/Photos/Family`.
+
+**By hand:** Tap *Enter by hand* and type in what you have created in the Nextcloud. On a tablet without a camera, the
+form is there from the start. Separate several folders with commas. If you leave the field empty, you can tap them
+afterwards.
 
 <p align="center">
   <img src="../screenshots/en/setup_form.png" width="760" alt="Form with address, user name, app password and photo folders">
 </p>
 
-**With a QR code:** This saves typing on the tablet and is handy if you set up several frames. On your computer, write
-the access data to a file `frame.json`:
+**With a code of your own:** This is handy if several frames are to show the same folders. On your computer, write the
+access data to a file `frame.json`:
 
 ```json
 {
@@ -52,6 +63,9 @@ your own quotes, one per line.
 code with all its settings.
 
 The slideshow starts as soon as the first photos have arrived.
+
+If the frame needs a new app password one day, tap *Settings → Nextcloud → Set up again* and scan its code. The folders
+of the frame are ticked already, and all settings stay.
 
 ## 3. Enter your place
 
@@ -86,6 +100,8 @@ All of this can be changed from the phone later on.
 | The frame says | What is behind it |
 | --- | --- |
 | The Nextcloud refuses the user name or the app password. | The app password belongs to another account, or a character is missing. If in doubt, create another one. |
+| There is no account called … in the Nextcloud. | You logged in to the browser with the e-mail address, and the code contains it. Log in with the user name and create a new app password. |
+| This code is no longer valid. | The code in the account menu works for two minutes and only once. Show a new one. |
 | The folder … does not exist in the Nextcloud. | The path has to be the one the account of the frame sees. Log in with that account in the browser and have a look. |
 | The Nextcloud cannot be reached. | There is a typing error in the address, or the tablet is not connected to the Wi-Fi. |
 | The certificate of the Nextcloud is not trusted. | Date and time of the tablet are wrong, or the Nextcloud has a certificate of its own. In that case, install it in Android first. |

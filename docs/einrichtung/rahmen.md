@@ -12,21 +12,33 @@ Android, ob es Apps aus dieser Quelle zulassen soll.
 
 ## 2. Mit der Nextcloud verbinden
 
-Beim ersten Start fragt der Rahmen nach den Zugangsdaten.
+Beim ersten Start wartet der Rahmen auf einen QR-Code.
 
 <p align="center">
   <img src="../screenshots/de/setup_first.png" width="760" alt="Erster Start: links das Bild der Kamera, rechts Von Hand eingeben und Vorführung ansehen">
 </p>
 
-**Von Hand:** Tippe auf *Von Hand eingeben* und trage ein, was du in der Nextcloud angelegt hast. Mehrere Ordner trennst
-du mit Kommas.
+**Mit dem Code der Nextcloud:** Halte den QR-Code, den die Nextcloud
+[zum App-Passwort](nextcloud.md#3-ein-app-passwort-anlegen) anzeigt, vor die Kamera. Der Rahmen meldet sich an und zeigt
+die Ordner des Kontos. Tippe alle an, deren Fotos du sehen möchtest, und dann auf *Verbinden*.
+
+<p align="center">
+  <img src="../screenshots/de/setup_folders.png" width="760" alt="Welche Fotos soll der Rahmen zeigen? Die Ordner Familie und Urlaub sind angehakt">
+</p>
+
+Unterordner zählen nicht mit. Liegen deine Fotos in einem, trage ihn unter *Weitere Ordner* ein, zum Beispiel
+`/Fotos/Familie`.
+
+**Von Hand:** Tippe auf *Von Hand eingeben* und trage ein, was du in der Nextcloud angelegt hast. Hat das Tablet keine
+Kamera, steht das Formular gleich da. Mehrere Ordner trennst du mit Kommas. Lässt du das Feld leer, kannst du sie danach
+antippen.
 
 <p align="center">
   <img src="../screenshots/de/setup_form.png" width="760" alt="Formular mit Adresse, Benutzername, App-Passwort und Fotoordnern">
 </p>
 
-**Mit einem QR-Code:** Das lohnt sich, wenn dir das Tippen auf dem Tablet zu mühsam ist oder du mehrere Rahmen
-einrichtest. Schreibe die Angaben auf deinem Rechner in eine Datei `rahmen.json`:
+**Mit einem eigenen Code:** Das lohnt sich, wenn mehrere Rahmen dieselben Ordner zeigen sollen. Schreibe die Angaben auf
+deinem Rechner in eine Datei `rahmen.json`:
 
 ```json
 {
@@ -51,6 +63,9 @@ alles hineinschreiben lässt, steht im [Handbuch](../handbuch.md#was-die-angaben
 übertragen* einen Code mit allen Einstellungen.
 
 Sobald die ersten Fotos geladen sind, läuft die Diashow.
+
+Braucht der Rahmen später ein neues App-Passwort, tippe auf *Einstellungen → Nextcloud → Neu einrichten* und scanne den
+Code dazu. Seine Ordner sind dann schon angehakt, und alle Einstellungen bleiben.
 
 ## 3. Den Ort eintragen
 
@@ -86,6 +101,8 @@ Alles davon lässt sich später auch vom Handy aus ändern.
 | Der Rahmen meldet | Woran es liegt |
 | --- | --- |
 | Die Nextcloud lehnt Benutzername oder App-Passwort ab. | Das App-Passwort gehört zu einem anderen Konto, oder es fehlt ein Zeichen. Im Zweifel ein neues anlegen. |
+| In der Nextcloud gibt es kein Konto mit dem Namen … | Du hast dich im Browser mit der E-Mail-Adresse angemeldet, und die steht nun im Code. Melde dich mit dem Benutzernamen an und lege ein neues App-Passwort an. |
+| Dieser Code gilt nicht mehr. | Der Code aus dem Kontomenü gilt zwei Minuten und nur einmal. Lass dir einen neuen anzeigen. |
 | Der Ordner … ist in der Nextcloud nicht vorhanden. | Der Pfad gilt so, wie das Konto des Rahmens ihn sieht. Melde dich im Browser mit diesem Konto an und sieh nach. |
 | Die Nextcloud ist nicht erreichbar. | Adresse vertippt, oder das Tablet ist nicht im WLAN. |
 | Das Zertifikat der Nextcloud wird nicht anerkannt. | Datum und Uhrzeit des Tablets stimmen nicht, oder die Nextcloud hat ein eigenes Zertifikat. Das musst du zuerst in Android installieren. |

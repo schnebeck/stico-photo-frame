@@ -14,6 +14,7 @@ import de.schnebeck.photoframe.data.settings.PhotoMarkStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.domain.model.FrameConfig
+import de.schnebeck.photoframe.domain.model.FrameCredentials
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.FrameSources
 import de.schnebeck.photoframe.system.TextLanguage
@@ -34,9 +35,7 @@ class AccountRepository(
     /** Stores a tested configuration. Photos of another account are removed first. */
     suspend fun activate(config: FrameConfig) {
         val previous = credentials.current()
-        val isSameAccount = previous?.serverUrl == config.credentials.serverUrl &&
-            previous.user == config.credentials.user
-        if (!isSameAccount) {
+        if (!config.credentials.isAccountOf(previous)) {
             forgetClients()
             clearPhotos()
         }
@@ -51,6 +50,17 @@ class AccountRepository(
         scheduler.syncNow()
         scheduler.refreshInfoNow()
     }
+
+    /** What the frame already shows from the account of [login], without the place, which [activate] keeps. */
+    suspend fun knownSources(login: FrameCredentials): FrameSources? =
+        if (login.isAccountOf(credentials.current())) {
+            settings.currentSources().copy(weatherPlace = null)
+        } else {
+            null
+        }
+
+    private fun FrameCredentials.isAccountOf(other: FrameCredentials?): Boolean =
+        serverUrl == other?.serverUrl && user == other.user
 
     /** All headlines are in German. */
     private fun FrameSettings.suitedTo(isGerman: Boolean): FrameSettings =
