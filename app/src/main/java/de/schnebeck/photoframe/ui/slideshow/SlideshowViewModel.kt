@@ -5,7 +5,6 @@
 
 package de.schnebeck.photoframe.ui.slideshow
 
-import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.schnebeck.photoframe.data.db.PhotoRepository
@@ -62,7 +61,8 @@ class SlideshowViewModel(
     private val queue = PhotoQueue()
     private val mutableShown = MutableStateFlow<LoadedSlide?>(null)
     private val mutablePlaying = MutableStateFlow(true)
-    private val mutableTimer = MutableStateFlow<SlideTimer?>(null)
+    private val sound = VideoSound()
+    private val clock = SlideClock(sound)
     private val isAwake = MutableStateFlow(true)
 
     val settings: StateFlow<FrameSettings?> = settingsRepository.settings
@@ -90,7 +90,10 @@ class SlideshowViewModel(
     val isPlaying: StateFlow<Boolean> = mutablePlaying.asStateFlow()
 
     /** Null while the slideshow stands still. */
-    val timer: StateFlow<SlideTimer?> = mutableTimer.asStateFlow()
+    val timer: StateFlow<SlideTimer?> = clock.timer
+
+    /** Slide whose video can be heard. */
+    val loudSlide: StateFlow<String?> = sound.slide
 
     val pages = PageDirector(viewModelScope, info.info, { settings.value?.interludes }) { picture ->
         viewport.value?.let { loader.loadDayPicture(picture, it) }
@@ -104,8 +107,8 @@ class SlideshowViewModel(
             .filter { it.isComplete }
             .stateIn(viewModelScope, SharingStarted.Eagerly, PhotoRow())
 
-    /** Time of one slide together with its transition. */
-    private val slideTime = settings.filterNotNull()
+    /** Time of one photo together with its transition. */
+    private val photoTime = settings.filterNotNull()
         .map { it.slideshow.displaySeconds.seconds + it.slideshow.transitionMillis.milliseconds }
         .distinctUntilChanged()
 
@@ -114,7 +117,7 @@ class SlideshowViewModel(
         viewModelScope,
         noteRepository,
         pages,
-        combine(queue.wished, slideTime) { wish, time -> if (wish == null) Duration.ZERO else time },
+        combine(queue.wished, photoTime) { wish, time -> if (wish == null) Duration.ZERO else time },
     )
 
     init {
@@ -129,7 +132,9 @@ class SlideshowViewModel(
             }.distinctUntilChanged().collect(queue::onInput)
         }
         viewModelScope.launch { loadCurrentSlides() }
-        viewModelScope.launch { advanceInTime() }
+        viewModelScope.launch { runClock() }
+        val isUncovered = pages.page.map { it == null }
+        sound.follow(viewModelScope, shown.map { it?.slide?.id }, listOf(isAwake, isUncovered))
         viewModelScope.launch {
             pages.page.collect { if (!it.isCovering()) queue.onUncovered() }
         }
@@ -157,6 +162,18 @@ class SlideshowViewModel(
     }
 
     fun onTogglePlaying() = mutablePlaying.update { !it }
+
+    /** Only the video on display can be heard. It then begins again, in its full size and length. */
+    fun onSoundSwitched(slideId: String, isOn: Boolean) {
+        if (!isOn) {
+            sound.stop()
+        } else if (slideId == shown.value?.slide?.id) {
+            pages.close()
+            sound.start(slideId)
+        }
+    }
+
+    fun onVideoEnded(slideId: String) = sound.onEnded(slideId)
 
     /** In standby nothing is decoded and no slide changes. */
     fun onAwakeChanged(value: Boolean) {
@@ -203,24 +220,23 @@ class SlideshowViewModel(
         queue.upcoming?.let { loader.preload(it, view) }
     }
 
-    private suspend fun advanceInTime() {
-        val shownId = shown.map { it?.slide?.id }.distinctUntilChanged()
-        val isRunning = combine(isPlaying, isAwake, pages.page) { playing, awake, page ->
-            playing && awake && page == null
+    private suspend fun runClock() = clock.run(
+        slide = shown.map { it?.slide },
+        slideshow = settings.filterNotNull().map { it.slideshow },
+        pace = combine(isPlaying, isAwake, pages.page) { playing, awake, page ->
+            SlideshowPace(playing, isInSight = awake && page == null)
+        },
+        onHeard = queue::next,
+        onTimeOver = ::onTimeOver,
+    )
+
+    private suspend fun onTimeOver(): Boolean {
+        if (pages.openDue()) {
+            leafing.prepareBelowPage()
+            return false
         }
-        val moments = combine(shownId, slideTime, isRunning.distinctUntilChanged(), ::Triple)
-        moments.collectLatest { (id, duration, running) ->
-            mutableTimer.value = null
-            while (id != null && running) {
-                mutableTimer.value = SlideTimer(SystemClock.uptimeMillis(), duration)
-                delay(duration)
-                if (pages.openDue()) {
-                    leafing.prepareBelowPage()
-                    return@collectLatest
-                }
-                queue.next()
-            }
-        }
+        queue.next()
+        return true
     }
 
     private companion object {

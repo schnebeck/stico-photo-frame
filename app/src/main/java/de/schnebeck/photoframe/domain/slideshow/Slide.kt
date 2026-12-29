@@ -6,11 +6,16 @@
 package de.schnebeck.photoframe.domain.slideshow
 
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.model.VideoClip
 
 /** What is on the display at one time: a single photo or a pair of portraits. */
 data class Slide(val photos: List<Photo>) {
     val id: String
         get() = photos.joinToString("|") { it.file.name }
+
+    /** Null for photos. */
+    val video: VideoClip?
+        get() = photos.first().video
 }
 
 /** Where a slide stands in its round of [count] slides; [number] counts from 1. */

@@ -16,6 +16,7 @@ import de.schnebeck.photoframe.data.image.DisplaySize
 import de.schnebeck.photoframe.data.image.ImageLoaders
 import de.schnebeck.photoframe.data.image.ImageProcessor
 import de.schnebeck.photoframe.data.image.PhotoFiles
+import de.schnebeck.photoframe.data.image.VideoReader
 import de.schnebeck.photoframe.data.info.BirthdaySource
 import de.schnebeck.photoframe.data.info.FeedParser
 import de.schnebeck.photoframe.data.info.HolidaySource
@@ -88,6 +89,7 @@ class AppContainer(context: Context) {
             files = photoFiles,
             processor = ImageProcessor { DisplaySize.longEdge(appContext) },
             captionParser = XmpCaptionParser { Xml.newPullParser() },
+            videos = VideoReader(),
         )
     }
     private val syncer by lazy {

@@ -11,6 +11,7 @@ import de.schnebeck.photoframe.domain.info.Quote
 import de.schnebeck.photoframe.domain.model.BackgroundStyle
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.model.VideoClip
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsPlanner
 import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.domain.slideshow.Slide
@@ -97,8 +98,9 @@ class DemoPlayer(
     suspend fun run() {
         try {
             val photos = album.paint()
+            val clip = album.clip()
             coroutineScope {
-                launch { load(photos) }
+                launch { load(photos, clip) }
                 launch { advance(photos) }
             }
         } finally {
@@ -106,11 +108,11 @@ class DemoPlayer(
         }
     }
 
-    private suspend fun load(photos: Map<DemoPicture, Photo>) =
+    private suspend fun load(photos: Map<DemoPicture, Photo>, clip: VideoClip) =
         combine(viewport.filterNotNull(), index, ::Pair).collectLatest { (view, wanted) ->
             val tour = demoTour(occasion, base, view.isLandscape)
             val position = wanted.coerceAtMost(tour.size - 1)
-            val loaded = load(tour, position, photos, view)
+            val loaded = load(tour, position, photos, clip, view)
             if (loaded == null) {
                 delay(UNREADABLE_PAUSE)
                 index.value = tour.next(position)
@@ -123,11 +125,17 @@ class DemoPlayer(
         tour: DemoTour,
         position: Int,
         photos: Map<DemoPicture, Photo>,
+        clip: VideoClip,
         view: Viewport,
     ): DemoMoment? {
         val beat = tour.beat(position)
         val isFavorite = (beat.cover as? DemoCover.Photos)?.isFavorite == true
-        val slide = Slide(beat.pictures.map { photos.getValue(it).copy(isFavorite = isFavorite) })
+        val slide = Slide(
+            beat.pictures.map { picture ->
+                val photo = photos.getValue(picture).copy(isFavorite = isFavorite)
+                if (beat.isVideo) photo.copy(id = clip.file.path, video = clip) else photo
+            },
+        )
         val motion = moment.value?.slide?.takeIf { it.slide.id == slide.id }?.motion ?: kenBurns.next()
         val hasBackdrop = beat.settings.appearance.background == BackgroundStyle.ADAPTIVE_BLUR
         val loaded = loader.load(slide, view, motion, hasBackdrop) ?: return null

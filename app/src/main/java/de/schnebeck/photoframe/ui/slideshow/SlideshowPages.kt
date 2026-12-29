@@ -167,6 +167,10 @@ private class FrameConnection(
 
     override fun hide(photo: Photo) = viewModel.onHide(photo)
 
+    override fun playWithSound() {
+        viewModel.shown.value?.slide?.let { viewModel.onSoundSwitched(it.id, isOn = true) }
+    }
+
     /** Closes the page, so that the photos of the folder are visible at once. */
     override fun selectFolder(folder: String?) {
         viewModel.onFolderSelected(folder)

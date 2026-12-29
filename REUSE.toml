@@ -5,7 +5,7 @@
 version = 1
 
 [[annotations]]
-path = ["**.md", "docs/screenshots/**.png"]
+path = ["**.md", "docs/screenshots/**.png", "docs/screenshots/**.gif", "app/src/main/res/raw/*.mp4"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "(C) 2026 Thorsten Schnebeck <thorsten.schnebeck@gmx.net>"
 SPDX-License-Identifier = "GPL-3.0-or-later"

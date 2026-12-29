@@ -11,6 +11,8 @@ import androidx.room.Database
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
@@ -22,7 +24,11 @@ interface PhotoDao {
     @Query("SELECT * FROM photos WHERE folder = :folder")
     suspend fun inFolder(folder: String): List<PhotoEntity>
 
-    @Query("SELECT file_name FROM photos WHERE file_name IS NOT NULL")
+    /** Pictures and videos. */
+    @Query(
+        "SELECT file_name FROM photos WHERE file_name IS NOT NULL " +
+            "UNION SELECT video_name FROM photos WHERE video_name IS NOT NULL",
+    )
     suspend fun fileNames(): List<String>
 
     @Upsert
@@ -53,7 +59,7 @@ interface FolderDao {
     suspend fun deleteAll()
 }
 
-@Database(entities = [PhotoEntity::class, FolderEntity::class], version = 1, exportSchema = false)
+@Database(entities = [PhotoEntity::class, FolderEntity::class], version = 2, exportSchema = false)
 abstract class PhotoDatabase : RoomDatabase() {
     abstract fun photos(): PhotoDao
 
@@ -62,9 +68,19 @@ abstract class PhotoDatabase : RoomDatabase() {
     companion object {
         private const val FILE_NAME = "photos.db"
 
+        /** Adds the videos and leaves the photos as they are, so that nothing has to be loaded again. */
+        private val withVideos = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE photos ADD COLUMN video_name TEXT")
+                db.execSQL("ALTER TABLE photos ADD COLUMN video_millis INTEGER")
+                db.execSQL("ALTER TABLE photos ADD COLUMN has_sound INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         /** The database mirrors the server; an unknown schema is rebuilt by the next sync. */
         fun open(context: Context): PhotoDatabase =
             Room.databaseBuilder(context, PhotoDatabase::class.java, FILE_NAME)
+                .addMigrations(withVideos)
                 .fallbackToDestructiveMigration(dropAllTables = true)
                 .build()
     }

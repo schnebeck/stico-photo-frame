@@ -24,6 +24,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import de.schnebeck.photoframe.domain.model.AppearanceSettings
@@ -31,6 +32,7 @@ import de.schnebeck.photoframe.domain.model.SlideshowSettings
 import de.schnebeck.photoframe.domain.model.TransitionStyle
 import de.schnebeck.photoframe.ui.calendar.CalendarPages
 import de.schnebeck.photoframe.ui.controls.PhotoLift
+import de.schnebeck.photoframe.ui.video.rememberPlayback
 
 /** Part of the width a slide moves during the subtle slide transition. */
 private const val SLIDE_DISTANCE_DIVISOR = 10
@@ -45,7 +47,7 @@ private const val LEAF_MILLIS = 250
  * Shows the current slide and changes to the next one with the chosen transition. With [pages], the
  * photo lies on the page of a calendar. Whoever leafs through the photos does not have to wait for a
  * slow transition: the slide moves the way of the hand, or, if the controls are [isTurning] the photos
- * themselves, changes out of sight.
+ * themselves, changes out of sight. The symbol for the sound of a video stands in the [soundCorner].
  */
 @Composable
 fun SlideStage(
@@ -56,6 +58,7 @@ fun SlideStage(
     isMoving: Boolean,
     lift: PhotoLift,
     isTurning: Boolean,
+    soundCorner: Alignment,
 ) {
     val border = borderColor(appearance)
     val ground = if (slideshow.transition == TransitionStyle.DIP_TO_BLACK) Color.Black else border
@@ -76,7 +79,8 @@ fun SlideStage(
     ) { slide ->
         val layout = remember(slide, pages) { pages?.layoutFor(slide) }
         val shift = remember(slide, pages, lift) { lift.shiftOf(slide, pages) }
-        SlideView(slide, slideshow, appearance, border, layout, isMoving, lift, shift, hasPhotos = !isTurning)
+        val video = VideoStage(rememberPlayback(slide.slide.id, isMoving), soundCorner)
+        SlideView(slide, slideshow, appearance, border, layout, isMoving, lift, shift, video, hasPhotos = !isTurning)
     }
 }
 

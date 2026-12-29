@@ -11,7 +11,9 @@ import de.schnebeck.photoframe.data.settings.PhotoMarks
 import de.schnebeck.photoframe.domain.image.ImageStats
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.PhotoOrientation
+import de.schnebeck.photoframe.domain.model.VideoClip
 import java.time.LocalDateTime
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -45,7 +47,14 @@ class PhotoRepository(private val dao: PhotoDao, private val files: PhotoFiles, 
             stats = statsOf(entity),
             isFavorite = entity.remotePath in marks.favorites,
             isHidden = entity.remotePath in marks.hidden,
+            video = videoOf(entity),
         )
+    }
+
+    private fun videoOf(entity: PhotoEntity): VideoClip? {
+        val name = entity.videoName ?: return null
+        val millis = entity.videoMillis ?: return null
+        return VideoClip(files.file(name), millis.milliseconds, entity.hasSound)
     }
 
     private fun statsOf(entity: PhotoEntity): ImageStats? {

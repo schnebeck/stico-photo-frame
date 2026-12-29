@@ -35,6 +35,8 @@ import de.schnebeck.photoframe.ui.controls.rememberPhotoTurn
 import de.schnebeck.photoframe.ui.pages.FramePage
 import de.schnebeck.photoframe.ui.pages.OpenPage
 import de.schnebeck.photoframe.ui.pages.rememberPageView
+import de.schnebeck.photoframe.ui.video.LocalSoundSwitch
+import de.schnebeck.photoframe.ui.video.SoundSwitch
 import java.time.LocalDate
 
 /**
@@ -96,7 +98,8 @@ fun SlideshowScreen(isAwake: Boolean, onOpenSettings: () -> Unit) {
                     val semantics = if (open == null) Modifier else Modifier.clearAndSetSemantics { }
                     val turned = semantics.swipes { viewModel.leafing.onSwipe(it, hasControls = false) }
                     val isTurning = turn != null
-                    Photo(viewModel, row.slide, current, isCovered = open != null, { lift.value }, isTurning, turned)
+                    val isInSight = isAwake && open == null
+                    Photo(viewModel, row.slide, current, isInSight, { lift.value }, isTurning, turned)
                     SlideshowPages(view, lift, row, turn, viewModel, current, isAwake, onOpenSettings)
                 }
             }
@@ -117,7 +120,7 @@ private fun Photo(
     viewModel: SlideshowViewModel,
     slide: LoadedSlide?,
     settings: FrameSettings,
-    isCovered: Boolean,
+    isInSight: Boolean,
     lift: () -> Float,
     isTurning: Boolean,
     modifier: Modifier,
@@ -127,8 +130,13 @@ private fun Photo(
     val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
     val timer by viewModel.timer.collectAsStateWithLifecycle()
-    val isMoving = isPlaying && !isCovered
-    FrameView(slide, place, settings, timer, isMoving, modifier, lift, isTurning) { area ->
-        EmptyFrame(syncStatus, activeFolder, area)
+    val loudSlide by viewModel.loudSlide.collectAsStateWithLifecycle()
+    val sound = remember(viewModel, loudSlide) {
+        SoundSwitch(loudSlide, viewModel::onSoundSwitched, viewModel::onVideoEnded)
+    }
+    CompositionLocalProvider(LocalSoundSwitch provides sound) {
+        FrameView(slide, place, settings, timer, isPlaying && isInSight, modifier, lift, isTurning) { area ->
+            EmptyFrame(syncStatus, activeFolder, area)
+        }
     }
 }

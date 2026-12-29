@@ -15,6 +15,7 @@ import de.schnebeck.photoframe.domain.model.OverlayPosition
 import de.schnebeck.photoframe.domain.model.PhotoDateMode
 import de.schnebeck.photoframe.domain.model.SlideshowSettings
 import de.schnebeck.photoframe.domain.model.TransitionStyle
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.ui.pages.AgendaTab
 import de.schnebeck.photoframe.ui.pages.WeatherTab
 import de.schnebeck.photoframe.ui.settings.rows.BorderColors
@@ -93,6 +94,15 @@ class DemoTourTest {
         assertTrue(beats.any { it.pictures.size == 2 })
         val portrait = demoTour(DemoOccasion.SETTINGS, base, isLandscape = false)
         assertTrue(List(portrait.size, portrait::beat).all { it.pictures.size == 1 })
+    }
+
+    @Test
+    fun `a video runs long enough to be noticed`() {
+        assertEquals(listOf(DemoBeat.LONG), beats.filter { it.isVideo }.map { it.seconds })
+        assertTrue(beats.filter { it.isVideo }.all { it.isRunning && it.isChosen })
+        val without = FrameSettings(slideshow = SlideshowSettings(videos = VideoMode.OFF))
+        val tour = demoTour(DemoOccasion.SETTINGS, without, isLandscape = true)
+        assertTrue(List(tour.size, tour::beat).none { it.isVideo && it.isChosen })
     }
 
     @Test

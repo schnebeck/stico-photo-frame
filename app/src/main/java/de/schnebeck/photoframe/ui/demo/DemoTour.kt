@@ -75,6 +75,8 @@ class DemoBeat(
     /** Whether the slideshow runs during this beat. */
     val isRunning: Boolean = cover == null,
     val seconds: Double = NORMAL,
+    /** Whether the picture moves, as the first one of a video. */
+    val isVideo: Boolean = false,
 ) {
     companion object {
         const val FLASH = 1.0

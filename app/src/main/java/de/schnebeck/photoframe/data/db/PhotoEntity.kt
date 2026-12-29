@@ -10,7 +10,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** One remote image. [fileName] is null for a file that cannot be decoded as an image. */
+/** One remote photo or video. [fileName] is null for a file the device cannot show. */
 @Entity(tableName = "photos", indices = [Index("folder")])
 data class PhotoEntity(
     @PrimaryKey
@@ -35,6 +35,13 @@ data class PhotoEntity(
     @ColumnInfo(name = "luma_high")
     val lumaHigh: Float?,
     val saturation: Float?,
+    /** File of a video beside its first picture; null for a photo. */
+    @ColumnInfo(name = "video_name")
+    val videoName: String? = null,
+    @ColumnInfo(name = "video_millis")
+    val videoMillis: Long? = null,
+    @ColumnInfo(name = "has_sound", defaultValue = "0")
+    val hasSound: Boolean = false,
 )
 
 /** State of a remote folder at the end of its last complete sync. */

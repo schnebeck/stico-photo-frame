@@ -49,6 +49,8 @@
     <string name="action_next">Next photo</string>
     <string name="action_pause">Stop</string>
     <string name="action_play">Continue</string>
+    <string name="action_pause_short">Stop</string>
+    <string name="action_play_short">Play</string>
     <string name="folder_all">All folders</string>
     <string name="folder_root">Main folder</string>
     <string name="empty_title">No photos yet</string>
@@ -260,6 +262,12 @@
     <string name="photo_hide_question">Never show this photo again? It stays in the Nextcloud.</string>
     <string name="photo_hide_yes">Yes, do not show it</string>
     <string name="photo_hide_no">No, keep it</string>
+    <string name="video_favorite">Favourite video</string>
+    <string name="favorite_short">Favourite</string>
+    <string name="video_hide_question">Never show this video again? It stays in the Nextcloud.</string>
+    <string name="video_sound">With sound</string>
+    <string name="video_sound_on">Play with sound</string>
+    <string name="video_sound_off">Turn the sound off</string>
     <string name="folder_favorites">Favourite photos</string>
 
     <!-- Weather page -->

@@ -115,6 +115,9 @@ interface FrameActions {
 
     fun hide(photo: Photo)
 
+    /** Plays the video on display again, this time with its sound. */
+    fun playWithSound()
+
     fun selectFolder(folder: String?)
 
     fun openSettings()

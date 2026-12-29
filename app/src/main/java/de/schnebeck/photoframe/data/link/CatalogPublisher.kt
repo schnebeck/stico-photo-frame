@@ -84,6 +84,7 @@ class CatalogPublisher(private val files: PhotoFiles) {
             takenAt = photo.takenAt?.toString(),
             isFavorite = photo.isFavorite,
             sender = senders[photo.folder],
+            isVideo = photo.video != null,
         )
     }
 }

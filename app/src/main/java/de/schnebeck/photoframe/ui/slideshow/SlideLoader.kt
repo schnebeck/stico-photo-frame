@@ -72,7 +72,9 @@ class SlideLoader(private val context: Context, private val imageLoader: ImageLo
     ): LoadedSlide? {
         val pictures = slide.photos.map { photo ->
             val image = decode(photo.file, viewport.partFor(slide)) ?: return null
-            LoadedPicture(photo, image.asImageBitmap(), photo.stats?.let(EnhancementMatrix::of))
+            // The correction does not reach a moving picture, and a jump of the colours would be worse than none
+            val stats = photo.stats.takeIf { photo.video == null }
+            LoadedPicture(photo, image.asImageBitmap(), stats?.let(EnhancementMatrix::of))
         }
         val backdrop = if (withBackdrop) createBackdrop(slide.photos.first().file) else null
         return LoadedSlide(slide, pictures, motion, backdrop)

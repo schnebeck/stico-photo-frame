@@ -5,6 +5,7 @@
 
 package de.schnebeck.photoframe.ui.demo
 
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.core.R as CoreR
 import de.schnebeck.photoframe.domain.model.FrameLayout
@@ -28,6 +29,7 @@ class DemoSlides(private val base: FrameSettings, private val isLandscape: Boole
         transitions(),
         transitionTimes(),
         displayTime(),
+        videos(),
         zoom(),
         pairs().takeIf { isLandscape },
         order(),
@@ -74,8 +76,27 @@ class DemoSlides(private val base: FrameSettings, private val isLandscape: Boole
             DemoText(CoreR.string.duration_seconds, seconds)
         }
         val note = DemoText(R.string.demo_display_time_hint)
-        val beat = DemoBeat(value, note, base, listOf(DemoPicture.MEADOW), isChosen = true, seconds = DemoBeat.LONG)
+        val beat = DemoBeat(value, note, base, listOf(DemoPicture.MEADOW), isChosen = true)
         return DemoStep(CoreR.string.slideshow_display_time, beat)
+    }
+
+    /** Silent like on the frame, with the symbol that would turn on the sound. */
+    private fun videos(): DemoStep {
+        val value = if (current.videos == VideoMode.WHOLE) {
+            DemoText(CoreR.string.videos_whole)
+        } else {
+            DemoText(CoreR.string.videos_beginning, SlideshowSettings.VIDEO_BEGINNING_SECONDS)
+        }
+        val beat = DemoBeat(
+            value = value,
+            note = DemoText(CoreR.string.slideshow_videos_hint),
+            settings = base,
+            pictures = listOf(DemoPicture.SEA),
+            isChosen = current.videos != VideoMode.OFF,
+            seconds = DemoBeat.LONG,
+            isVideo = true,
+        )
+        return DemoStep(CoreR.string.slideshow_videos, beat)
     }
 
     private fun zoom() = DemoStep(
@@ -87,7 +108,7 @@ class DemoSlides(private val base: FrameSettings, private val isLandscape: Boole
                 settings = base.slides { copy(kenBurns = isOn) },
                 pictures = listOf(picture),
                 isChosen = current.kenBurns == isOn,
-                seconds = if (isOn) DemoBeat.LONG else DemoBeat.SHORT,
+                seconds = if (isOn) DemoBeat.NORMAL else DemoBeat.SHORT,
             )
         },
     )

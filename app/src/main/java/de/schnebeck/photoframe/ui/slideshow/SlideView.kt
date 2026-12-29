@@ -11,14 +11,18 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
@@ -39,11 +43,22 @@ import de.schnebeck.photoframe.domain.slideshow.PageLayout
 import de.schnebeck.photoframe.ui.calendar.place
 import de.schnebeck.photoframe.ui.controls.lifted
 import de.schnebeck.photoframe.ui.controls.PhotoLift
+import de.schnebeck.photoframe.ui.video.LocalSoundSwitch
+import de.schnebeck.photoframe.ui.video.Playback
+import de.schnebeck.photoframe.ui.video.SoundMark
+import de.schnebeck.photoframe.ui.video.VideoView
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.seconds
 
 val PairGap = 8.dp
 private val BackdropShade = Color(0xFF6E6E6E)
+
+/** The symbol is gone before the photo has made room for the controls. */
+private const val MARK_SPEED = 2.5f
+
+/** What a video does, or null while it has not begun, and the place of the symbol for its sound. */
+@Immutable
+class VideoStage(val playback: Playback?, val soundCorner: Alignment)
 
 /**
  * One slide: border or blurred backdrop, and in front of it the photos, on the page of a calendar in the
@@ -60,6 +75,7 @@ fun SlideView(
     isMoving: Boolean,
     lift: PhotoLift,
     shift: AreaShift,
+    video: VideoStage,
     hasPhotos: Boolean = true,
 ) {
     Box(Modifier.fillMaxSize().background(borderColor)) {
@@ -80,7 +96,8 @@ fun SlideView(
                 progress.animateTo(1f, tween(rest, easing = LinearEasing))
             }
         }
-        val motion = if (slideshow.kenBurns) slide.motion else KenBurnsMotion.NONE
+        // A video has a movement of its own
+        val motion = if (slideshow.kenBurns && slide.slide.video == null) slide.motion else KenBurnsMotion.NONE
         val space = if (layout == null) Modifier.fillMaxSize() else Modifier.place(layout.photo)
         Box(Modifier.fillMaxSize().alpha(if (hasPhotos) 1f else 0f).lifted(shift, lift.progress)) {
             Row(space, horizontalArrangement = Arrangement.spacedBy(PairGap)) {
@@ -95,8 +112,40 @@ fun SlideView(
                     )
                 }
             }
+            Video(slide, video.playback, space)
+        }
+        if (slide.slide.video?.hasSound == true) {
+            val visibility = Modifier.graphicsLayer { alpha = (1f - lift.progress() * MARK_SPEED).coerceAtLeast(0f) }
+            Box(space.then(visibility)) { Sound(slide, video) }
         }
     }
+}
+
+/** The moving picture lies exactly on the first one, which stays visible until it begins. */
+@Composable
+private fun Video(slide: LoadedSlide, playback: Playback?, space: Modifier) {
+    val clip = slide.slide.video ?: return
+    if (playback == null) {
+        return
+    }
+    val sound = LocalSoundSwitch.current
+    val id = slide.slide.id
+    Box(space, contentAlignment = Alignment.Center) {
+        VideoView(
+            clip = clip,
+            playback = playback,
+            onEnded = { sound.onEnded(id) },
+            onSilenced = { sound.onSwitch(id, false) },
+            modifier = Modifier.aspectRatio(slide.ratio),
+        )
+    }
+}
+
+@Composable
+private fun BoxScope.Sound(slide: LoadedSlide, video: VideoStage) {
+    val sound = LocalSoundSwitch.current
+    val isLoud = video.playback == Playback.LOUD
+    SoundMark(isLoud, { sound.onSwitch(slide.slide.id, it) }, Modifier.align(video.soundCorner))
 }
 
 /** The camera movement goes back to the whole picture as [calm] approaches 1. */

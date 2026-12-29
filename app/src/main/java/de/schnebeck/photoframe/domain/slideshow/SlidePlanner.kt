@@ -10,7 +10,10 @@ import de.schnebeck.photoframe.domain.model.PhotoOrientation
 
 /** Turns photos into slides and joins portraits to pairs. */
 object SlidePlanner {
-    /** With [pairPortraits], each portrait takes the next other portrait of the order to its side. */
+    /**
+     * With [pairPortraits], each portrait takes the next other portrait of the order to its side. A video
+     * stands alone, because nobody can follow two pictures at once.
+     */
     fun slides(photos: List<Photo>, pairPortraits: Boolean): List<Slide> {
         if (!pairPortraits) {
             return photos.map { Slide(listOf(it)) }
@@ -19,7 +22,8 @@ object SlidePlanner {
         var openPosition = -1
         for (photo in photos) {
             val partner = slides.getOrNull(openPosition)?.photos?.first()
-            if (photo.orientation != PhotoOrientation.PORTRAIT || photo.id == partner?.id) {
+            val canPair = photo.orientation == PhotoOrientation.PORTRAIT && photo.video == null
+            if (!canPair || photo.id == partner?.id) {
                 slides += Slide(listOf(photo))
             } else if (openPosition < 0) {
                 openPosition = slides.size

@@ -8,6 +8,7 @@ package de.schnebeck.photoframe.data.sync
 import de.schnebeck.photoframe.data.config.CredentialStore
 import de.schnebeck.photoframe.data.link.ClientStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
+import de.schnebeck.photoframe.domain.model.VideoMode
 import java.time.Instant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,10 +33,11 @@ class SyncCoordinator(
         val account = credentials.current() ?: return null
         val folders = settings.currentSources().folders
         val clientFolders = clients.current().photoFolders.keys
+        val withVideos = settings.currentSettings().slideshow.videos != VideoMode.OFF
         mutableStatus.update { it.copy(isRunning = true, progress = null) }
         var report: SyncReport? = null
         try {
-            report = syncer.sync(account, folders + clientFolders, limited = clientFolders) { progress ->
+            report = syncer.sync(account, folders + clientFolders, clientFolders, withVideos) { progress ->
                 mutableStatus.update { it.copy(progress = progress) }
             }
             if (report.isSuccess) {

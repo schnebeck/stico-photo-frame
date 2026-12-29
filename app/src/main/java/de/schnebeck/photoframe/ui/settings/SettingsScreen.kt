@@ -187,7 +187,9 @@ private fun PageContent(
                     SettingsPage.CONNECTION -> ConnectionPage(state, viewModel, onSetup)
                     SettingsPage.CLIENTS -> ClientsPage()
                     SettingsPage.SLIDESHOW -> {
-                        SlideshowPage(state.settings, viewModel::update, viewModel::updateAndLoad)
+                        SlideshowPage(
+                            state.settings, viewModel::update, viewModel::updateAndLoad, viewModel::updateAndSync,
+                        )
                         MarksSection(state.settings.slideshow, viewModel)
                     }
                     SettingsPage.APPEARANCE -> AppearancePage(state.settings, viewModel::update)

@@ -97,6 +97,14 @@ class SettingsViewModel(
         }
     }
 
+    /** Videos that nobody wants to see give their space back, and others have to be fetched first. */
+    fun updateAndSync(change: (FrameSettings) -> FrameSettings) {
+        viewModelScope.launch {
+            repository.update(change)
+            scheduler.syncNow()
+        }
+    }
+
     fun onSyncIntervalChanged(minutes: Int) {
         viewModelScope.launch {
             repository.update { it.copy(syncIntervalMinutes = minutes) }

@@ -10,6 +10,7 @@ import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.FrameSources
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.domain.notes.NoteBook
 import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.DavFolder
@@ -87,6 +88,7 @@ class StatePublisher(
                 looksEveryMinutes = settings.syncIntervalMinutes.takeIf { facts.reportGap != null },
                 reportGap = facts.reportGap,
                 restsUntil = facts.restsUntil?.epochSecond,
+                showsVideos = settings.slideshow.videos != VideoMode.OFF,
             )
         }
 

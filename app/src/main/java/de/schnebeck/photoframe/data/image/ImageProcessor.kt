@@ -23,7 +23,13 @@ class ImageProcessor(maxEdge: () -> Int) {
 
     /** Returns null if [source] is not an image the device can decode. */
     fun process(source: File, exif: ExifInterface?, target: File): ProcessedImage? {
-        val upright = scaler.load(source, exif) ?: return null
+        return scaler.load(source, exif)?.let { store(it, target) }
+    }
+
+    /** The same for a [picture] that is decoded already. */
+    fun process(picture: Bitmap, target: File): ProcessedImage = store(scaler.fit(picture), target)
+
+    private fun store(upright: Bitmap, target: File): ProcessedImage {
         try {
             scaler.write(upright, target)
             return ProcessedImage(upright.width, upright.height, analyze(upright))

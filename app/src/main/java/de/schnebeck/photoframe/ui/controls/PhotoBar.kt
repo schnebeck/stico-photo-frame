@@ -38,6 +38,9 @@ import de.schnebeck.photoframe.ui.pages.SteadyTaps
 private const val WAY_SHARE = 1.1f
 private const val PLAY_SHARE = 0.8f
 
+/** Share of the middle on a display in portrait format if two buttons have to find room there. */
+private const val PAIR_SHARE = 1.4f
+
 /** What a hand has decided about the slide on display so far. */
 @Stable
 class PhotoChoice(startsAsking: Boolean) {
@@ -67,12 +70,16 @@ fun PhotoBar(content: ControlsContent, choice: PhotoChoice, plan: ControlsPlan, 
         when {
             photo == null -> Spacer(side)
             choice.isAsking -> HideButton(R.string.photo_hide_yes, style, taps.once { actions.hide(photo) }, side)
-            else -> HeartButton(photo, style, taps.once { actions.setFavorite(photo, !photo.isFavorite) }, side)
+            else -> {
+                val like = taps.once { actions.setFavorite(photo, !photo.isFavorite) }
+                HeartButton(photo, content.isTight(style), style, like, side)
+            }
         }
-        Box(Modifier.weight(1f).height(style.buttonHeight), contentAlignment = Alignment.Center) {
+        val middle = if (content.isTight(style) && !choice.isAsking) PAIR_SHARE else 1f
+        Box(Modifier.weight(middle).height(style.buttonHeight), contentAlignment = Alignment.Center) {
             when {
                 !choice.isAsking -> WayButtons(content, style, taps, actions)
-                style.isWide -> HideQuestion(style)
+                style.isWide -> HideQuestion(style, isVideo = photo?.video != null)
             }
         }
         val label = if (choice.isAsking) R.string.photo_hide_no else R.string.photo_hide
@@ -86,13 +93,22 @@ fun PhotoBar(content: ControlsContent, choice: PhotoChoice, plan: ControlsPlan, 
 }
 
 @Composable
-fun HideQuestion(style: PageStyle) =
-    ButtonText(stringResource(R.string.photo_hide_question), style.tileHint.copy(textAlign = TextAlign.Center))
+fun HideQuestion(style: PageStyle, isVideo: Boolean) {
+    val question = if (isVideo) R.string.video_hide_question else R.string.photo_hide_question
+    ButtonText(stringResource(question), style.tileHint.copy(textAlign = TextAlign.Center))
+}
+
+/** In portrait format there is only room for short words as soon as the video brings a fourth button. */
+private fun ControlsContent.isTight(style: PageStyle): Boolean = hasSound && !style.isWide
 
 /** On a display in portrait format the neighbours themselves are the buttons that lead to them. */
 @Composable
 private fun WayButtons(content: ControlsContent, style: PageStyle, taps: SteadyTaps, actions: FrameActions) {
-    val playText = if (content.isPlaying) R.string.action_pause else R.string.action_play
+    val playText = when {
+        content.isTight(style) -> if (content.isPlaying) R.string.action_pause_short else R.string.action_play_short
+        content.isPlaying -> R.string.action_pause
+        else -> R.string.action_play
+    }
     val playIcon = if (content.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(style.gap)) {
         val part = Modifier.weight(WAY_SHARE)
@@ -103,6 +119,11 @@ private fun WayButtons(content: ControlsContent, style: PageStyle, taps: SteadyT
         }
         val toggle = taps.once(actions::togglePlaying)
         StackButton(stringResource(playText), playIcon, style, toggle, Modifier.weight(PLAY_SHARE))
+        if (content.hasSound) {
+            val label = stringResource(R.string.video_sound)
+            val listen = taps.once(actions::playWithSound)
+            StackButton(label, CoreR.drawable.ic_sound, style, listen, Modifier.weight(PLAY_SHARE))
+        }
         if (style.isWide) {
             WayButton(R.string.action_next, R.drawable.ic_next, content.next != null, style, part) {
                 actions.browse(isForward = true)
@@ -121,14 +142,21 @@ private fun WayButton(text: Int, icon: Int, isUsable: Boolean, style: PageStyle,
 }
 
 @Composable
-private fun HeartButton(photo: Photo, style: PageStyle, onClick: () -> Unit, modifier: Modifier) = StackButton(
-    text = stringResource(R.string.photo_favorite),
-    icon = if (photo.isFavorite) CoreR.drawable.ic_heart else CoreR.drawable.ic_heart_outline,
-    style = style,
-    onClick = onClick,
-    modifier = modifier,
-    look = if (photo.isFavorite) ButtonLook.SELECTED else ButtonLook.PLAIN,
-)
+private fun HeartButton(photo: Photo, isTight: Boolean, style: PageStyle, onClick: () -> Unit, modifier: Modifier) {
+    val text = when {
+        isTight -> R.string.favorite_short
+        photo.video != null -> R.string.video_favorite
+        else -> R.string.photo_favorite
+    }
+    StackButton(
+        text = stringResource(text),
+        icon = if (photo.isFavorite) CoreR.drawable.ic_heart else CoreR.drawable.ic_heart_outline,
+        style = style,
+        onClick = onClick,
+        modifier = modifier,
+        look = if (photo.isFavorite) ButtonLook.SELECTED else ButtonLook.PLAIN,
+    )
+}
 
 @Composable
 private fun HideButton(

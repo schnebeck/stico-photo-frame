@@ -59,6 +59,25 @@ Blick klar, welchem Foto die Knöpfe gelten.
 Die Bewegung dauert 0,4 Sekunden. Sie ist damit fertig, bevor die Knöpfe Berührungen annehmen. Zuerst macht
 das Foto Platz, dann kommen die Nachbarfotos; auf dem Rückweg gehen sie zuerst.
 
+## Videos
+
+Ein Video im Wohnzimmer hat ein Problem: seinen Ton. Fängt aus dem Regal plötzlich jemand an zu sprechen, erschrecken
+die Menschen im Raum, und ein Gespräch bricht ab. Deshalb gilt: **Der Rahmen macht von sich aus kein Geräusch.**
+
+- Ein Video beginnt wie ein Foto, mit der gleichen Überblendung, und bewegt sich dann. Es ist stumm.
+- Nach 15 Sekunden geht es weiter. Das reicht, um hinzusehen und zu erkennen, wer da winkt. Ohne Ton trägt ein langes
+  Video nicht, und die Diashow käme ins Stocken.
+- Ein durchgestrichener Lautsprecher in der Ecke sagt zweierlei: Dieses Bild hat einen Ton, und er ist aus. Er ist
+  der einzige Knopf, der auf einem Bild steht, und nur solange das Video läuft. Seine Fläche ist größer als das
+  Zeichen, damit auch eine unruhige Hand trifft.
+- Ein Tipp darauf ist ein Wunsch, dieses Video zu hören. Es beginnt dann von vorn und läuft bis zum Ende, denn mitten
+  im Satz einzusteigen hilft niemandem.
+- Wer erschrickt, tippt irgendwohin. Ist ein Video laut, bringt jeder Tipp zuerst Ruhe und nichts anderes.
+- Danach ist alles wieder still. Einen Schalter „Videos immer mit Ton“ gibt es nicht, auch nicht für das Handy: Wer
+  nicht im Raum ist, weiß nicht, ob es gerade passt.
+- In den Knöpfen um das Foto steht *Mit Ton* ausgeschrieben, für alle, denen das Zeichen nichts sagt. Im Hochformat
+  sind die Wörter daneben kürzer, damit vier Knöpfe in eine Reihe passen.
+
 ## Der Rückweg
 
 - Jede Seite hat unten rechts oder über die ganze Breite denselben messingfarbenen Knopf *Zurück zum

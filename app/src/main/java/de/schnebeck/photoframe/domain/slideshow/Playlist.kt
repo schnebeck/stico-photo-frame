@@ -7,6 +7,7 @@ package de.schnebeck.photoframe.domain.slideshow
 
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.SlideshowSettings
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.link.LinkLayout
 
 /** Stands for the photos with a heart where a folder is chosen. */
@@ -32,9 +33,9 @@ data class PlaylistInput(
         if (photo.isFavorite && folder != FAVORITES_FOLDER) favoriteWeight.coerceAtLeast(1) else 1
 
     companion object {
-        /** Two portraits only fit side by side on a wide display. */
+        /** Two portraits only fit side by side on a wide display. Videos can be switched off. */
         fun of(settings: SlideshowSettings, photos: List<Photo>, folder: String?, isWide: Boolean) = PlaylistInput(
-            photos = photos,
+            photos = if (settings.videos == VideoMode.OFF) photos.filter { it.video == null } else photos,
             folder = folder,
             shuffle = settings.shuffle,
             pairPortraits = settings.pairPortraits && isWide,

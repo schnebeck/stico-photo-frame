@@ -14,7 +14,7 @@ import java.security.MessageDigest
 class StorageFullException : IOException("Not enough free storage")
 
 /**
- * Directory with the scaled pictures. It lies in the app's files and not in the system cache,
+ * Directory with the scaled pictures and the videos. It lies in the app's files and not in the system cache,
  * because the system may empty that one while the frame is offline.
  */
 class PhotoFiles(context: Context) {
@@ -27,6 +27,15 @@ class PhotoFiles(context: Context) {
     fun nameFor(remotePath: String, etag: String): String {
         val digest = MessageDigest.getInstance("SHA-256").digest("$remotePath\n$etag".toByteArray())
         return digest.take(NAME_BYTES).joinToString("") { "%02x".format(it) } + ".jpg"
+    }
+
+    /** Name of the video that belongs to the [picture]. */
+    fun videoNameFor(picture: String): String = picture.substringBeforeLast('.') + ".video"
+
+    /** A video must leave enough space for the photos of the coming years. */
+    fun hasSpaceForVideo(bytes: Long): Boolean {
+        directory.mkdirs()
+        return directory.usableSpace - bytes >= MIN_FREE_BESIDE_VIDEOS
     }
 
     /** Runs [block] with a temporary file that is deleted afterwards. */
@@ -47,7 +56,7 @@ class PhotoFiles(context: Context) {
         }
     }
 
-    /** Removes interrupted downloads and every picture that is not in [names]. */
+    /** Removes interrupted downloads and everything that is not in [names]. */
     fun retainOnly(names: Set<String>) {
         downloads.listFiles()?.forEach { it.delete() }
         directory.listFiles()?.filter { it.name !in names }?.forEach { it.delete() }
@@ -56,5 +65,6 @@ class PhotoFiles(context: Context) {
     private companion object {
         const val NAME_BYTES = 16
         const val MIN_FREE_BYTES = 200L * 1024L * 1024L
+        const val MIN_FREE_BESIDE_VIDEOS = 1024L * 1024L * 1024L
     }
 }

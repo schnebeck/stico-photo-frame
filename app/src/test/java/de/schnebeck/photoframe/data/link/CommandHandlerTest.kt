@@ -9,6 +9,7 @@ import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.model.FrameSources
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.DavFolder
 import de.schnebeck.photoframe.link.DavItem
@@ -18,6 +19,7 @@ import de.schnebeck.photoframe.link.Invitation
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
 import de.schnebeck.photoframe.link.ReportGap
+import de.schnebeck.photoframe.link.SettingsPatch
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -26,6 +28,7 @@ import java.time.Instant
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -79,6 +82,23 @@ class CommandHandlerTest {
     }
 
     @Test
+    fun `whether videos are shown decides about the files, how long they run does not`() = runTest {
+        var current = FrameSettings()
+        val change = slot<(FrameSettings) -> FrameSettings>()
+        coEvery { settings.currentSettings() } answers { current }
+        coEvery { settings.update(capture(change)) } answers { current = change.captured(current) }
+        suspend fun choose(mode: VideoMode): Reply {
+            val wanted = current.copy(slideshow = current.slideshow.copy(videos = mode))
+            return handle(manager, FrameCommand.ChangeSettings(SettingsPatch.between(current, wanted)))
+        }
+        assertEquals(Outcome.DONE, choose(VideoMode.WHOLE).outcome)
+        coVerify(exactly = 0) { scheduler.syncNow() }
+        assertEquals(Outcome.DONE, choose(VideoMode.OFF).outcome)
+        assertEquals(VideoMode.OFF, current.slideshow.videos)
+        coVerify(exactly = 1) { scheduler.syncNow() }
+    }
+
+    @Test
     fun `folders can be exchanged but not all removed`() = runTest {
         var sources = FrameSources(folders = listOf("/Photos"))
         val change = slot<(FrameSources) -> FrameSources>()
@@ -126,6 +146,9 @@ class CommandHandlerTest {
         assertEquals(current.syncIntervalMinutes, forParticipant.looksEveryMinutes)
         assertEquals(ReportGap.MUTE, forParticipant.reportGap)
         assertEquals(60L, forParticipant.restsUntil)
+        assertTrue(forParticipant.showsVideos)
+        val silent = current.copy(slideshow = current.slideshow.copy(videos = VideoMode.OFF))
+        assertFalse(StatePublisher.stateFor(participant, config, silent, sources, stored, facts).showsVideos)
         val forManager = StatePublisher.stateFor(manager, config, current, sources, stored, facts)
         val counts = forManager.control?.folders?.map { it.path to it.photoCount }
         assertEquals(listOf("/Photos" to 1, "favorites" to 0), counts)

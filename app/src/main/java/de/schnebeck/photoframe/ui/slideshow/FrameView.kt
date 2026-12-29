@@ -25,6 +25,7 @@ import de.schnebeck.photoframe.ui.calendar.CalendarPanel
 import de.schnebeck.photoframe.ui.calendar.place
 import de.schnebeck.photoframe.ui.controls.rememberPhotoLift
 import de.schnebeck.photoframe.ui.overlay.OverlayLayer
+import de.schnebeck.photoframe.ui.video.soundCorner
 
 /** All letters are sized to the display; a larger system font would push them out of their fields. */
 private const val FONT_SCALE = 1f
@@ -63,7 +64,9 @@ fun FrameView(
         if (slide == null) {
             empty(if (layout == null) Modifier else Modifier.place(layout.window))
         } else {
-            SlideStage(slide, settings.slideshow, settings.appearance, pages, isMoving, photoLift, isTurning)
+            val overlays = if (layout == null) settings.overlays else settings.overlays.captionOnly()
+            val corner = soundCorner(overlays)
+            SlideStage(slide, settings.slideshow, settings.appearance, pages, isMoving, photoLift, isTurning, corner)
         }
         val photos = slide?.slide?.photos.orEmpty()
         val information = Modifier.graphicsLayer { alpha = (1f - lift() * INFORMATION_SPEED).coerceAtLeast(0f) }

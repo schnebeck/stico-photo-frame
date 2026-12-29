@@ -12,12 +12,13 @@ import de.schnebeck.photoframe.data.db.PhotoEntity
 import de.schnebeck.photoframe.data.image.PhotoFiles
 import de.schnebeck.photoframe.data.image.StorageFullException
 import de.schnebeck.photoframe.data.net.HttpStatusException
-import de.schnebeck.photoframe.data.webdav.RemoteImage
+import de.schnebeck.photoframe.data.webdav.RemotePicture
 import de.schnebeck.photoframe.data.webdav.WebDavClient
 import de.schnebeck.photoframe.domain.config.ConnectionError
 import de.schnebeck.photoframe.domain.model.FrameCredentials
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import java.io.IOException
@@ -43,14 +44,14 @@ class PhotoSyncerTest {
     )
 
     private fun remote(vararg images: Pair<String, String>) =
-        images.map { (path, etag) -> RemoteImage(path, etag, null) }
+        images.map { (path, etag) -> RemotePicture(path, etag, null) }
 
     @BeforeEach
     fun prepare() {
-        coEvery { folderDao.etag("/A") } returns "old"
+        coEvery { folderDao.etag("/A") } returns "old+videos"
         coEvery { webDav.folderEtag(any(), "/A") } returns "new"
         coEvery { importer.import(any(), any(), any()) } answers {
-            thirdArg<RemoteImage>().let { entity(it.path, it.etag) }
+            thirdArg<RemotePicture>().let { entity(it.path, it.etag) }
         }
     }
 
@@ -58,14 +59,14 @@ class PhotoSyncerTest {
     fun `an unchanged folder is not listed`() = runTest {
         coEvery { webDav.folderEtag(any(), "/A") } returns "old"
         assertTrue(syncer.sync(credentials, listOf("/A")).isSuccess)
-        coVerify(exactly = 0) { webDav.images(any(), any()) }
+        coVerify(exactly = 0) { webDav.pictures(any(), any()) }
     }
 
     @Test
     fun `a limited folder gives its latest photos only`() = runTest {
-        val images = List(600) { RemoteImage("/A/$it", "$it", Instant.ofEpochSecond(it.toLong())) }
+        val images = List(600) { RemotePicture("/A/$it", "$it", Instant.ofEpochSecond(it.toLong())) }
         coEvery { photoDao.inFolder("/A") } returns emptyList()
-        coEvery { webDav.images(any(), "/A") } returns images
+        coEvery { webDav.pictures(any(), "/A") } returns images
         coEvery { photoDao.fileNames() } returns emptyList()
         assertEquals(500, syncer.sync(credentials, listOf("/A"), limited = setOf("/A")).downloaded)
         coVerify(exactly = 0) { importer.import(any(), any(), images.first()) }
@@ -77,7 +78,7 @@ class PhotoSyncerTest {
     fun `only new and changed images are transferred, missing ones removed`() = runTest {
         coEvery { photoDao.inFolder("/A") } returns
             listOf(entity("/A/same", "1"), entity("/A/changed", "1"), entity("/A/gone", "1"))
-        coEvery { webDav.images(any(), "/A") } returns
+        coEvery { webDav.pictures(any(), "/A") } returns
             remote("/A/same" to "1", "/A/changed" to "2", "/A/added" to "1")
         coEvery { photoDao.fileNames() } returns listOf("1.jpg", "2.jpg")
 
@@ -87,13 +88,13 @@ class PhotoSyncerTest {
         assertEquals(1, report.removed)
         coVerify(exactly = 0) { importer.import(any(), any(), match { it.path == "/A/same" }) }
         coVerify { photoDao.delete("/A/gone") }
-        coVerify { folderDao.upsert(FolderEntity("/A", "new")) }
+        coVerify { folderDao.upsert(FolderEntity("/A", "new+videos")) }
         verify { files.retainOnly(setOf("1.jpg", "2.jpg")) }
     }
 
     @Test
     fun `a failed image leaves the folder open for the next sync`() = runTest {
-        coEvery { webDav.images(any(), "/A") } returns remote("/A/1" to "1", "/A/2" to "1")
+        coEvery { webDav.pictures(any(), "/A") } returns remote("/A/1" to "1", "/A/2" to "1")
         coEvery { importer.import(any(), any(), match { it.path == "/A/1" }) } throws IOException("timeout")
 
         val report = syncer.sync(credentials, listOf("/A"))
@@ -106,7 +107,7 @@ class PhotoSyncerTest {
 
     @Test
     fun `a lost connection ends the folder after a few images`() = runTest {
-        coEvery { webDav.images(any(), "/A") } returns List(50) { RemoteImage("/A/$it", "1", null) }
+        coEvery { webDav.pictures(any(), "/A") } returns List(50) { RemotePicture("/A/$it", "1", null) }
         coEvery { importer.import(any(), any(), any()) } throws IOException("unreachable")
 
         val report = syncer.sync(credentials, listOf("/A"))
@@ -125,7 +126,7 @@ class PhotoSyncerTest {
     @Test
     fun `a problem with one folder does not stop the others`() = runTest {
         coEvery { webDav.folderEtag(any(), "/B") } throws HttpStatusException(404)
-        coEvery { webDav.images(any(), "/A") } returns remote("/A/1" to "1")
+        coEvery { webDav.pictures(any(), "/A") } returns remote("/A/1" to "1")
 
         val report = syncer.sync(credentials, listOf("/B", "/A"))
 
@@ -135,8 +136,29 @@ class PhotoSyncerTest {
     }
 
     @Test
+    fun `without videos the same folder is looked through again`() = runTest {
+        coEvery { webDav.folderEtag(any(), "/A") } returns "old"
+        val video = RemotePicture("/A/v.mp4", "2", null, isVideo = true, size = 10)
+        coEvery { webDav.pictures(any(), "/A") } returns remote("/A/1" to "1") + video
+        coEvery { photoDao.inFolder("/A") } returns listOf(entity("/A/1", "1"), entity("/A/v.mp4", "2"))
+        assertEquals(1, syncer.sync(credentials, listOf("/A"), withVideos = false).removed)
+        coVerify { photoDao.delete("/A/v.mp4") }
+        coVerify { folderDao.upsert(FolderEntity("/A", "old")) }
+    }
+
+    @Test
+    fun `a video without enough space is left out and does not stop the photos`() = runTest {
+        val video = RemotePicture("/A/v.mp4", "2", null, isVideo = true, size = 10)
+        coEvery { webDav.pictures(any(), "/A") } returns remote("/A/1" to "1") + video
+        every { files.hasSpaceForVideo(10) } returns false
+        val report = syncer.sync(credentials, listOf("/A"))
+        assertEquals(1, report.downloaded)
+        assertTrue(report.isSuccess)
+    }
+
+    @Test
     fun `full storage ends the sync`() = runTest {
-        coEvery { webDav.images(any(), "/A") } returns remote("/A/1" to "1", "/A/2" to "1")
+        coEvery { webDav.pictures(any(), "/A") } returns remote("/A/1" to "1", "/A/2" to "1")
         coEvery { importer.import(any(), any(), any()) } throws StorageFullException()
 
         val report = syncer.sync(credentials, listOf("/A", "/B"))
@@ -148,7 +170,7 @@ class PhotoSyncerTest {
 
     @Test
     fun `folders that are not configured are dropped`() = runTest {
-        coEvery { webDav.images(any(), "/A") } returns emptyList()
+        coEvery { webDav.pictures(any(), "/A") } returns emptyList()
         syncer.sync(credentials, listOf("/A"))
         coVerify { photoDao.deleteOutside(listOf("/A")) }
         coVerify { folderDao.deleteOutside(listOf("/A")) }

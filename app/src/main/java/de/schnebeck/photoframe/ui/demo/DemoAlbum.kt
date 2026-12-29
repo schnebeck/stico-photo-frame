@@ -12,7 +12,10 @@ import de.schnebeck.photoframe.domain.image.ImageAnalyzer
 import de.schnebeck.photoframe.domain.image.ImageStats
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.PhotoOrientation
+import de.schnebeck.photoframe.domain.model.VideoClip
+import de.schnebeck.photoframe.R
 import java.io.File
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -27,6 +30,14 @@ class DemoAlbum(private val context: Context) {
             ensureActive()
             paint(picture)
         }
+    }
+
+    /** The evening at the sea in motion. It is silent, and so is the demo. */
+    suspend fun clip(): VideoClip = withContext(Dispatchers.IO) {
+        folder.mkdirs()
+        val file = File(folder, "boat.video")
+        context.resources.openRawResource(R.raw.demo_boat).use { from -> file.outputStream().use(from::copyTo) }
+        VideoClip(file, CLIP_LENGTH, hasSound = true)
     }
 
     fun delete() {
@@ -65,5 +76,6 @@ class DemoAlbum(private val context: Context) {
         const val SHORT_EDGE = 960
         const val SAMPLE_EDGE = 64
         const val QUALITY = 92
+        val CLIP_LENGTH = 8.seconds
     }
 }

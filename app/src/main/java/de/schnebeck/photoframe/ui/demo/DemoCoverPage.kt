@@ -51,6 +51,8 @@ private object NoActions : FrameActions {
 
     override fun hide(photo: Photo) = Unit
 
+    override fun playWithSound() = Unit
+
     override fun selectFolder(folder: String?) = Unit
 
     override fun openSettings() = Unit

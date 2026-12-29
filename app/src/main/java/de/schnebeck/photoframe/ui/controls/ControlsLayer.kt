@@ -53,6 +53,9 @@ class ControlsContent(
     val hasNews: Boolean,
     val hasQuote: Boolean,
 ) {
+    /** Whether the slide is a video with something to hear. */
+    val hasSound: Boolean get() = slide?.slide?.video?.hasSound == true
+
     fun photoAt(index: Int): Photo? = slide?.slide?.photos?.let { it[index.coerceIn(it.indices)] }
 }
 
@@ -90,7 +93,9 @@ fun ControlsLayer(
             val place = listOf(plan.previous, plan.next).let { (one, other) ->
                 one.copy(width = other.left + other.width - one.left)
             }
-            Box(Modifier.place(place), contentAlignment = Alignment.Center) { HideQuestion(plan.style) }
+            Box(Modifier.place(place), contentAlignment = Alignment.Center) {
+                HideQuestion(plan.style, isVideo = content.photoAt(0)?.video != null)
+            }
         } else {
             Neighbours(content, plan, maxWidth, lift, turn, actions)
         }

@@ -7,6 +7,9 @@ Tablet, kurz: des Rahmens. *Stico Frame Control* hat ein eigenes
 
 ## Einrichten
 
+Schritt für Schritt und mit Bildern erklärt das die [Anleitung zum Einrichten](einrichtung/README.md). Hier stehen die
+Einzelheiten zum Nachschlagen.
+
 1. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort für den Rahmen anlegen. Ein
    eigener Benutzer, mit dem nur die Fotoordner geteilt sind, ist die sicherste Wahl.
 2. Die Zugangsdaten als QR-Code vor die Kamera halten oder von Hand eintippen.
@@ -50,7 +53,7 @@ eingestellt.
 | Angabe | Bedeutung |
 | --- | --- |
 | `url` | Adresse der Nextcloud, immer mit `https`. Ein eigenes Zertifikat muss in Android installiert sein. |
-| `folders` | Ordner mit JPEG-, PNG- oder WebP-Bildern. Unterordner zählen nicht mit und werden einzeln angegeben. |
+| `folders` | Ordner mit JPEG-, PNG- oder WebP-Bildern und mit Videos. Unterordner zählen nicht mit und werden einzeln angegeben. |
 | `weather` | Name des Ortes für Wetter, Feiertage und regionale Nachrichten. Bei gleichnamigen Orten gilt der erste Treffer, in den Einstellungen lässt sich ein anderer wählen. |
 | `birthdayIcsUrl` | Anderer Kalender als ICS-Datei. Ohne diese Angabe gilt der Geburtstagskalender der Nextcloud. |
 | `quotesPath` | Eigene Sprüche: Textdatei mit einem Spruch pro Zeile, als Pfad in der Nextcloud oder als https-Adresse. Ohne diese Angabe kommt der Spruch von zitat-service.de. |
@@ -81,7 +84,7 @@ Ordner führt.
 
 | Das darf | Teilnehmer | Verwalter |
 | --- | --- | --- |
-| Fotos schicken und die eigenen wieder löschen | ja | ja |
+| Fotos und Videos schicken und die eigenen wieder löschen | ja | ja |
 | eigene Fotos, Überblick, Wetter, Nachrichten oder Spruch sofort zeigen | ja | ja |
 | Notizen schreiben und sehen, wann die eigenen gelesen wurden | ja | ja |
 | alle Fotos des Rahmens sehen und zeigen | | ja |
@@ -109,9 +112,9 @@ Ausschließen geht nur am Rahmen, damit ein gestohlenes Handy nicht seinerseits 
 
 ### Fotos vom Handy
 
-Wie man Fotos schickt und verwaltet, beschreibt das [Handbuch zu Stico Frame
+Wie man Fotos und Videos schickt und verwaltet, beschreibt das [Handbuch zu Stico Frame
 Control](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md). Aus dem Ordner eines
-Teilnehmers übernimmt der Rahmen die 500 neuesten Fotos.
+Teilnehmers übernimmt der Rahmen die 500 neuesten Aufnahmen.
 
 ### Notizen vom Handy
 
@@ -158,7 +161,7 @@ Der Rahmen legt im Konto den Ordner `PhotoFrame` an und schreibt nur dort:
 
 | Ordner | Inhalt |
 | --- | --- |
-| `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos |
+| `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos und Videos |
 | `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/commands` und `replies` | Aufträge und Antworten, nur für kurze Zeit |
 | `PhotoFrame/<Rahmen>/catalog` | Liste und kleine Vorschaubilder aller Fotos, lesbar nur für Verwalter |
 | `PhotoFrame/<Rahmen>/probe.json` | Testdatei für Client Push, nur für einen Augenblick |
@@ -260,6 +263,33 @@ nicht ab. Die Schlagzeilen gehören den Redaktionen. Die Tagesschau erlaubt die 
 Nutzung ihrer Feeds, eine Veröffentlichung nicht. Wer den Rahmen öffentlich aufstellt, schaltet die
 Nachrichten ab oder klärt das mit den Redaktionen.
 
+## Videos
+
+Videos aus den gewählten Ordnern laufen in der Diashow mit, und zwar **immer ohne Ton**. So redet im Wohnzimmer niemand
+unvermittelt dazwischen. Nach 15 Sekunden kommt das nächste Bild; ein sehr kurzes Video läuft in dieser Zeit bis zu
+dreimal. Unter *Einstellungen → Diashow → Videos* lassen sich Videos auch ganz zeigen oder abschalten.
+
+Hat ein Video Ton, steht in der Ecke ein durchgestrichener Lautsprecher:
+
+- Ein Tipp darauf spielt das Video **mit Ton**, von Anfang an und in voller Länge. Denselben Zweck hat der Knopf *Mit
+  Ton*, der nach einem Tipp auf das Bild erscheint.
+- Ein Tipp irgendwo auf den Bildschirm macht es **sofort wieder still**.
+- Nach dem Ende geht die Diashow stumm weiter. Der Ton gilt immer nur für dieses eine Mal.
+
+Wie laut es wird, bestimmen die Tasten des Tablets. Steht es ganz auf stumm, stellt der Rahmen es auf ein Drittel, wenn
+jemand den Ton einschaltet. Ein Auftrag vom Handy kann ein Video zeigen, den Ton aber nicht einschalten.
+
+Der Rahmen lädt Videos vorher herunter und spielt sie vom Gerät ab. Das hat Grenzen:
+
+| Grenze | Was der Rahmen auslässt |
+| --- | --- |
+| 400 MB je Video | größere Videos, das ist etwa eine Minute in der besten Qualität eines Handys |
+| 2 GB je Ordner | die älteren Videos, die neuesten gehen vor |
+| 1 GB freier Speicher | weitere Videos, damit das Tablet nicht vollläuft |
+| Format | Videos, für die das Tablet keinen Decoder hat. MP4 mit H.264 läuft überall, H.265 auf den meisten Geräten. |
+
+Manche Handys legen zu einem Foto einen kurzen Film mit demselben Namen ab. Dann zeigt der Rahmen nur das Foto.
+
 ## Lieblingsfotos und ausgeblendete Fotos
 
 Ein Tipp auf das Foto bringt die Knöpfe. Mit ihnen bekommt es ein Herz oder wird ausgeblendet:
@@ -288,7 +318,7 @@ Es gibt eine Regel: antippen, was man meint.
 Das Foto bleibt dabei zu sehen und wird nur kleiner. Von links und rechts kommen das vorige und das nächste
 Foto herein, von unten zwei Leisten:
 
-- **oben** das Herz, *Voriges Foto*, *Anhalten*, *Nächstes Foto* und *Nicht mehr zeigen*
+- **oben** das Herz, *Voriges Foto*, *Anhalten*, *Nächstes Foto* und *Nicht mehr zeigen*, bei Videos auch *Mit Ton*
 - **unten** Wetter, Termine, Nachrichten, Spruch des Tages, *Mehr …* und *Zurück zum Foto*. Überblick,
   Ordner, gelesene Notizen und Einstellungen liegen hinter *Mehr …*.
 
@@ -373,7 +403,7 @@ Welche Daten beide Apps verarbeiten, erklärt die
 *Einstellungen → Über*, zusammen mit der Version und den Lizenzen.
 
 Die Zugangsdaten liegen verschlüsselt auf dem Gerät, der Schlüssel im Schlüsselspeicher von Android.
-Von Sicherungen sind sie ausgenommen, ebenso die Fotos. Das App-Passwort geht nur an die
+Von Sicherungen sind sie ausgenommen, ebenso Fotos und Videos. Das App-Passwort geht nur an die
 eingerichtete Nextcloud, nie an andere Adressen für Kalender oder Sprüche.
 
 Ohne Anmeldung und ohne Schlüssel fragt der Rahmen diese Dienste. Ohne gewählten Ort entfallen Wetter,

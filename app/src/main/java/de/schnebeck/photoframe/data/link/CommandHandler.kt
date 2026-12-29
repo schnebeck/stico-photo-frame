@@ -9,6 +9,7 @@ import de.schnebeck.photoframe.data.config.ConfigValidator
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.data.sync.WorkScheduler
 import de.schnebeck.photoframe.domain.info.TextSanitizer
+import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.LinkLayout
@@ -54,6 +55,10 @@ class CommandHandler(
         val after = settings.currentSettings()
         if (after.syncIntervalMinutes != before.syncIntervalMinutes) {
             scheduler.schedule(after.syncIntervalMinutes)
+        }
+        val showed = before.slideshow.videos != VideoMode.OFF
+        if ((after.slideshow.videos != VideoMode.OFF) != showed) {
+            scheduler.syncNow()
         }
         if (after.interludes != before.interludes) {
             scheduler.refreshInfoNow()
