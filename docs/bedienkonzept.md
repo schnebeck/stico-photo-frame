@@ -104,6 +104,7 @@ jedem Tag des Monats.
 | Foto mit den Knöpfen | das Nachbarfoto, alle Fotos rücken weiter, die Knöpfe bleiben |
 | Seite zwischen den Fotos | der nächste Teil der Seite, nach dem letzten das nächste Foto |
 | Wetter, Nachrichten, Listen, gelesene Notizen | der nächste oder vorige Teil |
+| Notizen neben dem Kalenderblatt | die nächste oder vorige Notiz des Tages |
 | Kalenderblatt, zur Seite | der nächste oder vorige Tag, an dem etwas ist |
 | Kalenderblatt, nach oben oder unten | der nächste oder vorige Tag, das Blatt schlägt um |
 
@@ -164,6 +165,7 @@ damit sie auch bei schwachem Farbsehen lesbar sind:
 | roter, eckiger Rahmen mit sanftem Leuchten | heute | der Schieber auf dem Wandkalender |
 | gelber Strich, an jedem Tag etwas anders | Geburtstag | von Hand mit dem Textmarker angestrichen |
 | rotes Feld mit fetter Zahl | Feiertag | gedruckt |
+| kleiner gelber Zettel an der Ecke | Notiz | angeklebt |
 
 Das Leuchten hebt und senkt sich in vier Sekunden. Sind Animationen in Android abgeschaltet, steht es
 still.
@@ -200,6 +202,11 @@ nämlich davon ab, welcher Tag heute ist, und gehört deshalb nicht auf das Papi
 
 Neben dem Blatt steht nur, was an dem Tag ist. Je weniger Einträge ein Tag hat, desto größer stehen sie. Ist an einem
 Tag nichts, steht das ausdrücklich da, zusammen mit dem nächsten Ereignis.
+
+Notizen kleben neben dem Blatt, nicht darauf: Dort würden sie die Zahl verdecken, und die Schrift wäre zu klein. Mehrere
+liegen leicht schief übereinander. Vom Stapel schauen nur leere Ränder heraus, damit niemand zwei Texte zugleich
+entziffern muss. Ein Tipp nimmt den obersten Zettel ab und legt ihn unter die anderen, so geht es im Kreis. Darunter
+steht, die wievielte Notiz es ist und dass ein Tipp weiterführt.
 
 ## Geburtstage und Feiertage
 
@@ -273,7 +280,10 @@ bleibt wie dieser hängen, bis jemand sie abnimmt.
 - Mehrere Notizen stehen untereinander, die älteste zuerst, jede mit Absender und Empfangszeit. Wird die
   Schrift dafür zu klein, folgen die späteren auf einem weiteren Blatt. Bestätigt ist immer nur, was zu sehen
   war; der Absender soll sich auf die Uhrzeit verlassen können.
-- Wer eine Notiz noch einmal lesen will, findet sie unter *Mehr …*. Dort bestätigt ein Tipp nichts.
+- Wer eine Notiz noch einmal lesen will, findet sie im Kalender an dem Tag, an dem sie kam, und unter *Mehr …*. Dort
+  bestätigt ein Tipp nichts.
+- Eine gelesene Notiz drängt sich nicht wieder auf. Sie kommt nur zurück, wenn der Absender sie noch einmal zeigt, und
+  geht dann wie jede andere Seite von selbst.
 - Eine Seite, die jemand selbst geöffnet hat, bleibt offen. Die Notiz erscheint, sobald sie geschlossen ist.
 
 ## Quellen

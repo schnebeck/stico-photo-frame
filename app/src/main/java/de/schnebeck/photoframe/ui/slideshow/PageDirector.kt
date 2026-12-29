@@ -66,6 +66,11 @@ class PageDirector(
     suspend fun openIfAvailable(kind: Interlude): Boolean =
         kind in availableIn(info.first()) && openAsPicture(kind)
 
+    /** Shows [page] like a picture of the slideshow, for a client. */
+    fun present(page: FramePage) {
+        show(OpenPage(page, isAutomatic = true))
+    }
+
     fun close() {
         show(null)
     }

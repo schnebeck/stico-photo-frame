@@ -36,7 +36,8 @@ val LocalPageMenu = compositionLocalOf { true }
  * way back to the photo. On a display in portrait format it has a line of its own. A page without
  * its menu leaves the whole place to the content.
  *
- * [onSwipe] turns the content to what comes before or after and returns whether there was anything.
+ * [onSwipe] turns the content to what comes before or after and returns whether there was anything. In
+ * the [zone], swipes have a meaning of their own.
  */
 @Composable
 fun PageLayout(
@@ -44,6 +45,7 @@ fun PageLayout(
     onClose: () -> Unit,
     buttons: @Composable RowScope.(PageStyle) -> Unit,
     onSwipe: ((Swipe) -> Boolean)? = null,
+    zone: SwipeZone = remember { SwipeZone() },
     content: @Composable (PageStyle) -> Unit,
 ) {
     val hasMenu = LocalPageMenu.current
@@ -55,7 +57,8 @@ fun PageLayout(
     val ground = Modifier
         .fillMaxSize()
         .background(colors.ground)
-        .swipes(action = swiped)
+        .then(zone.page)
+        .swipes(isTaken = zone::covers, action = swiped)
         .pointerInput(Unit) { swallowTouches() }
     BoxWithConstraints(ground) {
         val style = remember(maxWidth, maxHeight, colors, hasMenu) {

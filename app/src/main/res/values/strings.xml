@@ -84,7 +84,7 @@
 
     <!-- Overlays -->
     <string name="overlay_degrees">%1$d°</string>
-    <string name="overlay_counter_text">Photo %1$d / %2$d</string>
+    <string name="overlay_counter_text">Photo %1$d\u202F/\u202F%2$d</string>
     <string name="overlay_caption_separator">\u0020·\u0020</string>
     <string name="weather_clear">Clear</string>
     <string name="weather_partly_cloudy">Partly cloudy</string>
@@ -127,14 +127,14 @@
 
     <!-- Settings: marked photos -->
     <string name="favorites_none">No favourite photos yet</string>
-    <string name="favorites_hint">Touch a photo on the frame and then “Favourite photo”. The heart stays on this device.</string>
+    <string name="favorites_hint">Touch a photo on the frame and then “Favourite photo”. Your Nextcloud keeps a copy of the hearts, in case another tablet takes over one day.</string>
     <string name="favorites_weight">Show more often</string>
     <string name="favorites_like_others">as often as others</string>
     <string name="favorites_times">%1$d times as often</string>
     <string name="favorites_in_order">Only in random order</string>
     <plurals name="favorites_count">
-        <item quantity="one">%1$d photo with a heart on this device</item>
-        <item quantity="other">%1$d photos with a heart on this device</item>
+        <item quantity="one">%1$d photo with a heart</item>
+        <item quantity="other">%1$d photos with a heart</item>
     </plurals>
     <string name="hidden_title">Hidden photos</string>
     <string name="hidden_hint">Touch a photo to show it again.</string>
@@ -355,6 +355,9 @@
         <item quantity="other">Read them? Tap the screen. %1$d more notes follow.</item>
     </plurals>
     <string name="notes_confirm">Confirm as read</string>
+    <string name="note_position">Note %1$d of %2$d. A tap shows the next one.</string>
+    <string name="note_next">Next note</string>
+    <string name="note_read_at">Read: %1$s</string>
     <string name="notes_kept">Notes</string>
     <string name="notes_kept_title">Notes already read</string>
 
@@ -399,6 +402,8 @@
     <string name="demo_notes">Notes from a phone</string>
     <string name="demo_notes_value">stay until somebody taps</string>
     <string name="demo_notes_hint">Whoever has sent the note then learns when it was read.</string>
+    <string name="demo_notes_later">are in the calendar afterwards</string>
+    <string name="demo_notes_later_hint">A little slip marks the day. A tap on it brings the note back.</string>
     <string name="demo_day">Calendar sheet</string>
     <string name="demo_day_hint">Opens after a tap on a day in the calendar.</string>
     <string name="demo_agenda_hint">All days of the next twelve months. The button “Dates” leads there.</string>

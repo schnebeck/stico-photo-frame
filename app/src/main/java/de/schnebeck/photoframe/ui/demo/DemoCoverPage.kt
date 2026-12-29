@@ -25,6 +25,7 @@ import de.schnebeck.photoframe.ui.controls.LiftedPage
 import de.schnebeck.photoframe.ui.day.DaySceneView
 import de.schnebeck.photoframe.ui.notes.NotesPage
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
+import de.schnebeck.photoframe.ui.overlay.rememberReadNotes
 import de.schnebeck.photoframe.ui.overlay.rememberWeatherPlace
 import de.schnebeck.photoframe.ui.pages.AgendaPage
 import de.schnebeck.photoframe.ui.pages.FrameActions
@@ -37,6 +38,7 @@ import de.schnebeck.photoframe.ui.pages.PageColors
 import de.schnebeck.photoframe.ui.pages.WeatherPage
 import de.schnebeck.photoframe.ui.standby.StandbyOverlay
 import de.schnebeck.photoframe.ui.standby.StandbyState
+import java.time.ZoneId
 
 private object NoActions : FrameActions {
     override fun open(page: FramePage) = Unit
@@ -65,7 +67,7 @@ fun DemoCoverPage(moment: DemoMoment, lift: () -> Float, player: DemoPlayer) {
     val colors = PageColors.of(settings.appearance.paper)
     val now = rememberCurrentMinute()
     val info = rememberFrameInfo()
-    val days = rememberSpecialDays(info, now.toLocalDate())
+    val days = rememberSpecialDays(info, rememberReadNotes(), now.toLocalDate())
     when (val cover = moment.beat.cover) {
         null, is DemoCover.Photos -> Unit
         is DemoCover.Overview -> LiftedPage(settings.appearance.paper, lift) {
@@ -83,6 +85,10 @@ fun DemoCoverPage(moment: DemoMoment, lift: () -> Float, player: DemoPlayer) {
             val context = LocalContext.current
             val notes = remember(context) { DemoInfo.notes(context) }
             NotesPage(notes, now, colors, isAwake = true, onConfirm = {})
+        }
+        DemoCover.NoteDay -> {
+            val day = rememberReadNotes().first().dayIn(ZoneId.systemDefault())
+            InformationPage(FramePage.Day(day), hasPhotos = true, settings, colors, NoActions)
         }
         DemoCover.Quote -> {
             val scene by player.scene.collectAsStateWithLifecycle()

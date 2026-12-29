@@ -73,7 +73,7 @@ use only. Both can be switched off.
     <td align="center"><img src="docs/screenshots/en/news.png" width="410" alt="News page"><br><sub><b>News</b><br>Headlines from the federal state, Germany and the world, in German only</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/en/day.png" width="410" alt="Calendar leaf"><br><sub><b>Calendar leaf</b><br>A tap on a day shows whose birthday it is and how long it still takes.</sub></td>
+    <td align="center"><img src="docs/screenshots/en/day.png" width="410" alt="Calendar leaf"><br><sub><b>Calendar leaf</b><br>A tap on a day shows birthdays and holidays. The notes of that day stick beside it as a pile.</sub></td>
     <td align="center"><img src="docs/screenshots/en/dayline.png" width="410" alt="Day line below the photo"><br><sub><b>Day line</b><br>The narrow layout leaves more room for the photo.</sub></td>
   </tr>
 </table>
@@ -87,7 +87,8 @@ use only. Both can be switched off.
   full and with sound. The next tap makes it silent again.
 - Reduced copies are kept on the device. The slideshow continues without the internet.
 - Crossfade, through black or push, with a slow zoom. Captions come from the XMP data.
-- Favourite photos appear more often, single photos can be left out.
+- Favourite photos appear more often, single photos can be left out. The Nextcloud keeps a copy of both choices, so a new
+  tablet has them again at once.
 - Landscape and portrait. Clock and calendar have a fixed place, and the photo gets the rest of the display.
 
 **Calendar and daily contents**

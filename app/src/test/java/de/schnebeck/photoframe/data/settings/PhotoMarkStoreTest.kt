@@ -12,6 +12,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 
@@ -36,6 +38,21 @@ class PhotoMarkStoreTest {
         store.setFavorites(setOf("/A/1.jpg"), isFavorite = false)
         store.setHidden(setOf("/A/3.jpg"), isHidden = false)
         assertEquals(PhotoMarks(setOf("/A/2.jpg"), emptySet()), store.marks.first())
+    }
+
+    @Test
+    fun `marks count as unsaved until the cloud has got exactly these`() = runTest {
+        val store = store()
+        assertFalse(store.state.first().isUnsaved)
+        store.setFavorites(setOf("/A/1.jpg"), isFavorite = true)
+        val saved = store.marks.first()
+        store.setFavorites(setOf("/A/2.jpg"), isFavorite = true)
+        store.onSaved(saved)
+        assertTrue(store.state.first().isUnsaved)
+        store.onSaved(store.marks.first())
+        assertFalse(store.state.first().isUnsaved)
+        store.clear()
+        assertFalse(store.state.first().isUnsaved)
     }
 
     @Test

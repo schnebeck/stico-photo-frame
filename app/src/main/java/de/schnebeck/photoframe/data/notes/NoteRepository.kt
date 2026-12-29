@@ -41,16 +41,17 @@ class NoteRepository(private val store: DataStore<Preferences>, private val clie
         return isTaken
     }
 
-    suspend fun confirm(keys: Set<String>, now: Instant = Instant.now()) = change { it.confirm(keys, now) }
+    suspend fun confirm(keys: Set<String>, now: Instant = Instant.now()) =
+        change(now) { it.confirm(keys, now) }
 
     suspend fun clear() {
         store.edit { it.remove(KEY) }
     }
 
-    private suspend fun change(edit: (NoteBook) -> NoteBook) {
+    private suspend fun change(now: Instant = Instant.now(), edit: (NoteBook) -> NoteBook) {
         val active = clients.current().active.map { it.id }.toSet()
         store.edit {
-            it[KEY] = LinkJson.encode(NoteBook.serializer(), edit(decode(it[KEY])).tidy(active))
+            it[KEY] = LinkJson.encode(NoteBook.serializer(), edit(decode(it[KEY])).tidy(active, now))
         }
     }
 
@@ -60,7 +61,7 @@ class NoteRepository(private val store: DataStore<Preferences>, private val clie
 
     private fun StoredNote.namedBy(config: LinkConfig): FrameNote? = config.active
         .firstOrNull { it.id == client }
-        ?.let { FrameNote(key, it.name, text, Instant.ofEpochSecond(receivedAt)) }
+        ?.let { FrameNote(key, it.name, text, Instant.ofEpochSecond(receivedAt), readAt?.let(Instant::ofEpochSecond)) }
 
     private fun decode(text: String?): NoteBook =
         text?.let { LinkJson.decode(NoteBook.serializer(), it) } ?: NoteBook()

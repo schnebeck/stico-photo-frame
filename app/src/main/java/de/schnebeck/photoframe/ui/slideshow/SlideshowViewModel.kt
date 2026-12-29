@@ -156,6 +156,8 @@ class SlideshowViewModel(
 
     override fun onNote() = notes.onArrival()
 
+    override fun showNote(key: String): Boolean = notes.repeat(key)
+
     /** Only an open slideshow can fulfil the wishes of the clients. */
     fun onOpenChanged(isOpen: Boolean) {
         if (isOpen) display.onOpened(this) else display.onClosed(this)

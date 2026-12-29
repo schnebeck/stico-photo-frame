@@ -38,6 +38,7 @@ class AccountRepository(
         if (!config.credentials.isAccountOf(previous)) {
             forgetClients()
             clearPhotos()
+            marks.await()
         }
         // A setup without a place keeps the one chosen in the settings
         settings.updateSources { it.keepPlaceFor(config.sources) }

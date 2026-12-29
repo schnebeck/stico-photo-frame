@@ -75,7 +75,7 @@ class HolidaySourceTest {
         assertEquals(stored.key, source.keyOf(berlin, "de"))
         assertFalse(stored.key == source.keyOf(berlin.copy(point = GeoPoint(48.14, 11.58)), "de"))
         assertFalse(stored.key == source.keyOf(berlin, "en"))
-        coVerify(exactly = 1) { fetcher.fetchText(match { "validFrom=2026-12-01" in it }, null) }
+        coVerify(exactly = 1) { fetcher.fetchText(match { "validFrom=2025-12-01&validTo=2028-02-01" in it }, null) }
         assertThrows(MalformedResponseException::class.java) { source.parse("{}") }
         Unit
     }

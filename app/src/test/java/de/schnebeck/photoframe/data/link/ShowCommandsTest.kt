@@ -52,6 +52,11 @@ class ShowCommandsTest {
         }
 
         override fun onNote() = Unit
+
+        override fun showNote(key: String): Boolean {
+            shown += key
+            return key.endsWith("known")
+        }
     }
 
     @BeforeEach
@@ -65,6 +70,16 @@ class ShowCommandsTest {
 
     @AfterEach
     fun finish() = Dispatchers.resetMain()
+
+    @Test
+    fun `a client calls up its own notes only`() = runTest {
+        assertEquals(Outcome.DONE, commands.showNote(anna, FrameCommand.ShowNote("known")).outcome)
+        assertEquals(Outcome.NOT_FOUND, commands.showNote(paul, FrameCommand.ShowNote("gone")).outcome)
+        assertEquals(listOf<Any>("${anna.id}/known", "${paul.id}/gone"), shown)
+        time = LocalTime.of(23, 0)
+        display.onAwakeChanged(false)
+        assertEquals(Outcome.ASLEEP, commands.showNote(anna, FrameCommand.ShowNote("known")).outcome)
+    }
 
     @Test
     fun `an own photo is shown as soon as it has arrived`() = runTest {

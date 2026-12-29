@@ -32,6 +32,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.MonthDay
+import java.time.ZoneId
 
 /** Invented weather, headlines, notes, birthdays and holidays around the current day. */
 object DemoInfo {
@@ -54,6 +55,11 @@ object DemoInfo {
     private val NEWS_AGE = Duration.ofMinutes(50)
     private val NOTE_AGE = Duration.ofHours(3)
     private val NOTE_STEP = Duration.ofMinutes(95)
+
+    /** Both notes that have been read came on the same day, so its leaf has a stack of them. */
+    private const val READ_DAYS = 2L
+    private val readTimes = listOf(LocalTime.of(9, 10), LocalTime.of(13, 40))
+
     private const val FIRST_AGE = 8
     private const val AGE_STEP = 11
 
@@ -77,7 +83,11 @@ object DemoInfo {
             news = news(context),
             town = town,
         )
-        return SampleInfo(info, WeatherPlace(town))
+        val readDay = today.minusDays(READ_DAYS)
+        val read = notes(context).zip(readTimes) { note, time ->
+            note.copy(receivedAt = readDay.atTime(time).atZone(ZoneId.systemDefault()).toInstant())
+        }
+        return SampleInfo(info, WeatherPlace(town), read)
     }
 
     fun notes(context: Context): List<FrameNote> {

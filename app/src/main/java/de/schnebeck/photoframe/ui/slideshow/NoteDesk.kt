@@ -56,6 +56,17 @@ class NoteDesk(
         }
     }
 
+    /** Returns false if the note is gone. One that nobody has confirmed comes to the display anyway. */
+    fun repeat(key: String): Boolean {
+        if (unread.value.any { it.key == key }) {
+            onArrival()
+            return true
+        }
+        val note = kept.value.firstOrNull { it.key == key } ?: return false
+        pages.present(FramePage.RepeatedNote(note))
+        return true
+    }
+
     fun confirm(keys: Set<String>) {
         scope.launch { notes.confirm(keys) }
     }

@@ -84,7 +84,7 @@
 
     <!-- Overlays -->
     <string name="overlay_degrees">%1$d°</string>
-    <string name="overlay_counter_text">Bild %1$d / %2$d</string>
+    <string name="overlay_counter_text">Bild %1$d\u202F/\u202F%2$d</string>
     <string name="overlay_caption_separator">\u0020·\u0020</string>
     <string name="weather_clear">Klar</string>
     <string name="weather_partly_cloudy">Leicht bewölkt</string>
@@ -127,14 +127,14 @@
 
     <!-- Settings: marked photos -->
     <string name="favorites_none">Noch keine Lieblingsfotos</string>
-    <string name="favorites_hint">Tippe im Rahmen auf ein Foto und dann auf „Lieblingsfoto“. Das Herz bleibt auf diesem Gerät.</string>
+    <string name="favorites_hint">Tippe im Rahmen auf ein Foto und dann auf „Lieblingsfoto“. Eine Kopie der Herzen liegt in deiner Nextcloud, falls einmal ein anderes Tablet an die Wand kommt.</string>
     <string name="favorites_weight">Häufiger zeigen</string>
     <string name="favorites_like_others">so oft wie andere</string>
     <string name="favorites_times">%1$d-mal so oft</string>
     <string name="favorites_in_order">Nur bei zufälliger Reihenfolge</string>
     <plurals name="favorites_count">
-        <item quantity="one">%1$d Foto mit Herz auf diesem Gerät</item>
-        <item quantity="other">%1$d Fotos mit Herz auf diesem Gerät</item>
+        <item quantity="one">%1$d Foto mit Herz</item>
+        <item quantity="other">%1$d Fotos mit Herz</item>
     </plurals>
     <string name="hidden_title">Ausgeblendete Fotos</string>
     <string name="hidden_hint">Tippe auf ein Foto, um es wieder zu zeigen.</string>
@@ -355,6 +355,9 @@
         <item quantity="other">Gelesen? Tippe auf den Bildschirm. Es folgen noch %1$d Notizen.</item>
     </plurals>
     <string name="notes_confirm">Als gelesen bestätigen</string>
+    <string name="note_position">Notiz %1$d von %2$d. Tippen zeigt die nächste.</string>
+    <string name="note_next">Nächste Notiz</string>
+    <string name="note_read_at">Gelesen: %1$s</string>
     <string name="notes_kept">Notizen</string>
     <string name="notes_kept_title">Gelesene Notizen</string>
 
@@ -399,6 +402,8 @@
     <string name="demo_notes">Notizen vom Handy</string>
     <string name="demo_notes_value">bleiben, bis jemand tippt</string>
     <string name="demo_notes_hint">Wer die Notiz geschickt hat, erfährt dann, wann sie gelesen wurde.</string>
+    <string name="demo_notes_later">stehen danach im Kalender</string>
+    <string name="demo_notes_later_hint">Ein kleiner Zettel markiert den Tag. Ein Tippen darauf holt die Notiz zurück.</string>
     <string name="demo_day">Kalenderblatt</string>
     <string name="demo_day_hint">Öffnet sich nach einem Tippen auf einen Tag im Kalender.</string>
     <string name="demo_agenda_hint">Alle Tage der nächsten zwölf Monate. Der Knopf „Termine“ führt dorthin.</string>

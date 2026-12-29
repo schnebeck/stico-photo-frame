@@ -27,6 +27,7 @@ import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.common.rememberSpecialDays
 import de.schnebeck.photoframe.ui.overlay.CounterOverlay
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
+import de.schnebeck.photoframe.ui.overlay.rememberReadNotes
 
 /** A panel this much wider than high has room for three columns. */
 private const val THREE_COLUMNS_RATIO = 2.4f
@@ -46,7 +47,7 @@ fun CalendarPanel(
 ) {
     val info = rememberFrameInfo()
     val now = rememberCurrentMinute()
-    val days = rememberSpecialDays(info, now.toLocalDate())
+    val days = rememberSpecialDays(info, rememberReadNotes(), now.toLocalDate())
     val content = PanelContent(settings, info, days, place, now, pages.style)
     val paper = Modifier.place(layout.panel).background(pages.paper)
     if (pages.form == CalendarForm.DAY_LINE) {

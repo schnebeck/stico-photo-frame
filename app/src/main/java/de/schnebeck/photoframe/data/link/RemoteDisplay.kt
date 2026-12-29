@@ -25,6 +25,9 @@ interface DisplayTarget {
 
     /** A note has arrived. Pages that have come by themselves make way for it. */
     fun onNote()
+
+    /** Shows a note once more. Returns false if the frame does not have it. */
+    fun showNote(key: String): Boolean
 }
 
 /** Connects the clients with whatever is on display. All members belong to the main thread. */

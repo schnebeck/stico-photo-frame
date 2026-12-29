@@ -47,6 +47,9 @@ sealed interface DemoCover {
 
     data object Notes : DemoCover
 
+    /** Day of the calendar with a note that has been read. */
+    data object NoteDay : DemoCover
+
     data class Day(val isHoliday: Boolean) : DemoCover
 
     data class Agenda(val tab: AgendaTab) : DemoCover

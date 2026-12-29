@@ -25,6 +25,7 @@ import de.schnebeck.photoframe.ui.controls.PhotoTurn
 import de.schnebeck.photoframe.ui.day.DaySceneView
 import de.schnebeck.photoframe.ui.notes.KeptNotesPage
 import de.schnebeck.photoframe.ui.notes.NotesPage
+import de.schnebeck.photoframe.ui.notes.RepeatedNotePage
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
 import de.schnebeck.photoframe.ui.pages.FrameActions
 import de.schnebeck.photoframe.ui.pages.FramePage
@@ -102,6 +103,7 @@ private fun Page(
             val kept by viewModel.notes.kept.collectAsStateWithLifecycle()
             KeptNotesPage(kept, rememberCurrentMinute(), colors, actions::close)
         }
+        is FramePage.RepeatedNote -> RepeatedNotePage(page.note, rememberCurrentMinute(), colors, actions::close)
         FramePage.Quote -> {
             val scene by viewModel.pages.scene.collectAsStateWithLifecycle()
             DaySceneView(scene)

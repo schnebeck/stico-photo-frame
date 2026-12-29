@@ -11,6 +11,7 @@ import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.ui.common.rememberCurrentMinute
 import de.schnebeck.photoframe.ui.common.rememberSpecialDays
 import de.schnebeck.photoframe.ui.overlay.rememberFrameInfo
+import de.schnebeck.photoframe.ui.overlay.rememberReadNotes
 import de.schnebeck.photoframe.ui.overlay.rememberWeatherPlace
 import java.time.Instant
 
@@ -30,7 +31,7 @@ fun InformationPage(
     val place = rememberWeatherPlace()
     val now = rememberCurrentMinute()
     val today = now.toLocalDate()
-    val days = rememberSpecialDays(info, today)
+    val days = rememberSpecialDays(info, rememberReadNotes(), today)
     when (page) {
         FramePage.Overview -> {
             val content = OverviewContent(
@@ -50,7 +51,7 @@ fun InformationPage(
         }
         is FramePage.News -> NewsPage(info.news, now, colors, actions::close, page.first)
         is FramePage.Day ->
-            DayPage(page.date, days, today, colors, { actions.open(FramePage.Day(it)) }, actions::close)
+            DayPage(page.date, days, now, colors, { actions.open(FramePage.Day(it)) }, actions::close)
         else -> AgendaPage(days, colors, actions::close)
     }
 }

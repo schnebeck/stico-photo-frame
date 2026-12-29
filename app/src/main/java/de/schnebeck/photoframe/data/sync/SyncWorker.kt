@@ -15,6 +15,8 @@ import de.schnebeck.photoframe.PhotoFrameApp
 class SyncWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
         val container = (applicationContext as PhotoFrameApp).container
+        // Hearts of an earlier device decide which photos of a large archive stay
+        container.marksBackup.update()
         val report = container.sync.run() ?: return Result.success()
         Log.i(TAG, "Sync finished: $report")
         return when {

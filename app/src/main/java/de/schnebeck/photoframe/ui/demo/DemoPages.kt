@@ -37,7 +37,7 @@ class DemoPages(private val base: FrameSettings) {
         DemoStep(
             CoreR.string.news_title,
             page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.REGION)),
-            page(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.HOME)),
+            secondPage(intervalText(Interlude.NEWS), R.string.demo_news_hint, DemoCover.News(NewsScope.HOME)),
         ),
         DemoStep(
             CoreR.string.quotes_title,
@@ -46,15 +46,19 @@ class DemoPages(private val base: FrameSettings) {
         DemoStep(
             R.string.demo_notes,
             page(DemoText(R.string.demo_notes_value), R.string.demo_notes_hint, DemoCover.Notes),
+            page(DemoText(R.string.demo_notes_later), R.string.demo_notes_later_hint, DemoCover.NoteDay),
         ),
         DemoStep(
             R.string.demo_day,
             page(DemoText(R.string.agenda_birthdays), R.string.demo_day_hint, DemoCover.Day(isHoliday = false)),
-            page(DemoText(R.string.agenda_holidays), R.string.demo_day_hint, DemoCover.Day(isHoliday = true)),
+            secondPage(DemoText(R.string.agenda_holidays), R.string.demo_day_hint, DemoCover.Day(isHoliday = true)),
         ),
         DemoStep(
             CoreR.string.overlay_birthdays,
-            AgendaTab.entries.map { page(DemoText(it.title), R.string.demo_agenda_hint, DemoCover.Agenda(it)) },
+            AgendaTab.entries.mapIndexed { index, tab ->
+                val seconds = if (index == 0) DemoBeat.NORMAL else DemoBeat.SHORT
+                page(DemoText(tab.title), R.string.demo_agenda_hint, DemoCover.Agenda(tab), seconds)
+            },
         ),
         photoMode(),
         DemoStep(R.string.folder_favorites, page(weightText(), R.string.demo_favorites_hint, DemoCover.Folders)),
@@ -65,6 +69,10 @@ class DemoPages(private val base: FrameSettings) {
 
     private fun page(value: DemoText, @StringRes note: Int, cover: DemoCover, seconds: Double = DemoBeat.NORMAL) =
         DemoBeat(value, DemoText(note), base, listOf(DemoPicture.MEADOW), cover, seconds = seconds)
+
+    /** Looks like the one before it, so a shorter time is enough. */
+    private fun secondPage(value: DemoText, @StringRes note: Int, cover: DemoCover) =
+        page(value, note, cover, DemoBeat.SHORT)
 
     private fun photoMode(): DemoStep {
         fun beat(@StringRes value: Int, picture: DemoPicture, cover: DemoCover) = DemoBeat(

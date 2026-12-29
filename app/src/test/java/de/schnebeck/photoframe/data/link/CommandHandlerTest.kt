@@ -155,6 +155,17 @@ class CommandHandlerTest {
     }
 
     @Test
+    fun `a sender only learns about hearts at own photos`() {
+        val own = config.photoFolder(participant.id)
+        val stored = listOf("$own/a.jpg", "/Photos/b.jpg", "${config.photoFolder(manager.id)}/c.jpg")
+            .map { testPhoto(it, "1.jpg").copy(isFavorite = true) } + testPhoto("$own/d.jpg", "2.jpg")
+        val sources = FrameSources(folders = listOf("/Photos"))
+        val state = StatePublisher.stateFor(participant, config, FrameSettings(), sources, stored, FrameFacts())
+        assertEquals(listOf("a.jpg"), state.favorites)
+        assertTrue(state.repeatsNotes)
+    }
+
+    @Test
     fun `participants learn nothing about folders and settings`() {
         val sources = FrameSources(folders = listOf("/Photos"))
         val current = FrameSettings()

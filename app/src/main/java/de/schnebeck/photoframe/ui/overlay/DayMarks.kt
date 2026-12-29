@@ -13,13 +13,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import de.schnebeck.photoframe.ui.notes.SlipColors
 import de.schnebeck.photoframe.ui.theme.FrameColors
 import kotlin.math.PI
 import kotlin.math.cos
@@ -36,6 +40,12 @@ private const val GLOW_ALPHA = 0.3f
 /** The light consists of this many rings; each one covers half of its neighbour, which hides the steps. */
 private const val GLOW_LAYERS = 7
 private const val FRAME_DIVISOR = 13
+
+/** Size of the note at a day, and the parts of it that stand out and that are cut off at the corner. */
+private const val SLIP_SHARE = 0.36f
+private const val SLIP_OVERHANG = 0.25f
+private const val SLIP_FOLD = 0.35f
+private const val SLIP_LINE_DIVISOR = 9
 
 /** Yellow stroke of a text marker behind a day; days with different [seed] have different strokes. */
 fun Modifier.textMarker(seed: Int): Modifier = drawWithCache {
@@ -56,6 +66,25 @@ fun Modifier.todayFrame(color: Color, glow: State<Float>): Modifier = drawBehind
         drawFrame(color.copy(alpha = GLOW_ALPHA * glow.value * strength * strength), line, layer * line / 2)
     }
     drawFrame(color, line, distance = 0f)
+}
+
+/** A sticky note at the upper right corner of a day that had one. Its outline shows it on every ground. */
+fun Modifier.noteCorner(): Modifier = drawWithContent {
+    drawContent()
+    val side = size.minDimension * SLIP_SHARE
+    val overhang = side * SLIP_OVERHANG
+    val fold = side * SLIP_FOLD
+    translate(size.width - side + overhang, -overhang) {
+        val sheet = Path().apply {
+            lineTo(side, 0f)
+            lineTo(side, side - fold)
+            lineTo(side - fold, side)
+            lineTo(0f, side)
+            close()
+        }
+        drawPath(sheet, SlipColors.Paper)
+        drawPath(sheet, SlipColors.Muted, style = Stroke(side / SLIP_LINE_DIVISOR, join = StrokeJoin.Round))
+    }
 }
 
 private fun DrawScope.drawFrame(color: Color, line: Float, distance: Float) = drawRoundRect(

@@ -32,11 +32,11 @@ class ClientAccess(
     /** Creates folder and link of a new client. The invitation is not stored and cannot be shown again. */
     suspend fun invite(name: String, role: ClientRole, invitedBy: String? = null): Invitation {
         val credentials = account() ?: throw NoAccountException()
-        val newId = LinkLayout.newId()
-        val config = store.update { it.copy(frameId = it.frameId ?: newId) }
-        val frameId = config.frameId ?: newId
+        val frameId = frameId()
+        val config = store.current()
         val folder = folderOf(credentials, frameId)
         createFrameFolder(credentials, frameId)
+        createMeetingFolders(credentials, frameId)
         val id = LinkLayout.newId()
         val path = LinkLayout.clientFolder(id)
         createClientFolder(folder, path, FrameState(config.frameName, name, role))
@@ -139,6 +139,20 @@ class ClientAccess(
         return DavFolder(http, parser, root, credentials.user, credentials.appPassword)
     }
 
+    /** Folder of this frame in the cloud, created if it is missing. Also a frame without clients has one. */
+    suspend fun frameFolder(): DavFolder {
+        val credentials = account() ?: throw NoAccountException()
+        val frameId = frameId()
+        createFrameFolder(credentials, frameId)
+        return folderOf(credentials, frameId)
+    }
+
+    /** Chosen once for each account. */
+    private suspend fun frameId(): String {
+        val newId = LinkLayout.newId()
+        return store.update { it.copy(frameId = it.frameId ?: newId) }.frameId ?: newId
+    }
+
     /** All files of the account. */
     suspend fun accountFolder(): DavFolder = filesOf(account() ?: throw NoAccountException())
 
@@ -156,9 +170,13 @@ class ClientAccess(
 
     private suspend fun createFrameFolder(credentials: FrameCredentials, frameId: String) {
         val home = filesOf(credentials)
-        val path = "${LinkLayout.ROOT}/$frameId"
         home.createFolder(LinkLayout.ROOT)
-        home.createFolder(path)
+        home.createFolder("${LinkLayout.ROOT}/$frameId")
+    }
+
+    private suspend fun createMeetingFolders(credentials: FrameCredentials, frameId: String) {
+        val home = filesOf(credentials)
+        val path = "${LinkLayout.ROOT}/$frameId"
         home.createFolder("$path/${LinkLayout.CLIENTS}")
         home.createFolder("$path/${LinkLayout.CATALOG}")
         home.createFolder("$path/${LinkLayout.CATALOG}/${LinkLayout.THUMBS}")

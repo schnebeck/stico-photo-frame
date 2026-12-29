@@ -20,8 +20,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // The frame and its companion carry the same version, because they speak the same protocol
-        versionCode = 18
-        versionName = "1.3.0"
+        versionCode = 19
+        versionName = "1.4.0"
     }
 
     androidResources {

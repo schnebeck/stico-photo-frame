@@ -14,6 +14,7 @@ import de.schnebeck.photoframe.data.info.FrameInfo
 import de.schnebeck.photoframe.domain.info.BirthdayEntry
 import de.schnebeck.photoframe.domain.info.SpecialDay
 import de.schnebeck.photoframe.domain.info.SpecialDays
+import de.schnebeck.photoframe.domain.notes.FrameNote
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -23,8 +24,10 @@ import java.time.temporal.WeekFields
 import java.util.Locale
 
 @Composable
-fun rememberSpecialDays(info: FrameInfo, today: LocalDate): SpecialDays =
-    remember(info.birthdays, info.holidays, today) { SpecialDays.of(today, info.birthdays, info.holidays) }
+fun rememberSpecialDays(info: FrameInfo, notes: List<FrameNote>, today: LocalDate): SpecialDays =
+    remember(info.birthdays, info.holidays, notes, today) {
+        SpecialDays.of(today, info.birthdays, info.holidays, notes)
+    }
 
 /** Distance of [date] in words: today, tomorrow, in five days, three days ago. */
 @Composable

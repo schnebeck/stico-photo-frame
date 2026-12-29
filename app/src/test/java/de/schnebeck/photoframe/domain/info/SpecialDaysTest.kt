@@ -5,9 +5,12 @@
 
 package de.schnebeck.photoframe.domain.info
 
+import de.schnebeck.photoframe.domain.notes.FrameNote
+import java.time.Instant
 import java.time.LocalDate
 import java.time.MonthDay
 import java.time.YearMonth
+import java.time.ZoneOffset
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -70,6 +73,27 @@ class SpecialDaysTest {
         assertEquals(LocalDate.of(2027, 1, 1), days.dateBeside(LocalDate.of(2026, 12, 31), 1))
         assertNull(days.dateBeside(LocalDate.of(2026, 12, 1), -1))
         assertNull(days.dateBeside(LocalDate.of(2027, 12, 26), 1))
+    }
+
+    private fun note(day: String) = FrameNote(day, "Anna", "Text", Instant.parse("${day}T12:00:00Z"))
+
+    @Test
+    fun `days with notes are marked and lead back to the month of the first one`() {
+        val notes = listOf(note("2026-12-24"), note("2026-10-14"), note("2026-12-02"))
+        val written = SpecialDays.of(today, birthdays, listOf(newYear, christmas), notes, ZoneOffset.UTC)
+        assertEquals(setOf(2, 24), written.notesIn(YearMonth.of(2026, 12)))
+        assertEquals(listOf("2026-10-14"), written.on(LocalDate.of(2026, 10, 14))?.notes?.map { it.key })
+        assertEquals(LocalDate.of(2026, 12, 24), written.before(christmas.date)?.date)
+        assertEquals(LocalDate.of(2026, 10, 14), written.before(LocalDate.of(2026, 12, 2))?.date)
+        assertEquals(LocalDate.of(2026, 10, 1), written.dateBeside(LocalDate.of(2026, 10, 2), -1))
+        assertNull(written.dateBeside(LocalDate.of(2026, 10, 1), -1))
+    }
+
+    @Test
+    fun `a note alone is no event to look forward to`() {
+        val quiet = SpecialDays.of(today, emptyList(), emptyList(), listOf(note("2026-12-27")), ZoneOffset.UTC)
+        assertTrue(quiet.upcoming.isEmpty())
+        assertEquals(1, quiet.on(today)?.notes?.size)
     }
 
     @Test

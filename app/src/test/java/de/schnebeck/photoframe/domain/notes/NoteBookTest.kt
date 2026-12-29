@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.domain.notes
 
 import de.schnebeck.photoframe.link.NoteText
+import java.time.Duration
 import java.time.Instant
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -44,13 +45,22 @@ class NoteBookTest {
     }
 
     @Test
-    fun `old read notes and those of excluded clients go`() {
-        val keys = (1..30).map { "a/$it" }.toSet()
-        val notes = (1..30).map { note("$it", it.toLong()) } + note("x", 5, client = "b") + note("new", 1)
-        val tidy = NoteBook(notes).confirm(keys, Instant.EPOCH).tidy(setOf("a"))
+    fun `notes read a year ago and those of excluded clients go`() {
+        val day = Duration.ofDays(1).seconds
+        val notes = listOf(note("old", 0), note("kept", 40 * day), note("x", 400 * day, client = "b"), note("new", 1))
+        val book = NoteBook(notes).confirm(setOf("a/old", "a/kept", "b/x"), Instant.ofEpochSecond(400 * day))
+        val tidy = book.tidy(setOf("a"), Instant.ofEpochSecond(400 * day))
         assertEquals(listOf("new"), tidy.unread.map { it.id })
-        assertEquals(20, tidy.read.size)
-        assertEquals("30", tidy.read.first().id)
+        assertEquals(listOf("kept"), tidy.read.map { it.id })
+    }
+
+    @Test
+    fun `the phone learns about the last read notes and all unread ones`() {
+        val keys = (1..30).map { "a/$it" }.toSet()
+        val notes = (1..30).map { note("$it", it.toLong()) } + note("new", 0)
+        val states = NoteBook(notes).confirm(keys, Instant.EPOCH).statesFor("a")
+        assertEquals(21, states.size)
+        assertEquals(listOf("30", "new"), listOf(states.first().id, states.last().id))
     }
 
     @Test

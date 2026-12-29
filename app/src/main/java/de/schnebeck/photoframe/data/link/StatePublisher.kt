@@ -72,6 +72,8 @@ class StatePublisher(
     }
 
     companion object {
+        private const val MAX_FAVORITES = 1_000
+
         fun stateFor(
             client: ClientRecord,
             config: LinkConfig,
@@ -91,8 +93,19 @@ class StatePublisher(
                 reportGap = facts.reportGap,
                 restsUntil = facts.restsUntil?.epochSecond,
                 showsVideos = settings.slideshow.videos != VideoMode.OFF,
+                favorites = favoritesOf(client, config, photos),
+                repeatsNotes = true,
                 display = facts.display,
             )
+        }
+
+        /** Only the hearts at photos the client has sent itself; the document has to stay small. */
+        private fun favoritesOf(client: ClientRecord, config: LinkConfig, photos: List<Photo>): List<String> {
+            val folder = config.photoFolder(client.id)
+            return photos.filter { it.isFavorite && it.folder == folder }
+                .sortedByDescending { it.takenAt }
+                .take(MAX_FAVORITES)
+                .map { it.id.substringAfterLast('/') }
         }
 
         private fun foldersOf(config: LinkConfig, sources: FrameSources, photos: List<Photo>): List<FrameFolder> {

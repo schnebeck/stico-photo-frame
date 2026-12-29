@@ -26,16 +26,19 @@ import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class NoteDeskTest {
     private val unread = MutableStateFlow(emptyList<FrameNote>())
+    private val read = MutableStateFlow(emptyList<FrameNote>())
     private val photoTime = MutableStateFlow(Duration.ZERO)
     private val notes = mockk<NoteRepository> {
         every { unread } returns this@NoteDeskTest.unread
-        every { read } returns flowOf(emptyList())
+        every { read } returns this@NoteDeskTest.read
         coEvery { confirm(any(), any()) } answers {
             val keys = firstArg<Set<String>>()
             this@NoteDeskTest.unread.value = this@NoteDeskTest.unread.value.filter { it.key !in keys }
@@ -48,6 +51,33 @@ class NoteDeskTest {
         PageDirector(backgroundScope, flowOf(FrameInfo()), { InterludeSettings() }, { currentTime }) { null }
 
     private fun TestScope.desk(director: PageDirector) = NoteDesk(backgroundScope, notes, director, photoTime)
+
+    @Test
+    fun `a read note comes back on request and goes by itself`() = runTest {
+        val director = director()
+        val desk = desk(director)
+        read.value = listOf(note("a"))
+        runCurrent()
+        assertFalse(desk.repeat("b"))
+        assertNull(director.page.value)
+        assertTrue(desk.repeat("a"))
+        assertEquals(FramePage.RepeatedNote(note("a")), director.page.value?.page)
+        assertTrue(director.page.value!!.isPicture)
+        director.onTimeOver()
+        assertNull(director.page.value)
+    }
+
+    @Test
+    fun `an unread note only needs its place on the display`() = runTest {
+        val director = director()
+        val desk = desk(director)
+        director.openIfAvailable(Interlude.OVERVIEW)
+        unread.value = listOf(note("a"))
+        runCurrent()
+        assertTrue(desk.repeat("a"))
+        runCurrent()
+        assertEquals(FramePage.Notes, director.page.value?.page)
+    }
 
     @Test
     fun `notes stay until the last one is confirmed`() = runTest {

@@ -38,12 +38,13 @@ class HolidaySource(
     suspend fun keyOf(place: WeatherPlace, language: String): String =
         keyOf(places.pointOf(place, language), language)
 
-    /** Returns what [parse] reads: the holidays from [today]'s month on, more than a year ahead. */
+    /** Returns what [parse] reads: the holidays of the year before [today]'s month, and of more than a year ahead. */
     suspend fun load(place: WeatherPlace, today: LocalDate, language: String): String {
         val point = places.pointOf(place, language)
         val region = regions.find(point, language)
-        val from = today.withDayOfMonth(1)
-        val until = from.plusMonths(MONTHS)
+        val month = today.withDayOfMonth(1)
+        val from = month.minusMonths(MONTHS_BACK)
+        val until = month.plusMonths(MONTHS)
         val answer = fetcher.fetchText(OpenHolidays.urlFor(region.country, from, until, language), credentials = null)
         val days = OpenHolidays.parse(answer, region.codes).map { StoredDay(it.date.toString(), it.name) }
         return Json.encodeToString(Stored(keyOf(point, language), region.town, region.codes, days))
@@ -76,5 +77,8 @@ class HolidaySource(
 
     private companion object {
         const val MONTHS = 14L
+
+        /** As long as the calendar can show notes. */
+        const val MONTHS_BACK = 12L
     }
 }

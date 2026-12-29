@@ -70,10 +70,15 @@ fun <T> List<T>.beside(current: T, swipe: Swipe): T? =
 
 /**
  * Turns to what comes before or after. A finger that swipes does nothing else; every other touch goes on
- * to the content. Without an [action], swipes mean nothing here.
+ * to the content. Without an [action], swipes mean nothing here, and none that begins where [isTaken]
+ * says so.
  */
 @Composable
-fun Modifier.swipes(axis: SwipeAxis = SwipeAxis.SIDEWAYS, action: ((Swipe) -> Unit)?): Modifier {
+fun Modifier.swipes(
+    axis: SwipeAxis = SwipeAxis.SIDEWAYS,
+    isTaken: (Offset) -> Boolean = { false },
+    action: ((Swipe) -> Unit)?,
+): Modifier {
     val latest by rememberUpdatedState(action)
     if (action == null) {
         return this
@@ -81,6 +86,9 @@ fun Modifier.swipes(axis: SwipeAxis = SwipeAxis.SIDEWAYS, action: ((Swipe) -> Un
     return pointerInput(axis) {
         awaitEachGesture {
             val down = awaitFirstDown(pass = PointerEventPass.Initial)
+            if (isTaken(down.position)) {
+                return@awaitEachGesture
+            }
             awaitSwipe(down, axis)?.let { swipe ->
                 latest?.invoke(swipe)
                 consumeRest()

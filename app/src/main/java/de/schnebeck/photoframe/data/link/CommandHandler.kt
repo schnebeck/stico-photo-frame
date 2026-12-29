@@ -38,6 +38,7 @@ class CommandHandler(
             is FrameCommand.ShowOwnPhoto -> shows.showOwnPhoto(client, command.name)
             is FrameCommand.ShowPhoto -> shows.showPhoto(command.id)
             is FrameCommand.ShowPage -> shows.showPage(command)
+            is FrameCommand.ShowNote -> shows.showNote(client, command)
             is FrameCommand.LeaveNote -> notes.leave(client, command, receivedAt)
             is FrameCommand.ChangeSettings -> changeSettings(command)
             is FrameCommand.SetFavorites -> photos.setFavorites(command)

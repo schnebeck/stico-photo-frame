@@ -34,6 +34,7 @@ import de.schnebeck.photoframe.data.link.CommandHandler
 import de.schnebeck.photoframe.data.link.CommandInbox
 import de.schnebeck.photoframe.data.link.FrameFacts
 import de.schnebeck.photoframe.data.link.LinkService
+import de.schnebeck.photoframe.data.link.MarksBackup
 import de.schnebeck.photoframe.data.link.NoteCommands
 import de.schnebeck.photoframe.data.link.PhotoBin
 import de.schnebeck.photoframe.data.link.PhotoCommands
@@ -108,6 +109,7 @@ class AppContainer(context: Context) {
     val marks by lazy { PhotoMarkStore(appContext.settingsStore) }
     val clients by lazy { ClientStore(appContext.settingsStore) }
     val access by lazy { ClientAccess(http, propfindParser, ShareApi(http), clients, credentials::current) }
+    val marksBackup by lazy { MarksBackup(marks, access) }
     val notes by lazy { NoteRepository(appContext.settingsStore, clients) }
     val remoteDisplay = RemoteDisplay()
     private val quietHours by lazy { QuietHours(remoteDisplay, settings) }

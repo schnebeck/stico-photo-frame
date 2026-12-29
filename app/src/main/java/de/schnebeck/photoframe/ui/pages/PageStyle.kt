@@ -82,6 +82,9 @@ class PageStyle(
 
     /** Margin of a note, and the size of its folded corner. */
     val slipPadding: Dp = 22.dp * scale
+
+    /** How far a loose note stands off from what lies below it. */
+    val slipHeight: Dp = 6.dp * scale
     val listRow: Dp = 62.dp * scale
 
     /** One line below a photo. */

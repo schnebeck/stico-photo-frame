@@ -7,6 +7,7 @@ package de.schnebeck.photoframe.data.link
 
 import de.schnebeck.photoframe.data.db.PhotoRepository
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.notes.StoredNote
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.Outcome
 import de.schnebeck.photoframe.link.Reply
@@ -42,6 +43,10 @@ class ShowCommands(
     }
 
     suspend fun showPage(command: FrameCommand.ShowPage): Reply = onDisplay { it.showPage(command.page) }
+
+    /** The key holds the client, so nobody can call up the note of somebody else. */
+    suspend fun showNote(client: ClientRecord, command: FrameCommand.ShowNote): Reply =
+        onDisplay { it.showNote(StoredNote.keyOf(client.id, command.id)) }
 
     private suspend fun show(photo: Photo): Reply = onDisplay {
         it.showPhoto(photo)

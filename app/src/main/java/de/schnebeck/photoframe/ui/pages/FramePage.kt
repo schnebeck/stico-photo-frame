@@ -9,6 +9,7 @@ import de.schnebeck.photoframe.domain.info.NewsScope
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.InterludeSettings
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.domain.notes.FrameNote
 import de.schnebeck.photoframe.ui.common.Swipe
 import de.schnebeck.photoframe.ui.common.beside
 import java.time.LocalDate
@@ -44,6 +45,9 @@ sealed class FramePage(
 
     /** Notes somebody has already confirmed. */
     data object KeptNotes : FramePage(patience = 2)
+
+    /** One of the confirmed notes, which its sender wants to be seen once more. */
+    data class RepeatedNote(val note: FrameNote) : FramePage(patience = 2)
 
     /** Quote and picture of the day; the page ends together with its scene. */
     data object Quote : FramePage(interlude = Interlude.QUOTE)

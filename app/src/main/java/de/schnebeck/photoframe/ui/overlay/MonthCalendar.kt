@@ -44,24 +44,31 @@ private const val PLATE_CORNER_PERCENT = 22
 
 /** Days of one month that stand out in the calendar. */
 @Immutable
-class CalendarMarks(private val birthdays: Set<Int>, private val holidays: Set<Int>) {
-    val all: Set<Int> = birthdays + holidays
+class CalendarMarks(
+    private val birthdays: Set<Int>,
+    private val holidays: Set<Int>,
+    private val notes: Set<Int>,
+) {
+    val all: Set<Int> = birthdays + holidays + notes
 
     fun isBirthday(day: Int): Boolean = day in birthdays
 
     fun isHoliday(day: Int): Boolean = day in holidays
 
+    fun hasNote(day: Int): Boolean = day in notes
+
     companion object {
         fun of(days: SpecialDays, month: YearMonth, withBirthdays: Boolean) = CalendarMarks(
             birthdays = if (withBirthdays) days.birthdaysIn(month) else emptySet(),
             holidays = days.holidaysIn(month),
+            notes = days.notesIn(month),
         )
     }
 }
 
 /**
  * Month of [today]: today in a red frame, birthdays marked by hand, holidays on a red plate, Sundays
- * in red.
+ * in red, and a small note at the corner of the days that had one.
  * The marks have the size [cell]; a day takes up and can be touched over the whole [cellWidth].
  */
 @Composable
@@ -138,7 +145,8 @@ fun DayCell(date: LocalDate, isToday: Boolean, marks: CalendarMarks, style: Over
     val plate = Modifier.background(ground, RoundedCornerShape(PLATE_CORNER_PERCENT))
     val marker = if (isBirthday) Modifier.textMarker(date.hashCode()) else Modifier
     val frame = if (isToday) Modifier.todayFrame(style.ink.today, rememberGlow()) else Modifier
-    val area = Modifier.padding(cell / MARK_MARGIN_DIVISOR).then(plate).then(marker).then(frame)
+    val slip = if (marks.hasNote(day)) Modifier.noteCorner() else Modifier
+    val area = Modifier.padding(cell / MARK_MARGIN_DIVISOR).then(plate).then(marker).then(frame).then(slip)
     CalendarCell(day.toString(), text, cell, area)
 }
 

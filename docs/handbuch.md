@@ -163,7 +163,12 @@ sieht auf dem Handy, wann das war.
   späteren nach dem Bestätigen der ersten. Ein Tipp bestätigt nur, was gerade zu sehen ist.
 - In den ersten zwei Sekunden zählt ein Tipp nicht. So bestätigt niemand eine Notiz, die gerade erst
   erschienen ist.
-- Gelesene Notizen liegen unter *Mehr … → Notizen*, je Teilnehmer die letzten 20.
+- Gelesene Notizen bleiben ein Jahr auf dem Rahmen. Sie liegen unter *Mehr … → Notizen*, und im Kalender klebt an
+  jedem Tag, an dem eine Notiz ankam, ein kleiner gelber Zettel. Ein Tipp auf den Tag öffnet das Kalenderblatt, daneben
+  kleben die Notizen dieses Tages. Sind es mehrere, liegen sie auf einem Stapel: Ein Tipp oder ein Wisch nimmt die
+  oberste ab und bringt die nächste zum Vorschein.
+- Von selbst erscheint eine gelesene Notiz nicht wieder. Wer sie geschrieben hat, kann sie vom Handy aus noch einmal
+  zeigen. Sie steht dann wie jede andere Seite 45 Sekunden da und muss nicht bestätigt werden.
 - Von einem Teilnehmer nimmt der Rahmen höchstens zehn ungelesene Notizen an.
 - Die Notizen liegen auf dem Gerät und überstehen einen Neustart. Wird ein Teilnehmer ausgeschlossen,
   verschwinden auch seine Notizen.
@@ -201,9 +206,10 @@ Der Rahmen legt im Konto den Ordner `Stico-Photoframe` an und schreibt nur dort:
 | `Stico-Photoframe/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos und Videos |
 | `Stico-Photoframe/<Rahmen>/clients/<Teilnehmer>/commands` und `replies` | Aufträge und Antworten, nur für kurze Zeit |
 | `Stico-Photoframe/<Rahmen>/catalog` | Liste und kleine Vorschaubilder aller Fotos, lesbar nur für Verwalter |
+| `Stico-Photoframe/<Rahmen>/marks.json` | Liste der Lieblingsfotos und der ausgeblendeten Fotos |
 | `Stico-Photoframe/<Rahmen>/probe.json` | Testdatei für Client Push, nur für einen Augenblick |
 
-Ohne Teilnehmer schreibt der Rahmen nichts in die Nextcloud.
+Ohne Teilnehmer und ohne Lieblingsfotos oder ausgeblendete Fotos schreibt der Rahmen nichts in die Nextcloud.
 
 ## Fotokalender
 
@@ -221,13 +227,14 @@ es dazu:
   Platz.
 
 Auf Wunsch zeigt der Rahmen klein links oben im Kalender, das wievielte Bild der Serie läuft, etwa
-„Bild 12 / 348“. Der *Bildzähler* lässt sich unter *Einstellungen → Einblendungen* und vom Handy aus
+„Bild 12 / 348“. Der *Bildzähler* lässt sich unter *Einstellungen → Einblendungen* und vom Handy aus
 einschalten. Eine Serie ist ein Durchlauf durch alle Bilder des gewählten Ordners. Bei zufälliger
 Reihenfolge zählt ein Lieblingsfoto so oft, wie es darin vorkommt, und ein Paar aus zwei Hochformaten
 zählt als ein Bild.
 
 Im Kalender steht der heutige Tag in einem roten Rahmen, der sanft leuchtet. Geburtstage sind wie mit
-einem Textmarker angestrichen, Feiertage haben ein rotes Feld.
+einem Textmarker angestrichen, Feiertage haben ein rotes Feld, und an Tagen mit einer Notiz klebt ein kleiner
+gelber Zettel.
 
 ### Geburtstage
 
@@ -338,9 +345,13 @@ Ein Tipp auf das Foto bringt die Knöpfe. Mit ihnen bekommt es ein Herz oder wir
 - **Nicht mehr zeigen**: Das Foto verschwindet nach einer Rückfrage aus der Diashow. In der Nextcloud
   bleibt es unverändert. Unter *Einstellungen → Diashow* lässt es sich wieder zeigen.
 
-Herzen und ausgeblendete Fotos merkt sich nur dieses Gerät. Verwalter können beides vom Handy aus
-setzen und zurücknehmen. Der QR-Code zum Übertragen enthält sie nicht, und die Anmeldung mit einem anderen
-Konto löscht sie.
+Verwalter können beides vom Handy aus setzen und zurücknehmen. Wer ein Foto geschickt hat, sieht auf dem Handy, ob es
+am Rahmen ein Herz bekommen hat.
+
+Herzen und ausgeblendete Fotos stehen auf dem Gerät und als Kopie in der Nextcloud. Wird ein Tablet mit demselben
+Konto neu eingerichtet, holt es sie sich von dort, noch bevor das erste Foto läuft. Gemerkt wird der Platz eines
+Fotos: Wer es in der Nextcloud verschiebt oder umbenennt, muss das Herz neu vergeben. Meldet sich der Rahmen mit
+einem anderen Konto an, gelten die Markierungen dieses Kontos.
 
 ## Bedienen
 
@@ -350,7 +361,7 @@ Es gibt eine Regel: antippen, was man meint.
 | --- | --- |
 | das Foto | die Knöpfe um das Foto |
 | Monat oder Uhrzeit | der Überblick |
-| einen Tag im Kalender | das Kalenderblatt dieses Tages mit Geburtstagen und Feiertagen |
+| einen Tag im Kalender | das Kalenderblatt dieses Tages mit Geburtstagen, Feiertagen und Notizen |
 | das Wetter | die Wetterseite |
 | das nächste Ereignis | das Kalenderblatt seines Tages |
 
@@ -373,7 +384,7 @@ auch Knöpfe.
 
 Auf dem Kalenderblatt führt Wischen nach links oder rechts zum nächsten oder vorigen Tag, an dem etwas ist. Wischt man
 auf dem Blatt nach oben, schlägt es zum nächsten Tag um, nach unten zum vorigen. So kommt man vom Anfang des Monats bis
-ein Jahr voraus.
+ein Jahr voraus, und zurück bis in den Monat der ältesten Notiz.
 
 Jede Seite hat unten den Knopf *Zurück zum Foto*. Seiten und Leisten verschwinden ohne Berührung von selbst.
 Nur eine ungelesene Notiz bleibt stehen, bis jemand auf den Bildschirm tippt.
@@ -500,7 +511,8 @@ Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist
 - Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
 
 Wer vom einen zum anderen wechselt, muss die App vorher deinstallieren. Auf dem Tablet gehen dabei Zugang,
-Einstellungen, Herzen und ausgeblendete Fotos verloren, in der Nextcloud bleibt alles, wie es ist. So gelingt der Umzug:
+Einstellungen und Notizen verloren, in der Nextcloud bleibt alles, wie es ist. Herzen und ausgeblendete Fotos kommen von
+dort zurück. So gelingt der Umzug:
 
 1. Unter *Einstellungen → Teilnehmer* alle Teilnehmer ausschließen, ihre Fotos aber nicht löschen. Damit verschwinden
    die Freigabelinks aus der Nextcloud, die sonst übrig blieben.

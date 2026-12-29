@@ -29,6 +29,7 @@ import de.schnebeck.photoframe.domain.model.OverlayPosition
 import de.schnebeck.photoframe.domain.model.OverlaySettings
 import de.schnebeck.photoframe.domain.model.Photo
 import de.schnebeck.photoframe.domain.model.WeatherPlace
+import de.schnebeck.photoframe.domain.notes.FrameNote
 import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.ui.common.LocalSampleInfo
 import de.schnebeck.photoframe.ui.common.containerFactory
@@ -65,9 +66,17 @@ fun rememberWeatherPlace(): WeatherPlace? {
     return place
 }
 
+/** Notes that somebody has read; the calendar marks their days. */
+@Composable
+fun rememberReadNotes(): List<FrameNote> {
+    LocalSampleInfo.current?.let { return it.notes }
+    val notes by overlayViewModel().notes.collectAsStateWithLifecycle()
+    return notes
+}
+
 @Composable
 private fun overlayViewModel(): OverlayViewModel =
-    viewModel(factory = containerFactory { OverlayViewModel(it.info, it.settings) })
+    viewModel(factory = containerFactory { OverlayViewModel(it.info, it.settings, it.notes) })
 
 /** All switched-on overlays at their places on a grid of three by three fields. */
 @Composable
@@ -79,7 +88,7 @@ fun OverlayLayer(
 ) {
     val info = rememberFrameInfo()
     val now = rememberCurrentMinute()
-    val days = rememberSpecialDays(info, now.toLocalDate())
+    val days = rememberSpecialDays(info, rememberReadNotes(), now.toLocalDate())
     BoxWithConstraints(modifier.fillMaxSize()) {
         val style = OverlayStyle.of(maxWidth, maxHeight)
         val isPortrait = maxHeight > maxWidth

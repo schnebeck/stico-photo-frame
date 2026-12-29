@@ -16,6 +16,7 @@ class PhotoFrameApp : Application() {
         super.onCreate()
         container = AppContainer(this)
         container.link.start()
+        container.marksBackup.start()
         container.night.start()
     }
 }

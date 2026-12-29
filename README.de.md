@@ -77,7 +77,7 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
     <td align="center"><img src="docs/screenshots/de/news.png" width="410" alt="Nachrichtenseite"><br><sub><b>Nachrichten</b><br>Schlagzeilen aus dem eigenen Bundesland, aus Deutschland und aus aller Welt</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/de/day.png" width="410" alt="Kalenderblatt"><br><sub><b>Kalenderblatt</b><br>Tippt man auf einen Tag, steht dort, wer Geburtstag hat und wie lange es noch hin ist.</sub></td>
+    <td align="center"><img src="docs/screenshots/de/day.png" width="410" alt="Kalenderblatt"><br><sub><b>Kalenderblatt</b><br>Tippt man auf einen Tag, stehen dort Geburtstage und Feiertage. Die Notizen des Tages kleben als Stapel daneben.</sub></td>
     <td align="center"><img src="docs/screenshots/de/dayline.png" width="410" alt="Tagesleiste unter dem Foto"><br><sub><b>Tagesleiste</b><br>Für alle, denen das Foto wichtiger ist als der Kalender</sub></td>
   </tr>
 </table>
@@ -92,7 +92,8 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
   das nächste Bild. Wer mehr sehen und hören will, tippt auf den durchgestrichenen Lautsprecher: Dann läuft dieses eine
   Video ganz und mit Ton. Der nächste Tipp macht es wieder still.
 - Fällt das Internet aus, läuft die Diashow einfach weiter, denn verkleinerte Kopien liegen auf dem Tablet.
-- Lieblingsfotos kommen öfter dran. Was man nicht mehr sehen mag, blendet man aus.
+- Lieblingsfotos kommen öfter dran. Was man nicht mehr sehen mag, blendet man aus. Beides liegt als Kopie in der
+  Nextcloud und ist nach einem Tabletwechsel gleich wieder da.
 - Die Fotos werden überblendet oder weitergeschoben, wenn man möchte mit langsamem Zoom. Ist im Foto ein Bildtext
   gespeichert, steht er dabei.
 - Das Tablet kann quer oder hochkant stehen. Uhr und Kalender haben ihren festen Platz, den Rest des Bildschirms bekommt
