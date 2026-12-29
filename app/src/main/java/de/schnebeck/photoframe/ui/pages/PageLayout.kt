@@ -55,7 +55,7 @@ fun PageLayout(
     val ground = Modifier
         .fillMaxSize()
         .background(colors.ground)
-        .swipes(swiped)
+        .swipes(action = swiped)
         .pointerInput(Unit) { swallowTouches() }
     BoxWithConstraints(ground) {
         val style = remember(maxWidth, maxHeight, colors, hasMenu) {

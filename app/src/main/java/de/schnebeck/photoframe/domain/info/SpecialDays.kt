@@ -45,6 +45,7 @@ data class AgendaMonth(
  */
 class SpecialDays private constructor(
     private val today: LocalDate,
+    private val known: ClosedRange<LocalDate>,
     private val days: List<SpecialDay>,
 ) {
     /** Today, if it is special, and the days to come. */
@@ -55,6 +56,9 @@ class SpecialDays private constructor(
     fun before(date: LocalDate): SpecialDay? = days.lastOrNull { it.date < date }
 
     fun after(date: LocalDate): SpecialDay? = days.firstOrNull { it.date > date }
+
+    /** The date [step] days away, or null where birthdays and holidays are unknown. */
+    fun dateBeside(date: LocalDate, step: Int): LocalDate? = date.plusDays(step.toLong()).takeIf { it in known }
 
     fun holidaysIn(month: YearMonth): Set<Int> = daysIn(month) { it.holidays.isNotEmpty() }
 
@@ -89,7 +93,7 @@ class SpecialDays private constructor(
             val days = (celebrated.keys + free.keys).sorted().map { date ->
                 SpecialDay(date, free[date].orEmpty(), celebrated[date].orEmpty().sortedBy { it.name })
             }
-            return SpecialDays(today, days)
+            return SpecialDays(today, start..end, days)
         }
     }
 }

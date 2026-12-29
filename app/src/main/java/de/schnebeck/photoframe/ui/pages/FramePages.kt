@@ -94,7 +94,7 @@ fun FramePageLayer(
     ) {
         val hands = Modifier
             .pageTouches(touches, isOpen = open != null, onTouch, onSwipe)
-            .swipes(onSwipe.takeIf { view.hasControls })
+            .swipes(action = onSwipe.takeIf { view.hasControls })
         val leaving = touches.swipe?.let(::slideAway) ?: fadeOut(tween(fadeMillis))
         Box(Modifier.fillMaxSize().then(hands)) {
             // Every opening has a content of its own, even if the same page is open already

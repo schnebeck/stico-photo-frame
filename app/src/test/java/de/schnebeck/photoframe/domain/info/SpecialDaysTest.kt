@@ -64,6 +64,15 @@ class SpecialDaysTest {
     }
 
     @Test
+    fun `single days lead as far as birthdays and holidays are known`() {
+        assertEquals(LocalDate.of(2026, 12, 28), days.dateBeside(today, 1))
+        assertEquals(LocalDate.of(2026, 12, 26), days.dateBeside(today, -1))
+        assertEquals(LocalDate.of(2027, 1, 1), days.dateBeside(LocalDate.of(2026, 12, 31), 1))
+        assertNull(days.dateBeside(LocalDate.of(2026, 12, 1), -1))
+        assertNull(days.dateBeside(LocalDate.of(2027, 12, 26), 1))
+    }
+
+    @Test
     fun `leap day birthdays are celebrated in every year`() {
         val leap = listOf(Birthday("Leap", MonthDay.of(2, 29), 2000))
         val common = SpecialDays.of(LocalDate.of(2027, 2, 1), leap, emptyList())

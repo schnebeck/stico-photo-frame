@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputChange
@@ -21,12 +22,12 @@ import kotlin.math.abs
 /** Way of the finger, 15 mm on the glass, that makes a swipe. The tap of an unsteady hand stays below it. */
 private val SwipeDistance = 96.dp
 
-/** A swipe goes at least this many times further sideways than up or down. */
+/** A swipe goes at least this many times further along its axis than across. */
 private const val FLATNESS = 2
 
 /** A movement of the finger that turns to what comes before or after. */
 enum class Swipe(val step: Int) {
-    /** To the left, as if the finger pulled in what comes next. */
+    /** To the left or up, as if the finger pulled in what comes next. */
     FORWARD(1),
     BACK(-1),
     ;
@@ -35,18 +36,30 @@ enum class Swipe(val step: Int) {
         get() = this == FORWARD
 }
 
+/** The two ways of the finger that can mean a swipe. */
+enum class SwipeAxis {
+    SIDEWAYS,
+    UPRIGHT,
+    ;
+
+    fun movement(way: Offset, distance: Float): Movement? = when (this) {
+        SIDEWAYS -> Movement.of(way.x, way.y, distance)
+        UPRIGHT -> Movement.of(way.y, way.x, distance)
+    }
+}
+
 /** What a finger does that has left its starting point. */
 sealed interface Movement {
-    data class Sideways(val swipe: Swipe) : Movement
+    data class Along(val swipe: Swipe) : Movement
 
     data object Other : Movement
 
     companion object {
         /** Returns null as long as the finger is so close to its starting point that it may still be a tap. */
-        fun of(x: Float, y: Float, distance: Float): Movement? = when {
-            abs(x) < distance && abs(y) < distance / FLATNESS -> null
-            abs(x) < FLATNESS * abs(y) -> Other
-            else -> Sideways(if (x < 0) Swipe.FORWARD else Swipe.BACK)
+        fun of(along: Float, across: Float, distance: Float): Movement? = when {
+            abs(along) < distance && abs(across) < distance / FLATNESS -> null
+            abs(along) < FLATNESS * abs(across) -> Other
+            else -> Along(if (along < 0) Swipe.FORWARD else Swipe.BACK)
         }
     }
 }
@@ -60,15 +73,15 @@ fun <T> List<T>.beside(current: T, swipe: Swipe): T? =
  * to the content. Without an [action], swipes mean nothing here.
  */
 @Composable
-fun Modifier.swipes(action: ((Swipe) -> Unit)?): Modifier {
+fun Modifier.swipes(axis: SwipeAxis = SwipeAxis.SIDEWAYS, action: ((Swipe) -> Unit)?): Modifier {
     val latest by rememberUpdatedState(action)
     if (action == null) {
         return this
     }
-    return pointerInput(Unit) {
+    return pointerInput(axis) {
         awaitEachGesture {
             val down = awaitFirstDown(pass = PointerEventPass.Initial)
-            awaitSwipe(down)?.let { swipe ->
+            awaitSwipe(down, axis)?.let { swipe ->
                 latest?.invoke(swipe)
                 consumeRest()
             }
@@ -77,15 +90,17 @@ fun Modifier.swipes(action: ((Swipe) -> Unit)?): Modifier {
 }
 
 /** Follows the finger until it has swiped. Returns null if it does something else or a second one comes. */
-suspend fun AwaitPointerEventScope.awaitSwipe(down: PointerInputChange): Swipe? {
+suspend fun AwaitPointerEventScope.awaitSwipe(
+    down: PointerInputChange,
+    axis: SwipeAxis = SwipeAxis.SIDEWAYS,
+): Swipe? {
     while (true) {
         val event = awaitPointerEvent(PointerEventPass.Initial)
         val finger = event.changes.singleOrNull()?.takeIf { it.id == down.id && it.pressed } ?: return null
-        val way = finger.position - down.position
-        when (val movement = Movement.of(way.x, way.y, SwipeDistance.toPx())) {
+        when (val movement = axis.movement(finger.position - down.position, SwipeDistance.toPx())) {
             null -> Unit
             Movement.Other -> return null
-            is Movement.Sideways -> {
+            is Movement.Along -> {
                 finger.consume()
                 return movement.swipe
             }

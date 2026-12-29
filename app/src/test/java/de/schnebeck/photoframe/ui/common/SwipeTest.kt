@@ -5,8 +5,10 @@
 
 package de.schnebeck.photoframe.ui.common
 
+import androidx.compose.ui.geometry.Offset
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class SwipeTest {
@@ -21,10 +23,10 @@ class SwipeTest {
 
     @Test
     fun `to the left comes the next one, to the right the one before`() {
-        assertEquals(Movement.Sideways(Swipe.FORWARD), movement(-100f, 20f))
-        assertEquals(Movement.Sideways(Swipe.BACK), movement(100f, -50f))
+        assertEquals(Movement.Along(Swipe.FORWARD), movement(-100f, 20f))
+        assertEquals(Movement.Along(Swipe.BACK), movement(100f, -50f))
         // A quick finger is far away with its first report
-        assertEquals(Movement.Sideways(Swipe.FORWARD), movement(-400f, 120f))
+        assertEquals(Movement.Along(Swipe.FORWARD), movement(-400f, 120f))
     }
 
     @Test
@@ -32,6 +34,25 @@ class SwipeTest {
         assertEquals(Movement.Other, movement(0f, 50f))
         assertEquals(Movement.Other, movement(-90f, -60f))
         assertEquals(Movement.Other, movement(200f, 150f))
+    }
+
+    @Test
+    fun `on the upright axis up brings the next one and down the one before`() {
+        fun upright(x: Float, y: Float) = SwipeAxis.UPRIGHT.movement(Offset(x, y), distance = 100f)
+        assertEquals(Movement.Along(Swipe.FORWARD), upright(20f, -100f))
+        assertEquals(Movement.Along(Swipe.BACK), upright(-50f, 100f))
+        assertEquals(Movement.Other, upright(100f, 20f))
+        assertNull(upright(-49f, 60f))
+    }
+
+    @Test
+    fun `one finger never swipes along both axes`() {
+        for (x in -300..300 step 25) {
+            for (y in -300..300 step 25) {
+                val movements = SwipeAxis.entries.map { it.movement(Offset(x.toFloat(), y.toFloat()), distance = 100f) }
+                assertTrue(movements.count { it is Movement.Along } <= 1, "$x, $y")
+            }
+        }
     }
 
     @Test

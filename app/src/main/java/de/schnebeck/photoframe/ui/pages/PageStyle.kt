@@ -89,6 +89,12 @@ class PageStyle(
     val shape = RoundedCornerShape(18.dp * scale)
     val leafShape = RoundedCornerShape(8.dp * scale)
 
+    /** Rings of the calendar leaf: their way above its edge, down to the holes, and from one to the next. */
+    val ringRise: Dp = 18.dp * scale
+    val ringDepth: Dp = 20.dp * scale
+    val ringDistance: Dp = 36.dp * scale
+    val ringWire: Dp = 10.dp * scale
+
     val title = text(44f, FontWeight.Bold)
     val tile = text(40f, FontWeight.Bold)
     val body = text(34f, FontWeight.Medium)
