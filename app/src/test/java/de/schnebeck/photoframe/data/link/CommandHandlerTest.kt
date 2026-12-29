@@ -14,6 +14,7 @@ import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.DavFolder
 import de.schnebeck.photoframe.link.DavItem
 import de.schnebeck.photoframe.link.DavListing
+import de.schnebeck.photoframe.link.DisplayMode
 import de.schnebeck.photoframe.link.FrameCommand
 import de.schnebeck.photoframe.link.Invitation
 import de.schnebeck.photoframe.link.Outcome
@@ -122,6 +123,12 @@ class CommandHandlerTest {
     }
 
     @Test
+    fun `everybody gets an answer to a greeting`() = runTest {
+        assertEquals(Outcome.DONE, handle(participant, FrameCommand.Greet).outcome)
+        assertEquals(Outcome.DONE, handle(manager, FrameCommand.Greet).outcome)
+    }
+
+    @Test
     fun `a manager can only invite participants`() = runTest {
         val invitation = Invitation("https://a.example", "token1234", "password1234", "Frame")
         coEvery { access.invite("Eve", ClientRole.PARTICIPANT, manager.id) } returns invitation
@@ -139,6 +146,7 @@ class CommandHandlerTest {
             canSwitchOff = true,
             reportGap = ReportGap.MUTE,
             restsUntil = Instant.ofEpochSecond(60),
+            display = DisplayMode.DARK,
         )
         val forParticipant = StatePublisher.stateFor(participant, config, current, sources, stored, facts)
         assertEquals(null, forParticipant.control)
@@ -146,6 +154,7 @@ class CommandHandlerTest {
         assertEquals(current.syncIntervalMinutes, forParticipant.looksEveryMinutes)
         assertEquals(ReportGap.MUTE, forParticipant.reportGap)
         assertEquals(60L, forParticipant.restsUntil)
+        assertEquals(DisplayMode.DARK, forParticipant.display)
         assertTrue(forParticipant.showsVideos)
         val silent = current.copy(slideshow = current.slideshow.copy(videos = VideoMode.OFF))
         assertFalse(StatePublisher.stateFor(participant, config, silent, sources, stored, facts).showsVideos)

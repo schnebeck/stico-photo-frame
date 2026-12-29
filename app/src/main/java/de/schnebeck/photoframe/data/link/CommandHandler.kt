@@ -34,6 +34,7 @@ class CommandHandler(
             return Reply(Outcome.NOT_ALLOWED)
         }
         return when (command) {
+            FrameCommand.Greet -> Reply(Outcome.DONE)
             is FrameCommand.ShowOwnPhoto -> shows.showOwnPhoto(client, command.name)
             is FrameCommand.ShowPhoto -> shows.showPhoto(command.id)
             is FrameCommand.ShowPage -> shows.showPage(command)

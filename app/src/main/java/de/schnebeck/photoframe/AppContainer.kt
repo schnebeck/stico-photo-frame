@@ -115,8 +115,8 @@ class AppContainer(context: Context) {
     }
     val pushAlarm by lazy { PushAlarm(PushConnection(http)) }
     private val facts: Flow<FrameFacts> by lazy {
-        combine(pushAlarm.gap, night.until) { gap, until ->
-            FrameFacts(lightSensor.isAvailable, night.isPossible, gap, until)
+        combine(pushAlarm.gap, night.until, remoteDisplay.mode) { gap, until, display ->
+            FrameFacts(lightSensor.isAvailable, night.isPossible, gap, until, display)
         }
     }
     val link by lazy {

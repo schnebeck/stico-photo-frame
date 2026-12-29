@@ -14,6 +14,7 @@ import de.schnebeck.photoframe.domain.model.VideoMode
 import de.schnebeck.photoframe.domain.notes.NoteBook
 import de.schnebeck.photoframe.link.ClientRole
 import de.schnebeck.photoframe.link.DavFolder
+import de.schnebeck.photoframe.link.DisplayMode
 import de.schnebeck.photoframe.link.FrameControl
 import de.schnebeck.photoframe.link.FrameFolder
 import de.schnebeck.photoframe.link.FrameState
@@ -32,6 +33,7 @@ data class FrameFacts(
     /** Why the cloud does not report changes to the frame; null if it does. */
     val reportGap: ReportGap? = null,
     val restsUntil: Instant? = null,
+    val display: DisplayMode? = null,
 )
 
 /** Tells every client the state of the frame, each one only what its role may know. */
@@ -89,6 +91,7 @@ class StatePublisher(
                 reportGap = facts.reportGap,
                 restsUntil = facts.restsUntil?.epochSecond,
                 showsVideos = settings.slideshow.videos != VideoMode.OFF,
+                display = facts.display,
             )
         }
 

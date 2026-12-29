@@ -7,9 +7,14 @@ package de.schnebeck.photoframe.data.link
 
 import de.schnebeck.photoframe.domain.model.Interlude
 import de.schnebeck.photoframe.domain.model.Photo
+import de.schnebeck.photoframe.link.DisplayMode
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 /** The running slideshow, as far as clients can control it. */
 interface DisplayTarget {
@@ -32,6 +37,18 @@ class RemoteDisplay {
     var isAwake: Boolean = true
         private set
 
+    private val isVisible = MutableStateFlow(false)
+    private val isDark = MutableStateFlow(false)
+
+    /** What the clients learn about the display. */
+    val mode: Flow<DisplayMode> = combine(isVisible, isDark) { visible, dark ->
+        when {
+            !visible -> DisplayMode.OFF
+            dark -> DisplayMode.DARK
+            else -> DisplayMode.ON
+        }
+    }.distinctUntilChanged()
+
     private val mutableWakes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     /** Emits whenever a client wants the dark frame to go on for a while. */
@@ -49,6 +66,15 @@ class RemoteDisplay {
 
     fun onAwakeChanged(value: Boolean) {
         isAwake = value
+    }
+
+    /** Whether the window of the frame is on display at all. */
+    fun onVisibleChanged(value: Boolean) {
+        isVisible.value = value
+    }
+
+    fun onDarkChanged(value: Boolean) {
+        isDark.value = value
     }
 
     fun wake() {

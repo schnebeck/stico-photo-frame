@@ -104,6 +104,9 @@ class StandbyViewModel(
         wokenAtMillis.value = SystemClock.elapsedRealtime()
     }
 
+    /** The clients shall know whether the frame shows something. */
+    fun onDarkChanged(isDark: Boolean) = display.onDarkChanged(isDark)
+
     /** The sensor is silent while nothing changes, so the last reading is evaluated every second. */
     private fun lightStates(settings: LightSettings): Flow<LightState> {
         val machine = LightStateMachine(settings)

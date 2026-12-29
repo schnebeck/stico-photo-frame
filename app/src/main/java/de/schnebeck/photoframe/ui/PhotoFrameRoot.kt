@@ -121,7 +121,10 @@ private fun FramePages(windowController: WindowController) {
     val isDark = standby.isStandby && page == Page.SLIDESHOW
     val restEnd = standby.restEnd?.takeIf { isDark }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { standbyViewModel.onStart() }
-    LaunchedEffect(isDark) { windowController.setStandby(isDark) }
+    LaunchedEffect(isDark) {
+        windowController.setStandby(isDark)
+        standbyViewModel.onDarkChanged(isDark)
+    }
     LaunchedEffect(restEnd) { standbyViewModel.rest(restEnd) { windowController.setAlwaysOn(!it) } }
     val closePage = {
         standbyViewModel.onWake()

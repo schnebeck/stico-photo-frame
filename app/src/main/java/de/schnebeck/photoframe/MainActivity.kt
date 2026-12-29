@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         container.frontKeeper.onVisible()
+        container.remoteDisplay.onVisibleChanged(true)
         container.link.onVisibleChanged(true)
     }
 
@@ -55,6 +56,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         container.frontKeeper.onHidden()
+        container.remoteDisplay.onVisibleChanged(false)
         container.link.onVisibleChanged(false)
     }
 
