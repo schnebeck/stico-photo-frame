@@ -5,4 +5,4 @@
 
 [submodule "core"]
 	path = core
-	url = ../photo-frame-core
+	url = ../stico-core

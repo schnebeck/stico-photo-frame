@@ -1,9 +1,9 @@
-# Handbuch des Fotorahmens
+# Handbuch zu Stico Photo Frame
 
 Was die beiden Apps können, für wen sie gedacht sind und was sie brauchen, steht in der
-[README](../README.de.md). Dieses Handbuch beschreibt Einrichten, Bedienen und Bauen des Fotorahmens. Die App
-für das Handy hat ein eigenes
-[Handbuch](https://github.com/schnebeck/photo-frame-companion/blob/main/docs/handbuch.md).
+[README](../README.de.md). Dieses Handbuch beschreibt Einrichten, Bedienen und Bauen der App für das
+Tablet, kurz: des Rahmens. *Stico Frame Control* hat ein eigenes
+[Handbuch](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md).
 
 ## Einrichten
 
@@ -58,7 +58,7 @@ eingestellt.
 Die Bildunterschrift stammt aus den XMP-Daten des Bildes, zuerst aus `dc:description`, sonst aus
 `dc:title`. Fehlt beides, erscheint auf Wunsch der Monat der Aufnahme.
 
-## Teilnehmer und der Rahmen-Begleiter
+## Teilnehmer und Stico Frame Control
 
 ### Voraussetzungen
 
@@ -74,8 +74,8 @@ Die Bildunterschrift stammt aus den XMP-Daten des Bildes, zuerst aus `dc:descrip
 
 ### Einladen
 
-*Einstellungen → Teilnehmer → Teilnehmer einladen* zeigt einen QR-Code, den die eingeladene Person im
-Rahmen-Begleiter scannt. Ein Handy kann mehrere Rahmen kennen. Das Passwort der Nextcloud verlässt den
+*Einstellungen → Teilnehmer → Teilnehmer einladen* zeigt einen QR-Code, den die eingeladene Person mit
+Stico Frame Control scannt. Ein Handy kann mehrere Rahmen kennen. Das Passwort der Nextcloud verlässt den
 Rahmen dabei nicht: Jede Person bekommt einen eigenen Freigabelink mit eigenem Passwort, der nur zu ihrem
 Ordner führt.
 
@@ -109,14 +109,15 @@ Ausschließen geht nur am Rahmen, damit ein gestohlenes Handy nicht seinerseits 
 
 ### Fotos vom Handy
 
-Wie man Fotos schickt und verwaltet, beschreibt das
-[Handbuch des Rahmen-Begleiters](https://github.com/schnebeck/photo-frame-companion/blob/main/docs/handbuch.md). Aus dem Ordner eines Teilnehmers übernimmt der Rahmen die 500 neuesten Fotos.
+Wie man Fotos schickt und verwaltet, beschreibt das [Handbuch zu Stico Frame
+Control](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md). Aus dem Ordner eines
+Teilnehmers übernimmt der Rahmen die 500 neuesten Fotos.
 
 ### Notizen vom Handy
 
 Eine Notiz hat höchstens 300 Zeichen in höchstens zehn Zeilen. Sie erscheint auf dem Rahmen wie ein gelber
 Zettel mit Absender und Empfangszeit und bleibt stehen, bis jemand auf den Bildschirm tippt. Der Absender
-sieht im Rahmen-Begleiter, wann das war.
+sieht auf dem Handy, wann das war.
 
 - Mehrere Notizen stehen untereinander, die älteste oben. Passen nicht alle auf den Bildschirm, folgen die
   späteren nach dem Bestätigen der ersten. Ein Tipp bestätigt nur, was gerade zu sehen ist.
@@ -138,7 +139,7 @@ kleine Datei `probe.json` in seinen Ordner, löscht sie gleich wieder und wartet
 dazu. Bricht die Verbindung oft ab, prüft er erst zehn Minuten nach der letzten Meldung wieder.
 
 Ohne Meldungen kommen Fotos und Notizen erst mit dem nächsten Abgleich an, voreingestellt alle 30 Minuten, und
-sofort zeigen geht nicht. *Einstellungen → Teilnehmer* nennt den Grund, ebenso der Rahmen-Begleiter:
+sofort zeigen geht nicht. *Einstellungen → Teilnehmer* nennt den Grund, ebenso die Handy-App:
 
 | Hinweis | Ursache | Der Rahmen versucht es wieder |
 | --- | --- | --- |
@@ -166,14 +167,16 @@ Ohne Teilnehmer schreibt der Rahmen nichts in die Nextcloud.
 
 ## Fotokalender
 
-In der Ansicht *Fotokalender* liegt das Foto auf einer Kalenderseite. Unter *Einstellungen →
-Darstellung* gibt es dazu:
+In der Ansicht *Fotokalender* teilen sich Foto und Kalender den Bildschirm. Unter *Einstellungen → Darstellung* gibt
+es dazu:
 
 - **Tagesleiste**: ein schmaler Streifen unter dem Foto mit Monat, Wochentag, Uhrzeit und allen Tagen.
   Wetter und Ereignisse stehen im Überblick.
-- **Monatsblatt**: eine Zeile je Woche, dazu Uhr, Wetter und das nächste Ereignis. Der Rahmen rechnet
-  für jedes Foto aus, ob es mit den Angaben links oder unten größer wird.
+- **Monatsblatt**: eine Zeile je Woche, dazu Uhr, Wetter und das nächste Ereignis. Im Querformat steht es immer
+  links und nimmt ein Viertel der Breite ein, im Hochformat steht es unten auf einem Drittel der Höhe.
 - helles oder dunkles Papier
+- **Hintergrund**: Kein Foto passt immer genau auf seinen Platz. Was daneben, darüber oder darunter frei bleibt, füllt
+  der Rahmen mit der *Randfarbe* oder mit einem weichgezeichneten Ausschnitt des Fotos.
 - **Foto auf dem ganzen Bildschirm**: Die Angaben liegen dann auf dem Foto, jede an einem wählbaren
   Platz.
 
@@ -296,8 +299,12 @@ Ein Tipp auf das Foto in der Mitte macht es wieder groß. Auf einer Seite, die v
 erscheint, bringt ein Tipp dieselben Leisten, nur ohne Herz und *Nicht mehr zeigen*.
 
 Wer mag, blättert durch Wischen: Nach links kommt das nächste Foto, nach rechts das vorige. Das geht auch auf
-Seiten mit mehreren Teilen, etwa bei Wetter und Nachrichten. Nötig ist es nie, denn zu jedem Wischen gibt es
-einen Knopf.
+Seiten mit mehreren Teilen, etwa bei Wetter und Nachrichten. Nötig ist es nie, denn dafür gibt es
+auch Knöpfe.
+
+Auf dem Kalenderblatt führt Wischen nach links oder rechts zum nächsten oder vorigen Tag, an dem etwas ist. Wischt man
+auf dem Blatt nach oben, schlägt es zum nächsten Tag um, nach unten zum vorigen. So kommt man vom Anfang des Monats bis
+ein Jahr voraus.
 
 Jede Seite hat unten den Knopf *Zurück zum Foto*. Seiten und Leisten verschwinden ohne Berührung von selbst.
 Nur eine ungelesene Notiz bleibt stehen, bis jemand auf den Bildschirm tippt.
@@ -383,26 +390,26 @@ Tages, Tagesschau, SPIEGEL und Wikipedia nur für die Nachrichten:
 
 ## Bauen
 
-Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Was der Rahmen mit dem
-Rahmen-Begleiter teilt, liegt in der Bibliothek [`photo-frame-core`](https://github.com/schnebeck/photo-frame-core). Sie ist als Git-Submodul im Ordner
+Nötig sind ein JDK ab Version 17 und das Android-SDK mit der Plattform 37. Was der Rahmen mit der Handy-App teilt,
+liegt in der Bibliothek [`stico-core`](https://github.com/schnebeck/stico-core). Sie ist als Git-Submodul im Ordner
 `core` eingebunden:
 
 ```sh
-git clone --recurse-submodules https://github.com/schnebeck/photo-frame.git
-cd photo-frame
+git clone --recurse-submodules https://github.com/schnebeck/stico-photo-frame.git
+cd stico-photo-frame
 ./gradlew testDebugUnitTest assembleDebug   # Tests und Testfassung
 ./gradlew assembleRelease                   # verkleinerte Fassung für das Gerät
 python3 core/tools/check_l10n.py            # Rechtschreibung der Umlaute und Zeichensatz
-adb install -r app/build/outputs/apk/release/photo-frame-*-release.apk
+adb install -r app/build/outputs/apk/release/stico-photo-frame-*-release.apk
 ```
 
 Wer an der Bibliothek arbeitet, baut mit einer Arbeitskopie an anderer Stelle:
 
 ```sh
-./gradlew -Pphotoframe.core=../photo-frame-core testDebugUnitTest
+./gradlew -Pphotoframe.core=../stico-core testDebugUnitTest
 ```
 
-Rahmen und Rahmen-Begleiter tragen dieselbe Versionsnummer. Sie steht in `app/build.gradle.kts`.
+Beide Apps tragen dieselbe Versionsnummer. Sie steht in `app/build.gradle.kts`.
 
 Bleibt `adb install` unter Android 7 stehen, hilft die zusätzliche Angabe `--no-streaming`.
 
@@ -410,10 +417,10 @@ Bleibt `adb install` unter Android 7 stehen, hilft die zusätzliche Angabe `--no
 
 Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist wie die installierte App.
 
-- Die [Pakete zum Herunterladen](https://github.com/schnebeck/photo-frame/releases) sind mit dem Schlüssel des Projekts
-  signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
-  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`.
-  Prüfen lässt er sich mit `apksigner verify --print-certs <Paket>`.
+- Die [Pakete zum Herunterladen](https://github.com/schnebeck/stico-photo-frame/releases) sind mit dem Schlüssel des
+  Projekts signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
+  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`. Prüfen lässt er
+  sich mit `apksigner verify --print-certs <Paket>`.
 - Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
 
 Wer vom einen zum anderen wechselt, muss die App vorher deinstallieren. Auf dem Tablet gehen dabei Zugang,

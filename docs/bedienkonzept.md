@@ -74,8 +74,10 @@ das Foto Platz, dann kommen die Nachbarfotos; auf dem Rückweg gehen sie zuerst.
 
 ## Wischen als Abkürzung
 
-Wer es vom Handy kennt, blättert durch Wischen. Nötig ist es nie: Zu jedem Wischen gibt es einen Knopf,
-deshalb weist auf dem Rahmen auch nichts darauf hin.
+Wer es vom Handy kennt, blättert durch Wischen. Nötig ist es nie, deshalb weist auf dem Rahmen auch nichts darauf
+hin. Fast überall gibt es dafür einen Knopf. Nur einzelne Tage schlägt man auf dem Kalenderblatt allein durch Wischen
+um. Ohne Wischen führen *Davor* und *Danach* zu den Tagen, an denen etwas ist, und der Kalender neben dem Foto zu
+jedem Tag des Monats.
 
 | Wischen auf | Es erscheint |
 | --- | --- |
@@ -83,12 +85,15 @@ deshalb weist auf dem Rahmen auch nichts darauf hin.
 | Foto mit den Knöpfen | das Nachbarfoto, alle Fotos rücken weiter, die Knöpfe bleiben |
 | Seite zwischen den Fotos | der nächste Teil der Seite, nach dem letzten das nächste Foto |
 | Wetter, Nachrichten, Listen, gelesene Notizen | der nächste oder vorige Teil |
-| Kalenderblatt | der nächste oder vorige Tag, an dem etwas ist |
+| Kalenderblatt, zur Seite | der nächste oder vorige Tag, an dem etwas ist |
+| Kalenderblatt, nach oben oder unten | der nächste oder vorige Tag, das Blatt schlägt um |
 
 - Nach links kommt das Nächste, nach rechts das Vorige. Der Inhalt bewegt sich mit der Hand. Am Ende einer
   Reihe gibt er nur ein wenig nach.
-- Als Wischen zählt erst ein Weg von 15 Millimetern, der mindestens doppelt so weit zur Seite führt wie nach
-  oben oder unten. Wer beim Tippen verrutscht, hat trotzdem getippt.
+- Auf dem Kalenderblatt führt der Weg nach oben zum nächsten Tag: Das Blatt klappt hoch und verschwindet über der
+  Spirale. Nach unten kommt das vorige Blatt wieder herunter.
+- Als Wischen zählt erst ein Weg von 15 Millimetern. Er muss mindestens doppelt so weit zur Seite führen wie nach
+  oben oder unten, beim Umschlagen umgekehrt. Wer beim Tippen verrutscht, hat trotzdem getippt.
 - Ein versehentliches Wischen richtet nichts an. Das Foto von eben ist eine Bewegung entfernt, und die
   Diashow läuft weiter.
 - Eine ungelesene Notiz reagiert nicht auf Wischen. Wer blättern will, hat sie noch nicht gelesen.
@@ -117,8 +122,13 @@ Das Foto ist die Hauptsache. Was dauerhaft daneben steht, muss seinen Platz wert
   Titelzeile nennt Monat, Wochentag und Uhrzeit, darunter stehen alle Tage. Wetter und Ereignisse ändern
   sich selten und haben ihren Platz auf der Seite *Überblick*, dort dafür groß.
 - **Monatsblatt**: aufgebaut wie ein Wandkalender. Uhrzeit und Wetter stehen oben, der Monat nimmt die
-  ganze Breite ein, das Ereignis steht unten. Unter einem hochkanten Foto liegen die Angaben neben dem
-  Monat.
+  ganze Breite ein, das Ereignis steht unten. Auf einem hochkant stehenden Rahmen liegen die Angaben neben
+  dem Monat.
+
+Der Kalender behält seinen Platz und seine Größe, egal welches Foto gerade läuft: im Querformat links ein Viertel der
+Breite, im Hochformat unten ein Drittel der Höhe. So findet der Blick die Uhr immer an derselben Stelle, und beim
+Wechsel bewegt sich nur das Foto. Den Rest des Bildschirms bekommt das Foto ganz, ohne Rand. Passt sein Format nicht
+genau, füllt der eingestellte Hintergrund die Lücke.
 
 Der Bildzähler ist eine Zugabe für alle, die wissen wollen, wie weit die Serie ist, und deshalb ab Werk
 aus. Er steht klein und in gedämpfter Farbe links oben: in der Tagesleiste neben dem Monat, wo sonst
@@ -165,10 +175,12 @@ So erfährt auch jemand davon, der den Rahmen nie berührt.
 
 ## Kalenderblatt
 
-Das Blatt sieht aus wie ein Abreißkalender: Monat, große Zahl, Wochentag. Darunter steht, wie weit der Tag
-entfernt liegt, zum Beispiel „in 3 Tagen“, und am unteren Rand die Kalenderwoche. Alles, was den Tag selbst
-beschreibt, steht damit auf dem Blatt. Daneben steht nur, was an dem Tag ist. Je weniger Einträge ein Tag
-hat, desto größer stehen sie. Ein Tag ohne Eintrag sagt das ausdrücklich und nennt den nächsten.
+Das Blatt hängt an einer Spirale wie bei einem Wandkalender. Oben im roten Streifen steht der Monat, darunter die
+Kalenderwoche, dann groß der Tag. Wie weit er entfernt ist, zum Beispiel „in 3 Tagen“, steht unter dem Blatt. Das hängt
+nämlich davon ab, welcher Tag heute ist, und gehört deshalb nicht auf das Papier.
+
+Neben dem Blatt steht nur, was an dem Tag ist. Je weniger Einträge ein Tag hat, desto größer stehen sie. Ist an einem
+Tag nichts, steht das ausdrücklich da, zusammen mit dem nächsten Ereignis.
 
 ## Geburtstage und Feiertage
 
@@ -247,6 +259,8 @@ bleibt wie dieser hängen, bis jemand sie abnimmt.
 
 ## Quellen
 
-- [W3C: Summary of Research on Touch/Pointer Target Size](https://www.w3.org/WAI/GL/mobile-a11y-tf/wiki/Summary_of_Research_on_Touch/Pointer_Target_Size)
-- [Jin, Plocher, Kiff 2007: Touch Screen User Interfaces for Older Adults](https://www.springerprofessional.de/en/touch-screen-user-interfaces-for-older-adults-button-size-and-sp/2824982)
+- [W3C: Summary of Research on Touch/Pointer Target
+  Size](https://www.w3.org/WAI/GL/mobile-a11y-tf/wiki/Summary_of_Research_on_Touch/Pointer_Target_Size)
+- [Jin, Plocher, Kiff 2007: Touch Screen User Interfaces for Older
+  Adults](https://www.springerprofessional.de/en/touch-screen-user-interfaces-for-older-adults-button-size-and-sp/2824982)
 - [WCAG 2.2, Kriterium 1.4.6: Contrast (Enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced)

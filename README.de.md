@@ -1,26 +1,31 @@
 <p align="right"><a href="README.md">English</a></p>
 
-# Fotorahmen für Nextcloud
+# Stico Photo Frame
 
-Ein Tablet im Wohnzimmer, darauf die Fotos der Familie: Der **Fotorahmen** holt sie aus der eigenen Nextcloud und
-zeigt daneben Uhrzeit, Kalender, Wetter und die nächsten Geburtstage. Nachschub kommt vom Handy. Wer eingeladen ist,
-schickt mit dem **Rahmen-Begleiter** Fotos und kurze Notizen auf den Rahmen, vom Sofa aus oder aus dem Urlaub.
+**Der Fotorahmen für die Nextcloud**
+
+„Guck mal, Oma!“ Eben erst auf dem Spielplatz aufgenommen, und schon steht das Foto bei ihr im Wohnzimmer. Genau dafür
+ist Stico da: **St**ay-**i**n-**co**ntact, in Kontakt bleiben, auch wenn man nicht um die Ecke wohnt.
+
+**Stico Photo Frame** macht aus einem Tablet einen Fotorahmen. Er holt die Fotos der Familie aus der eigenen Nextcloud
+und zeigt daneben Uhrzeit, Kalender, Wetter und die nächsten Geburtstage. Nachschub kommt vom Handy: Wer eingeladen
+ist, schickt mit **Stico Frame Control** Fotos und kurze Notizen auf den Rahmen, vom Sofa aus oder aus dem Urlaub.
 
 Beide Apps kommen ohne Google-Dienste, Werbung und Abo aus. Auch ein fremder Fotodienst ist nicht im Spiel: Die Bilder
 bleiben in der eigenen Nextcloud und auf den Geräten der Familie.
 
 <p align="center">
-  <img src="docs/screenshots/de/title.png" width="900" alt="Tablet mit Foto, Uhr, Wetter und Monatskalender, daneben ein Handy mit dem Rahmen-Begleiter">
-  <br><sub>Links der Rahmen auf dem Tablet, rechts der Begleiter auf dem Handy. Bilder, Namen und Meldungen auf dieser Seite sind erfunden.</sub>
+  <img src="docs/screenshots/de/title.png" width="900" alt="Tablet mit Foto, Uhr, Wetter und Monatskalender, daneben ein Handy mit der passenden App">
+  <br><sub>Links Stico Photo Frame auf dem Tablet, rechts Stico Frame Control auf dem Handy. Bilder, Namen und Meldungen auf dieser Seite sind erfunden.</sub>
 </p>
 
 | Projekt | Inhalt |
 | --- | --- |
-| [`photo-frame`](https://github.com/schnebeck/photo-frame) | der Fotorahmen, die App für das Tablet (dieses Projekt) |
-| [`photo-frame-companion`](https://github.com/schnebeck/photo-frame-companion) | der Rahmen-Begleiter, die App für das Handy |
-| [`photo-frame-core`](https://github.com/schnebeck/photo-frame-core) | Programmteile, die beide Apps gemeinsam nutzen |
+| [`stico-photo-frame`](https://github.com/schnebeck/stico-photo-frame) | Stico Photo Frame, der Fotorahmen für das Tablet (dieses Projekt) |
+| [`stico-frame-control`](https://github.com/schnebeck/stico-frame-control) | Stico Frame Control, die App für das Handy |
+| [`stico-core`](https://github.com/schnebeck/stico-core) | Programmteile, die beide Apps gemeinsam nutzen |
 
-Der Rahmen funktioniert auch ohne Handy. Der Begleiter dagegen braucht einen Rahmen, der ihn einlädt.
+Der Rahmen funktioniert auch ohne Handy. Die Handy-App dagegen braucht einen Rahmen, der sie einlädt.
 
 ## Für wen ist das gedacht?
 
@@ -66,8 +71,8 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 - Lieblingsfotos kommen öfter dran. Was man nicht mehr sehen mag, blendet man aus.
 - Die Fotos werden überblendet oder weitergeschoben, wenn man möchte mit langsamem Zoom. Ist im Foto ein Bildtext
   gespeichert, steht er dabei.
-- Das Tablet kann quer oder hochkant stehen. Uhr und Kalender rücken immer dorthin, wo sie dem Foto am wenigsten Platz
-  wegnehmen.
+- Das Tablet kann quer oder hochkant stehen. Uhr und Kalender haben ihren festen Platz, den Rest des Bildschirms bekommt
+  das Foto.
 
 **Kalender, Wetter und mehr**
 
@@ -81,8 +86,8 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 
 - Abends geht der Rahmen aus und morgens wieder an, entweder nach der Uhr oder danach, wie hell es im Zimmer ist. Nachts
   kann eine gedimmte Uhr stehen bleiben.
-- Nach dem Einschalten des Tablets startet er von selbst, und schiebt sich etwas anderes davor, kommt er zurück. Wer ganz
-  sichergehen will, sperrt das Tablet für alles andere.
+- Nach dem Einschalten des Tablets startet er von selbst, und schiebt sich etwas anderes davor, kommt er zurück. Wer
+  ganz sichergehen will, sperrt das Tablet für alles andere.
 - Die eingebaute Vorführung zeigt in vier Minuten, was alles geht. Sie braucht weder Nextcloud noch Internet.
 
 ## Was vom Handy aus geht
@@ -90,7 +95,7 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 <table>
   <tr>
     <td align="center" width="33%"><img src="docs/screenshots/de/phone_send.png" width="230" alt="Foto senden"><br><sub><b>Fotos schicken</b><br>Foto aussuchen, ein paar Worte dazu, abschicken. Mit Client Push erscheint es sofort auf dem Rahmen.</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/de/phone_home.png" width="230" alt="Startseite des Rahmen-Begleiters"><br><sub><b>Fernbedienung</b><br>Notizen schreiben, Wetter oder Nachrichten einblenden, nachsehen, ob die Notiz gelesen ist</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/de/phone_home.png" width="230" alt="Startseite von Stico Frame Control"><br><sub><b>Fernbedienung</b><br>Notizen schreiben, Wetter oder Nachrichten einblenden, nachsehen, ob die Notiz gelesen ist</sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/de/phone_photos.png" width="230" alt="Alle Fotos des Rahmens"><br><sub><b>Aufräumen</b><br>Fotos, Ordner und Einstellungen pflegen. Das dürfen nur Verwalter.</sub></td>
   </tr>
 </table>
@@ -112,33 +117,35 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 - **Für die Handys** ebenfalls Android 7.0 oder neuer. Die Nextcloud muss dann aus dem Internet erreichbar sein und ein
   gültiges Zertifikat haben. Außerdem müssen in ihr Freigabelinks und das Hochladen über solche Links erlaubt sein.
 - **Sehr zu empfehlen** ist die Nextcloud-App [Client Push](https://github.com/nextcloud/notify_push). Mit ihr ist ein
-  Foto nach ein bis zwei Sekunden auf dem Rahmen. Ohne sie sieht der Rahmen nur von Zeit zu Zeit nach, normalerweise alle
-  30 Minuten, und vom Handy aus lässt sich nichts sofort einblenden.
+  Foto nach ein bis zwei Sekunden auf dem Rahmen. Ohne sie sieht der Rahmen nur von Zeit zu Zeit nach, normalerweise
+  alle 30 Minuten, und vom Handy aus lässt sich nichts sofort einblenden.
 
 Getestet sind die Apps mit Nextcloud 35 sowie mit Android 7 und 14 im Emulator. Auf Tablet und Handy sollte dieselbe
 Version laufen. Die Apps sprechen Deutsch und Englisch, die Schlagzeilen gibt es nur auf Deutsch.
 
 ## Herunterladen
 
-- [Fotorahmen für das Tablet](https://github.com/schnebeck/photo-frame/releases/latest) (`photo-frame-….apk`)
-- [Rahmen-Begleiter für das Handy](https://github.com/schnebeck/photo-frame-companion/releases/latest)
-  (`photo-frame-companion-….apk`)
+- [Stico Photo Frame für das Tablet](https://github.com/schnebeck/stico-photo-frame/releases/latest)
+  (`stico-photo-frame-….apk`)
+- [Stico Frame Control für das Handy](https://github.com/schnebeck/stico-frame-control/releases/latest)
+  (`stico-frame-control-….apk`)
 
 Die Datei auf dem Gerät öffnen und installieren. Beim ersten Mal fragt Android, ob es Apps aus dieser Quelle zulassen
 soll.
 
 ## Erste Schritte
 
-1. Den Fotorahmen auf dem Tablet installieren. Wer sich erst einmal umsehen will, tippt auf *Vorführung ansehen*.
-2. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort anlegen. Am besten bekommt der Rahmen ein eigenes
-   Benutzerkonto, mit dem nur die Fotoordner geteilt sind.
+1. Stico Photo Frame auf dem Tablet installieren. Wer sich erst einmal umsehen will, tippt auf *Vorführung ansehen*.
+2. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort anlegen. Am besten bekommt der Rahmen ein
+   eigenes Benutzerkonto, mit dem nur die Fotoordner geteilt sind.
 3. Adresse, Benutzername, App-Passwort und Ordner eintippen. Bequemer ist ein QR-Code; wie man ihn erzeugt, steht im
    [Handbuch](docs/handbuch.md#einrichten).
-4. Am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den Code mit dem Rahmen-Begleiter scannen.
+4. Am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den Code mit
+   Stico Frame Control scannen.
 
-Ausführlich beschreiben das die Handbücher für den [Fotorahmen](docs/handbuch.md) und den
-[Rahmen-Begleiter](https://github.com/schnebeck/photo-frame-companion/blob/main/docs/handbuch.md). Warum Knöpfe, Schrift
-und Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedienkonzept.md).
+Ausführlich beschreiben das die Handbücher für das [Tablet](docs/handbuch.md) und für das
+[Handy](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md). Warum Knöpfe, Schrift und
+Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedienkonzept.md).
 
 ## Datenschutz
 
@@ -148,30 +155,31 @@ und Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedien
 - Wetter, Feiertage, Sprüche, Tagesbild und Nachrichten holt der Rahmen bei öffentlichen Diensten. Welche das sind und
   was sie dabei erfahren, listet das [Handbuch](docs/handbuch.md#daten-auf-dem-gerät) auf. Ohne Ortsangabe gibt es weder
   Wetter noch Feiertage, Nachrichten und Spruch lassen sich einzeln abschalten.
-- Der Rahmen-Begleiter verbindet sich nur mit der Nextcloud des Rahmens.
+- Die Handy-App verbindet sich nur mit der Nextcloud des Rahmens.
 
 ## Selbst bauen
 
 Dazu braucht man ein JDK ab Version 17 und das Android-SDK mit der Plattform 37:
 
 ```sh
-git clone --recurse-submodules https://github.com/schnebeck/photo-frame.git
-cd photo-frame
+git clone --recurse-submodules https://github.com/schnebeck/stico-photo-frame.git
+cd stico-photo-frame
 ./gradlew testDebugUnitTest assembleRelease
-adb install -r app/build/outputs/apk/release/photo-frame-*-release.apk
+adb install -r app/build/outputs/apk/release/stico-photo-frame-*-release.apk
 ```
 
-Beim Rahmen-Begleiter geht es genauso, nur heißt das Projekt `photo-frame-companion` und der Ordner `companion` statt
+Bei der Handy-App geht es genauso, nur heißt das Projekt `stico-frame-control` und der Ordner `companion` statt
 `app`. Ein selbst gebautes Paket lässt sich nicht über ein heruntergeladenes installieren, weil es anders signiert ist.
 Näheres dazu steht im [Handbuch](docs/handbuch.md#signatur-und-updates).
 
 Die Apps sind in Kotlin mit Jetpack Compose geschrieben. Fehler und Ideen nehmen die
-[Issues](https://github.com/schnebeck/photo-frame/issues) auf.
+[Issues](https://github.com/schnebeck/stico-photo-frame/issues) auf.
 
 ## Lizenz
 
-Beide Apps sind freie Software unter der GNU General Public License, Version 3 oder neuer (siehe `COPYING`). Woher Wetter,
-Feiertage, Sprüche und Bilder kommen und unter welchen Bedingungen, steht im [Handbuch](docs/handbuch.md#lizenz).
+Beide Apps sind freie Software unter der GNU General Public License, Version 3 oder neuer (siehe `COPYING`). Woher
+Wetter, Feiertage, Sprüche und Bilder kommen und unter welchen Bedingungen, steht im
+[Handbuch](docs/handbuch.md#lizenz).
 
-Das Projekt hat mit der Nextcloud GmbH nichts zu tun. Nextcloud ist eine Marke der Nextcloud GmbH, Android eine Marke von
-Google LLC.
+Das Projekt hat mit der Nextcloud GmbH nichts zu tun. Nextcloud ist eine Marke der Nextcloud GmbH, Android eine Marke
+von Google LLC.

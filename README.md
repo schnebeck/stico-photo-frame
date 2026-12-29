@@ -1,25 +1,27 @@
 <p align="right"><a href="README.de.md">Deutsch</a></p>
 
-# Photo Frame for Nextcloud
+# Stico Photo Frame
 
-Two Android apps turn a tablet into a photo frame that the whole family fills. The **Photo Frame** runs on the
-tablet and shows pictures from your own Nextcloud, along with the clock, a calendar, the weather and birthdays.
-With the **Frame Companion** on their phones, family and friends send photos and notes to it, from home or on
-the road. Only your own Nextcloud stands in between: no foreign photo service, no subscription, no advertising,
-no Google services.
+**The photo frame for Nextcloud**
+
+Stico is short for **St**ay-**i**n-**co**ntact, even when the family lives far apart. Two Android apps turn a tablet
+into a photo frame that the whole family fills. **Stico Photo Frame** runs on the tablet and shows pictures from your
+own Nextcloud, along with the clock, a calendar, the weather and birthdays. With **Stico Frame Control** on their
+phones, family and friends send photos and notes to it, from home or on the road. Only your own Nextcloud stands in
+between: no foreign photo service, no subscription, no advertising, no Google services.
 
 <p align="center">
-  <img src="docs/screenshots/en/title.png" width="900" alt="Tablet with a photo, clock, weather and month calendar, next to it a phone with the Frame Companion">
-  <br><sub>The Photo Frame on the left, the Frame Companion on the right. All pictures, names and headlines on this page are invented.</sub>
+  <img src="docs/screenshots/en/title.png" width="900" alt="Tablet with a photo, clock, weather and month calendar, next to it a phone with the matching app">
+  <br><sub>Stico Photo Frame on the left, Stico Frame Control on the right. All pictures, names and headlines on this page are invented.</sub>
 </p>
 
 | App | Device | Project |
 | --- | --- | --- |
-| Photo Frame | the tablet in the living room | [`photo-frame`](https://github.com/schnebeck/photo-frame) (this one) |
-| Frame Companion | the phones of family and friends | [`photo-frame-companion`](https://github.com/schnebeck/photo-frame-companion) |
-| shared library | | [`photo-frame-core`](https://github.com/schnebeck/photo-frame-core) |
+| Stico Photo Frame | the tablet in the living room | [`stico-photo-frame`](https://github.com/schnebeck/stico-photo-frame) (this one) |
+| Stico Frame Control | the phones of family and friends | [`stico-frame-control`](https://github.com/schnebeck/stico-frame-control) |
+| shared library | | [`stico-core`](https://github.com/schnebeck/stico-core) |
 
-The Photo Frame also runs on its own. The Frame Companion needs an invitation from a Photo Frame.
+The frame also runs on its own. The phone app needs an invitation from a frame.
 
 ## Who it is for
 
@@ -63,7 +65,7 @@ use only. Both can be switched off.
 - Reduced copies are kept on the device. The slideshow continues without the internet.
 - Crossfade, through black or push, with a slow zoom. Captions come from the XMP data.
 - Favourite photos appear more often, single photos can be left out.
-- Landscape and portrait. For each photo, the frame works out where calendar and clock take the least room.
+- Landscape and portrait. Clock and calendar have a fixed place, and the photo gets the rest of the display.
 
 **Calendar and daily contents**
 
@@ -85,7 +87,7 @@ use only. Both can be switched off.
 <table>
   <tr>
     <td align="center" width="33%"><img src="docs/screenshots/en/phone_send.png" width="230" alt="Sending a photo"><br><sub><b>Send photos</b><br>Choose them or share them from the gallery, with a caption, and show them at once if you like</sub></td>
-    <td align="center" width="33%"><img src="docs/screenshots/en/phone_home.png" width="230" alt="Start page of the Frame Companion"><br><sub><b>Remote control</b><br>Show pages, write notes, see the time at which a note was read</sub></td>
+    <td align="center" width="33%"><img src="docs/screenshots/en/phone_home.png" width="230" alt="Start page of Stico Frame Control"><br><sub><b>Remote control</b><br>Show pages, write notes, see the time at which a note was read</sub></td>
     <td align="center" width="33%"><img src="docs/screenshots/en/phone_photos.png" width="230" alt="All photos of the frame"><br><sub><b>Manage</b><br>Photos, folders and settings of the frame, for managers only</sub></td>
   </tr>
 </table>
@@ -100,7 +102,7 @@ use only. Both can be switched off.
 
 ## Requirements
 
-| | Photo Frame | with the Frame Companion |
+| | Stico Photo Frame | with Stico Frame Control |
 | --- | --- | --- |
 | Device | tablet with Android 7.0 or later, from 1 GB of memory | phone with Android 7.0 or later |
 | Nextcloud | your own or a rented Nextcloud, reachable over `https`, with an app password for the frame | reachable from the internet, with a valid certificate; share links and uploads through links are allowed |
@@ -113,19 +115,19 @@ version. They speak German and English, depending on the language of the device.
 
 | App | Package |
 | --- | --- |
-| Photo Frame for the tablet | [`photo-frame-….apk`](https://github.com/schnebeck/photo-frame/releases/latest) |
-| Frame Companion for the phone | [`photo-frame-companion-….apk`](https://github.com/schnebeck/photo-frame-companion/releases/latest) |
+| Stico Photo Frame for the tablet | [`stico-photo-frame-….apk`](https://github.com/schnebeck/stico-photo-frame/releases/latest) |
+| Stico Frame Control for the phone | [`stico-frame-control-….apk`](https://github.com/schnebeck/stico-frame-control/releases/latest) |
 
 Open the package on the device. The first time, Android asks whether apps from this source may be installed.
 
 ## Getting started
 
-1. [Download](#download) the Photo Frame and install it on the tablet. If you only want to have a look, tap *Watch the
+1. [Download](#download) Stico Photo Frame and install it on the tablet. If you only want to have a look, tap *Watch the
    demo*.
 2. Create an app password in the Nextcloud, best for a separate user with whom only the photo folders are shared.
 3. Type in address, user, app password and folders, or hold them in front of the camera as a QR code.
 4. For the phone, open *Settings → Participants → Invite a participant* on the frame and scan the code with the
-   Frame Companion.
+   Stico Frame Control.
 
 The QR code for step 3 holds this text. The first four entries are required:
 
@@ -142,8 +144,8 @@ The QR code for step 3 holds this text. The first four entries are required:
 Create the code on your own computer, for example with `qrencode -r frame.json -o frame.png -s 8 -l L`, because it
 contains the app password. Delete both files afterwards.
 
-The details are described in the [manual of the Photo Frame](docs/handbuch.md) and the
-[manual of the Frame Companion](https://github.com/schnebeck/photo-frame-companion/blob/main/docs/handbuch.md),
+The details are described in the [manual of Stico Photo Frame](docs/handbuch.md) and the
+[manual of Stico Frame Control](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md),
 the reasons for the design in the [design notes](docs/bedienkonzept.md). These documents are in German.
 
 ## Privacy
@@ -157,26 +159,26 @@ the reasons for the design in the [design notes](docs/bedienkonzept.md). These d
   [Bing](https://www.bing.com/), [Lorem Picsum](https://picsum.photos/), [tagesschau.de](https://www.tagesschau.de/),
   [spiegel.de](https://www.spiegel.de/) and [Wikipedia](https://de.wikipedia.org/). Without a place there is no
   weather and there are no holidays; news and quotes can be switched off.
-- The Frame Companion talks to the Nextcloud of the frame only.
+- Stico Frame Control talks to the Nextcloud of the frame only.
 
 ## Building
 
 You need a JDK from version 17 and the Android SDK with platform 37. This is how to build:
 
 ```sh
-git clone --recurse-submodules https://github.com/schnebeck/photo-frame.git
-cd photo-frame
+git clone --recurse-submodules https://github.com/schnebeck/stico-photo-frame.git
+cd stico-photo-frame
 ./gradlew testDebugUnitTest assembleRelease
-adb install -r app/build/outputs/apk/release/photo-frame-*-release.apk
+adb install -r app/build/outputs/apk/release/stico-photo-frame-*-release.apk
 ```
 
-The Frame Companion is built in the same way, with `photo-frame-companion` instead of `photo-frame` and the folder
+Stico Frame Control is built in the same way, with `stico-frame-control` instead of `stico-photo-frame` and the folder
 `companion` instead of `app`. Packages you build carry the debug key of your own computer, the downloads
 carry the key of the project. Android accepts an update only with the same key; to change between the two, uninstall the
 app first.
 
 The apps are written in Kotlin with Jetpack Compose. Bug reports and suggestions are welcome under
-[Issues](https://github.com/schnebeck/photo-frame/issues).
+[Issues](https://github.com/schnebeck/stico-photo-frame/issues).
 
 ## Licence
 

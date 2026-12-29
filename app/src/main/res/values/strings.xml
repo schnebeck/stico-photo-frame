@@ -6,11 +6,13 @@
   Generator: Claude Opus 5.6
 -->
 <resources>
-    <string name="app_name">Fotorahmen</string>
+    <string name="app_name">Stico Photo Frame</string>
+    <!-- Below the icon, where a long name is cut off -->
+    <string name="launcher_name">Stico Frame</string>
     <string name="action_back">Zurück</string>
 
     <!-- Setup -->
-    <string name="setup_title">Fotorahmen einrichten</string>
+    <string name="setup_title">Stico Photo Frame einrichten</string>
     <string name="setup_scan_hint">Halte den QR-Code mit den Zugangsdaten oder den Code eines anderen Fotorahmens vor die Kamera. Der Rahmen verbindet sich dann von selbst mit deiner Nextcloud.</string>
     <string name="setup_scan_again">Noch einmal scannen</string>
     <string name="setup_enter_manually">Von Hand eingeben</string>
@@ -187,7 +189,7 @@
     <string name="device_permission">Start aus dem Hintergrund erlauben</string>
     <string name="device_permission_hint">Android verlangt dafür die Erlaubnis „Über anderen Apps einblenden“. Ohne sie kann der Rahmen nicht von selbst starten oder zurückkommen.</string>
     <string name="device_home">Als Startbildschirm anbieten</string>
-    <string name="device_home_hint">Danach in Android „Fotorahmen“ als Standard wählen. Die Home-Taste führt dann immer hierher.</string>
+    <string name="device_home_hint">Danach in Android „Stico Photo Frame“ als Standard wählen. Die Home-Taste führt dann immer hierher.</string>
     <string name="device_lock">Vollständige Sperre</string>
     <string name="device_lock_hint">Nicht aktiv. Dafür muss die App einmalig über USB als Geräteverwalter eingetragen werden; die Anleitung beschreibt es.</string>
     <string name="device_release">Vollständige Sperre aufheben</string>
@@ -196,7 +198,7 @@
     <string name="device_settings">Android-Einstellungen öffnen</string>
     <string name="device_settings_hint">Zum Beispiel für das WLAN. Der Rahmen kommt nach zehn Minuten zurück.</string>
     <string name="device_about">Über diese App</string>
-    <string name="device_about_value">Fotorahmen %1$s. Freie Software unter der GNU General Public License 3. Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Microsoft Bing oder, als Ersatz, von Unsplash über Lorem Picsum; die Rechteinhaber stehen am Bild. Schlagzeilen von tagesschau.de und spiegel.de, die Rechte liegen bei den Redaktionen.</string>
+    <string name="device_about_value">Stico Photo Frame %1$s. Freie Software unter der GNU General Public License 3. Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Microsoft Bing oder, als Ersatz, von Unsplash über Lorem Picsum; die Rechteinhaber stehen am Bild. Schlagzeilen von tagesschau.de und spiegel.de, die Rechte liegen bei den Redaktionen.</string>
 
     <!-- Special days -->
     <string name="day_today">heute</string>
@@ -333,7 +335,7 @@
     <!-- Settings: transfer -->
     <string name="transfer_title">Auf ein anderes Gerät übertragen</string>
     <string name="transfer_hint">Zeigt einen QR-Code mit Konto, Quellen und allen Einstellungen.</string>
-    <string name="transfer_steps">Installiere den Fotorahmen auf dem anderen Gerät und halte diesen Code vor seine Kamera. Läuft dort schon ein Rahmen, wähle in dessen Einstellungen „Neu einrichten“.</string>
+    <string name="transfer_steps">Installiere Stico Photo Frame auf dem anderen Gerät und halte diesen Code vor seine Kamera. Läuft dort schon ein Rahmen, wähle in dessen Einstellungen „Neu einrichten“.</string>
     <string name="transfer_warning">Der Code enthält das App-Passwort. Zeige ihn niemandem sonst und fotografiere ihn nicht. Er verschwindet nach drei Minuten.</string>
     <string name="transfer_code">QR-Code mit den Einstellungen</string>
     <string name="transfer_close">Schließen</string>
@@ -453,11 +455,11 @@
     <string name="role_participant">Teilnehmer</string>
     <string name="role_participant_hint">Schickt Fotos und Notizen und lässt den Rahmen eigene Fotos, Wetter, Nachrichten, Spruch oder Überblick zeigen.</string>
     <string name="invite_title">Teilnehmer einladen</string>
-    <string name="invite_hint">Zeigt einen QR-Code für die App „Rahmen-Begleiter“.</string>
+    <string name="invite_hint">Zeigt einen QR-Code für die App „Stico Frame Control“.</string>
     <string name="invite_name">Name, zum Beispiel Anna</string>
     <string name="invite_action">Einladen</string>
     <string name="invite_creating">Der Zugang wird in der Nextcloud angelegt …</string>
-    <string name="invite_steps">Auf dem Handy von %1$s die App „Rahmen-Begleiter“ öffnen und diesen Code scannen.</string>
+    <string name="invite_steps">Auf dem Handy von %1$s die App „Stico Frame Control“ öffnen und diesen Code scannen.</string>
     <string name="invite_code">QR-Code mit der Einladung</string>
     <string name="invite_warning">Der Code gilt nur für %1$s. Wer ihn scannt, erhält diesen Zugang. Er wird nur dieses eine Mal gezeigt.</string>
     <string name="invite_refused">Die Nextcloud lehnt den Freigabelink ab. In ihren Verwaltungseinstellungen unter „Teilen“ müssen Freigabelinks und das Hochladen über Links erlaubt sein.</string>

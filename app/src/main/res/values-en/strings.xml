@@ -6,11 +6,13 @@
   Generator: Claude Opus 5.6
 -->
 <resources>
-    <string name="app_name">Photo Frame</string>
+    <string name="app_name">Stico Photo Frame</string>
+    <!-- Below the icon, where a long name is cut off -->
+    <string name="launcher_name">Stico Frame</string>
     <string name="action_back">Back</string>
 
     <!-- Setup -->
-    <string name="setup_title">Set up the photo frame</string>
+    <string name="setup_title">Set up Stico Photo Frame</string>
     <string name="setup_scan_hint">Hold the QR code with the access data or the code of another photo frame in front of the camera. The frame then connects to your Nextcloud by itself.</string>
     <string name="setup_scan_again">Scan again</string>
     <string name="setup_enter_manually">Enter by hand</string>
@@ -187,7 +189,7 @@
     <string name="device_permission">Allow the start from the background</string>
     <string name="device_permission_hint">Android requires the permission “Display over other apps” for this. Without it, the frame cannot start or come back on its own.</string>
     <string name="device_home">Offer as home screen</string>
-    <string name="device_home_hint">Then choose “Photo Frame” as the default in Android. The home key always leads here afterwards.</string>
+    <string name="device_home_hint">Then choose “Stico Photo Frame” as the default in Android. The home key always leads here afterwards.</string>
     <string name="device_lock">Complete lock</string>
     <string name="device_lock_hint">Not active. The app has to be registered once as the device owner over USB; the manual describes how.</string>
     <string name="device_release">Remove the complete lock</string>
@@ -196,7 +198,7 @@
     <string name="device_settings">Open the Android settings</string>
     <string name="device_settings_hint">For example for the Wi-Fi. The frame comes back after ten minutes.</string>
     <string name="device_about">About this app</string>
-    <string name="device_about_value">Photo Frame %1$s. Free software under the GNU General Public License 3. Weather data by Open-Meteo.com, place names by GeoNames, quotes by zitat-service.de (all CC BY 4.0). Holidays by OpenHolidays, states by OpenStreetMap (both ODbL 1.0). Picture of the day by Microsoft Bing or, as a substitute, by Unsplash through Lorem Picsum; the holders of the rights are shown with the picture. Headlines by tagesschau.de and spiegel.de, all rights remain with the publishers.</string>
+    <string name="device_about_value">Stico Photo Frame %1$s. Free software under the GNU General Public License 3. Weather data by Open-Meteo.com, place names by GeoNames, quotes by zitat-service.de (all CC BY 4.0). Holidays by OpenHolidays, states by OpenStreetMap (both ODbL 1.0). Picture of the day by Microsoft Bing or, as a substitute, by Unsplash through Lorem Picsum; the holders of the rights are shown with the picture. Headlines by tagesschau.de and spiegel.de, all rights remain with the publishers.</string>
 
     <!-- Special days -->
     <string name="day_today">today</string>
@@ -333,7 +335,7 @@
     <!-- Settings: transfer -->
     <string name="transfer_title">Transfer to another device</string>
     <string name="transfer_hint">Shows a QR code with account, sources and all settings.</string>
-    <string name="transfer_steps">Install the photo frame on the other device and hold this code in front of its camera. If a frame is already running there, choose “Set up again” in its settings.</string>
+    <string name="transfer_steps">Install Stico Photo Frame on the other device and hold this code in front of its camera. If a frame is already running there, choose “Set up again” in its settings.</string>
     <string name="transfer_warning">The code contains the app password. Do not show it to anyone else and do not photograph it. It disappears after three minutes.</string>
     <string name="transfer_code">QR code with the settings</string>
     <string name="transfer_close">Close</string>
@@ -453,11 +455,11 @@
     <string name="role_participant">Participant</string>
     <string name="role_participant_hint">Sends photos and notes and lets the frame show these photos, the weather, the news, the quote or the overview.</string>
     <string name="invite_title">Invite a participant</string>
-    <string name="invite_hint">Shows a QR code for the app “Frame Companion”.</string>
+    <string name="invite_hint">Shows a QR code for the app “Stico Frame Control”.</string>
     <string name="invite_name">Name, for example Anna</string>
     <string name="invite_action">Invite</string>
     <string name="invite_creating">Creating the access in the Nextcloud …</string>
-    <string name="invite_steps">Open the app “Frame Companion” on the phone of %1$s and scan this code.</string>
+    <string name="invite_steps">Open the app “Stico Frame Control” on the phone of %1$s and scan this code.</string>
     <string name="invite_code">QR code with the invitation</string>
     <string name="invite_warning">The code is only for %1$s. Whoever scans it gets this access. It is shown only this once.</string>
     <string name="invite_refused">The Nextcloud refuses the link. Its administration settings for sharing must allow public links and uploads through them.</string>
