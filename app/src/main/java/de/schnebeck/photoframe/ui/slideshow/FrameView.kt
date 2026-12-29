@@ -19,7 +19,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import de.schnebeck.photoframe.domain.model.FrameSettings
 import de.schnebeck.photoframe.domain.slideshow.PageArea
-import de.schnebeck.photoframe.domain.slideshow.PageLayout
 import de.schnebeck.photoframe.domain.slideshow.RoundPlace
 import de.schnebeck.photoframe.ui.calendar.CalendarPages
 import de.schnebeck.photoframe.ui.calendar.CalendarPanel
@@ -62,7 +61,7 @@ fun FrameView(
         val layout = remember(pages, slide) { pages?.layoutFor(slide) }
         val photoLift = rememberPhotoLift(maxWidth, maxHeight, settings.appearance.paper, lift)
         if (slide == null) {
-            empty(if (layout == null) Modifier else Modifier.place(layout.photo))
+            empty(if (layout == null) Modifier else Modifier.place(layout.window))
         } else {
             SlideStage(slide, settings.slideshow, settings.appearance, pages, isMoving, photoLift, isTurning)
         }
@@ -73,21 +72,16 @@ fun FrameView(
             RunningLine(timer, Modifier.align(Alignment.BottomStart))
         } else {
             Box(information) {
-                CalendarPanel(layout, pages, settings.overlays, place, settings.slideshow.transitionMillis)
+                CalendarPanel(layout, pages, settings.overlays, place)
                 OverlayLayer(settings.overlays.captionOnly(), photos, place, Modifier.place(layout.photo))
             }
-            RunningLine(timer, Modifier.place(lineBelowPhoto(layout, maxWidth.value, maxHeight.value)))
+            RunningLine(timer, Modifier.place(lineBelowPhoto(layout.window)))
         }
     }
 }
 
 /** Lower edge of the part of the display that belongs to the photo. */
-private fun lineBelowPhoto(layout: PageLayout, width: Float, height: Float): PageArea {
+private fun lineBelowPhoto(window: PageArea): PageArea {
     val line = RunningLineHeight.value
-    val panel = layout.panel
-    return if (layout.isPanelBelow) {
-        PageArea(left = 0f, top = panel.top - line, width = width, height = line)
-    } else {
-        PageArea(left = panel.width, top = height - line, width = width - panel.width, height = line)
-    }
+    return PageArea(window.left, window.top + window.height - line, window.width, line)
 }

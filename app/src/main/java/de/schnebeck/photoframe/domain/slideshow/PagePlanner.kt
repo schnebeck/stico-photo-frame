@@ -5,61 +5,38 @@
 
 package de.schnebeck.photoframe.domain.slideshow
 
-/** Page of a photo calendar: the photo and the panel with calendar and other information. */
+/** Page of a photo calendar: a window with the photo in it, and the panel with calendar and other information. */
 data class PageLayout(
     val photo: PageArea,
+    /** Belongs to the photo; what the photo leaves free in it shows the ground. */
+    val window: PageArea,
     val panel: PageArea,
     /** The panel is below the photo; otherwise it is on the left of it. */
     val isPanelBelow: Boolean,
 )
 
-/** Divides the display so that the photo gets as large as possible. */
-class PagePlanner(
-    /** Smallest width of a panel on the left. */
-    private val minPanelWidth: Float,
-    /** Smallest height of a panel below the photo. */
-    private val minPanelHeight: Float,
-    /** Free space around the photo. */
-    private val margin: Float,
-    /** Whether the panel is a strip below the photo that keeps its smallest height. */
-    private val isStrip: Boolean = false,
-) {
+/**
+ * Divides the display in the same way for every photo, so that the information keeps its place. With a
+ * [stripHeight], the panel is a strip of this height below the photo.
+ */
+class PagePlanner(private val stripHeight: Float? = null) {
     /** [ratio] is the width of the photo divided by its height. */
     fun plan(width: Float, height: Float, ratio: Float): PageLayout {
-        val below = withPanelBelow(width, height, ratio)
-        if (isStrip) {
-            return below
+        val isBelow = stripHeight != null || height > width
+        if (isBelow) {
+            val photoHeight = height - (stripHeight ?: (height * PANEL_SHARE_OF_HEIGHT))
+            val window = PageArea(0f, 0f, width, photoHeight)
+            return PageLayout(window.fit(ratio), window, PageArea(0f, photoHeight, width, height - photoHeight), true)
         }
-        val left = withPanelOnTheLeft(width, height, ratio)
-        return if (below.photo.width > left.photo.width) below else left
+        val panelWidth = width * PANEL_SHARE_OF_WIDTH
+        val window = PageArea(panelWidth, 0f, width - panelWidth, height)
+        return PageLayout(window.fit(ratio), window, PageArea(0f, 0f, panelWidth, height), false)
     }
-
-    private fun withPanelOnTheLeft(width: Float, height: Float, ratio: Float): PageLayout {
-        val unused = width - 2 * margin - (height - 2 * margin) * ratio
-        val panel = panelSize(unused, minPanelWidth, width * MAX_WIDTH_SHARE)
-        return PageLayout(
-            photo = PageArea(panel, 0f, width - panel, height).inset(margin).fit(ratio),
-            panel = PageArea(0f, 0f, panel, height),
-            isPanelBelow = false,
-        )
-    }
-
-    private fun withPanelBelow(width: Float, height: Float, ratio: Float): PageLayout {
-        val unused = height - 2 * margin - (width - 2 * margin) / ratio
-        val panel = panelSize(if (isStrip) 0f else unused, minPanelHeight, height * MAX_HEIGHT_SHARE)
-        return PageLayout(
-            photo = PageArea(0f, 0f, width, height - panel).inset(margin).fit(ratio),
-            panel = PageArea(0f, height - panel, width, panel),
-            isPanelBelow = true,
-        )
-    }
-
-    /** The panel takes what the photo leaves free, within limits. */
-    private fun panelSize(unused: Float, minimum: Float, maximum: Float): Float =
-        unused.coerceIn(minOf(minimum, maximum), maximum)
 
     private companion object {
-        const val MAX_WIDTH_SHARE = 0.5f
-        const val MAX_HEIGHT_SHARE = 0.62f
+        const val PANEL_SHARE_OF_WIDTH = 1f / 4
+
+        /** Time, weather and month stand side by side here and need more than a quarter. */
+        const val PANEL_SHARE_OF_HEIGHT = 1f / 3
     }
 }

@@ -5,8 +5,6 @@
 
 package de.schnebeck.photoframe.ui.calendar
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,21 +43,16 @@ fun CalendarPanel(
     pages: CalendarPages,
     settings: OverlaySettings,
     place: RoundPlace?,
-    fadeMillis: Int,
 ) {
     val info = rememberFrameInfo()
     val now = rememberCurrentMinute()
     val days = rememberSpecialDays(info, now.toLocalDate())
-    Crossfade(layout, animationSpec = tween(fadeMillis), label = "panel") { shown ->
-        Box(Modifier.fillMaxSize()) {
-            val content = PanelContent(settings, info, days, place, now, pages.style)
-            val paper = Modifier.place(shown.panel).background(pages.paper)
-            if (pages.form == CalendarForm.DAY_LINE) {
-                Box(paper.padding(horizontal = pages.style.panelPadding)) { DayLinePanel(content, pages.dayLine) }
-            } else {
-                MonthSheet(content, pages.counterHeight, shown.isPanelBelow, paper.padding(pages.style.panelPadding))
-            }
-        }
+    val content = PanelContent(settings, info, days, place, now, pages.style)
+    val paper = Modifier.place(layout.panel).background(pages.paper)
+    if (pages.form == CalendarForm.DAY_LINE) {
+        Box(paper.padding(horizontal = pages.style.panelPadding)) { DayLinePanel(content, pages.dayLine) }
+    } else {
+        MonthSheet(content, pages.counterHeight, layout.isPanelBelow, paper.padding(pages.style.panelPadding))
     }
 }
 

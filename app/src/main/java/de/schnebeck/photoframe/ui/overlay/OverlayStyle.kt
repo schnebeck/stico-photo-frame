@@ -40,11 +40,6 @@ class OverlayStyle(private val scale: Float, val ink: Ink) {
 
     val calendarCell: Dp = 36.dp * scale
     val maxCalendarCell: Dp = 70.dp * scale
-    val minPanelWidth: Dp = 330.dp * scale
-    val minPanelHeight: Dp = 290.dp * scale
-
-    /** Room for time, weather and event below each other beside the month. */
-    val stackPanelHeight: Dp = 390.dp * scale
 
     /** Room for time and weather side by side. */
     val pairWidth: Dp = 590.dp * scale
@@ -57,7 +52,6 @@ class OverlayStyle(private val scale: Float, val ink: Ink) {
     val lineTitleHeight: Dp = 56.dp * scale
     val lineBottomSpace: Dp = 10.dp * scale
     val panelPadding: Dp = 20.dp * scale
-    val photoMargin: Dp = 16.dp * scale
     val wordPadding: Dp = 7.dp * scale
 
     /** Distance between the plate of a word and the next word; the active word grows into it. */

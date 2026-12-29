@@ -57,7 +57,7 @@ fun SlideStage(
     lift: PhotoLift,
     isTurning: Boolean,
 ) {
-    val border = pages?.paper ?: borderColor(appearance)
+    val border = borderColor(appearance)
     val ground = if (slideshow.transition == TransitionStyle.DIP_TO_BLACK) Color.Black else border
     AnimatedContent(
         targetState = shown,
@@ -74,9 +74,9 @@ fun SlideStage(
         contentKey = { it.slide.id },
         label = "slide",
     ) { slide ->
-        val area = remember(slide, pages) { pages?.layoutFor(slide)?.photo }
+        val layout = remember(slide, pages) { pages?.layoutFor(slide) }
         val shift = remember(slide, pages, lift) { lift.shiftOf(slide, pages) }
-        SlideView(slide, slideshow, appearance, border, area, isMoving, lift, shift, hasPhotos = !isTurning)
+        SlideView(slide, slideshow, appearance, border, layout, isMoving, lift, shift, hasPhotos = !isTurning)
     }
 }
 

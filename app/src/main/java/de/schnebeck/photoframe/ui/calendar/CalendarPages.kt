@@ -46,22 +46,11 @@ class CalendarPages(
 
     /** Line at the top of the month sheet; the day line has a free place beside the month. */
     val counterHeight: Dp = if (hasCounter) style.counterHeight else 0.dp
-    private val planner = PagePlanner(
-        minPanelWidth = style.minPanelWidth.value,
-        minPanelHeight = minPanelHeight().value,
-        margin = style.photoMargin.value,
-        isStrip = form == CalendarForm.DAY_LINE,
-    )
+    private val planner = PagePlanner(stripHeight = dayLine.panelHeight.value.takeIf { form == CalendarForm.DAY_LINE })
 
-    /** Without a slide, the page is divided as for a usual photo in landscape format. */
+    /** Without a slide, there is a place for a usual photo in landscape format. */
     fun layoutFor(slide: LoadedSlide?): PageLayout =
         planner.plan(width.value, height.value, slide?.ratio ?: USUAL_RATIO)
-
-    private fun minPanelHeight(): Dp = when (form) {
-        CalendarForm.MONTH_SHEET ->
-            counterHeight + if (height > width) style.stackPanelHeight else style.minPanelHeight
-        CalendarForm.DAY_LINE -> dayLine.panelHeight
-    }
 
     companion object {
         private const val USUAL_RATIO = 1.5f

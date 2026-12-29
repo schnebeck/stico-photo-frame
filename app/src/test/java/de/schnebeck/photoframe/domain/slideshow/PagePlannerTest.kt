@@ -6,69 +6,81 @@
 package de.schnebeck.photoframe.domain.slideshow
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.CsvSource
+
+private val Ratios = listOf(0.3f, 0.67f, 1f, 1.33f, 1.5f, 1.78f, 4f)
 
 class PagePlannerTest {
-    private val planner = PagePlanner(minPanelWidth = 310f, minPanelHeight = 280f, margin = 16f)
+    private val sheet = PagePlanner()
 
-    @ParameterizedTest
-    @CsvSource(
-        "1280, 800, 1.5, false",
-        "1280, 800, 1.33, false",
-        "1280, 800, 0.67, false",
-        "1280, 800, 1.0, false",
-        "1280, 800, 3.0, true",
-        "800, 1280, 1.5, true",
-        "800, 1280, 0.67, true",
-        "800, 1280, 3.0, true",
-        "1024, 768, 1.33, false",
-        "1920, 1080, 1.78, false",
-    )
-    fun `the panel is where the photo gets larger`(width: Float, height: Float, ratio: Float, isBelow: Boolean) {
-        assertEquals(isBelow, planner.plan(width, height, ratio).isPanelBelow)
+    @Test
+    fun `the information keeps its place and size whatever the format of the photo`() {
+        for (planner in listOf(sheet, PagePlanner(stripHeight = 140f))) {
+            for ((width, height) in listOf(1280f to 800f, 1024f to 768f, 800f to 1280f, 800f to 800f)) {
+                val pages = Ratios.map { planner.plan(width, height, it) }
+                assertEquals(1, pages.map { it.panel }.distinct().size, "$width x $height")
+                assertEquals(1, pages.map { it.window }.distinct().size, "$width x $height")
+            }
+        }
     }
 
     @Test
-    fun `photo and panel share the display without overlapping`() {
+    fun `a wide display gives a quarter to the information and the rest to the photo`() {
+        val page = sheet.plan(1280f, 800f, 1.5f)
+        assertFalse(page.isPanelBelow)
+        assertEquals(PageArea(0f, 0f, 320f, 800f), page.panel)
+        assertEquals(PageArea(320f, 0f, 960f, 800f), page.window)
+        assertEquals(PageArea(320f, 80f, 960f, 640f), page.photo)
+    }
+
+    @Test
+    fun `a tall display has the information in the lower third`() {
+        val page = sheet.plan(800f, 1200f, 1f)
+        assertTrue(page.isPanelBelow)
+        assertEquals(PageArea(0f, 800f, 800f, 400f), page.panel)
+        assertEquals(PageArea(0f, 0f, 800f, 800f), page.photo)
+    }
+
+    @Test
+    fun `the photo lies in the middle of its window and is as large as it allows`() {
         for (width in 320..2000 step 240) {
             for (height in 320..2000 step 240) {
-                for (ratio in listOf(0.3f, 0.67f, 1f, 1.5f, 1.78f, 4f)) {
-                    val page = planner.plan(width.toFloat(), height.toFloat(), ratio)
+                for (ratio in Ratios) {
+                    val page = sheet.plan(width.toFloat(), height.toFloat(), ratio)
                     val case = "$width x $height, $ratio: $page"
-                    assertEquals(ratio, page.photo.width / page.photo.height, 0.01f, case)
-                    assertTrue(page.photo.width > 0 && page.photo.left >= 0 && page.photo.top >= 0, case)
-                    assertTrue(page.photo.left + page.photo.width <= width + 0.5f, case)
-                    assertTrue(page.photo.top + page.photo.height <= height + 0.5f, case)
-                    if (page.isPanelBelow) {
-                        assertTrue(page.photo.top + page.photo.height <= page.panel.top + 0.5f, case)
-                    } else {
-                        assertTrue(page.photo.left >= page.panel.width - 0.5f, case)
-                    }
+                    val (photo, window) = page.photo to page.window
+                    assertEquals(ratio, photo.width / photo.height, 0.01f, case)
+                    assertEquals(window.left + window.width / 2, photo.left + photo.width / 2, 0.5f, case)
+                    assertEquals(window.top + window.height / 2, photo.top + photo.height / 2, 0.5f, case)
+                    val free = minOf(window.width - photo.width, window.height - photo.height)
+                    assertEquals(0f, free, 0.5f, case)
                 }
             }
         }
     }
 
     @Test
-    fun `the panel takes the space the photo leaves free`() {
-        val portrait = planner.plan(1280f, 800f, 0.8f)
-        assertTrue(portrait.panel.width > 310f)
-        assertTrue(portrait.panel.width <= 640f)
-        assertEquals(768f, portrait.photo.height, 0.5f)
+    fun `window and panel cover the display without overlapping`() {
+        for (planner in listOf(sheet, PagePlanner(stripHeight = 140f))) {
+            for ((width, height) in listOf(1280f to 800f, 800f to 1280f)) {
+                val page = planner.plan(width, height, 1.5f)
+                val covered = page.window.width * page.window.height + page.panel.width * page.panel.height
+                assertEquals(width * height, covered, 1f)
+                assertEquals(PageArea(0f, 0f, width, height), listOf(page.window, page.panel).bounds())
+            }
+        }
     }
 
     @Test
     fun `a line of days always has its place below the photo`() {
-        val lines = PagePlanner(minPanelWidth = 310f, minPanelHeight = 230f, margin = 16f, isStrip = true)
-        val page = lines.plan(1280f, 800f, 0.67f)
-        assertTrue(page.isPanelBelow)
-        assertEquals(230f, page.panel.height, 0.5f)
-        assertEquals(1280f, page.panel.width, 0.5f)
-        val portrait = lines.plan(800f, 1280f, 1.5f)
-        assertEquals(230f, portrait.panel.height, 0.5f)
-        assertEquals(800f - 32f, portrait.photo.width, 0.5f)
+        val lines = PagePlanner(stripHeight = 140f)
+        val wide = lines.plan(1280f, 800f, 0.67f)
+        assertTrue(wide.isPanelBelow)
+        assertEquals(PageArea(0f, 660f, 1280f, 140f), wide.panel)
+        val tall = lines.plan(800f, 1280f, 1.5f)
+        assertEquals(PageArea(0f, 1140f, 800f, 140f), tall.panel)
+        assertEquals(800f, tall.photo.width, 0.5f)
     }
 }

@@ -35,7 +35,7 @@ import de.schnebeck.photoframe.domain.model.AppearanceSettings
 import de.schnebeck.photoframe.domain.model.SlideshowSettings
 import de.schnebeck.photoframe.domain.slideshow.AreaShift
 import de.schnebeck.photoframe.domain.slideshow.KenBurnsMotion
-import de.schnebeck.photoframe.domain.slideshow.PageArea
+import de.schnebeck.photoframe.domain.slideshow.PageLayout
 import de.schnebeck.photoframe.ui.calendar.place
 import de.schnebeck.photoframe.ui.controls.lifted
 import de.schnebeck.photoframe.ui.controls.PhotoLift
@@ -46,9 +46,9 @@ val PairGap = 8.dp
 private val BackdropShade = Color(0xFF6E6E6E)
 
 /**
- * One slide: border or blurred backdrop, and in front of it the photos, if given on [photoArea]. The
- * slow camera movement rests unless [isMoving]. The [lift] takes the photos to their smaller place
- * beside the controls by means of [shift]. Without photos, everything else is there.
+ * One slide: border or blurred backdrop, and in front of it the photos, on the page of a calendar in the
+ * window of its [layout]. The slow camera movement rests unless [isMoving]. The [lift] takes the photos
+ * to their smaller place beside the controls by means of [shift]. Without photos, everything else is there.
  */
 @Composable
 fun SlideView(
@@ -56,7 +56,7 @@ fun SlideView(
     slideshow: SlideshowSettings,
     appearance: AppearanceSettings,
     borderColor: Color,
-    photoArea: PageArea?,
+    layout: PageLayout?,
     isMoving: Boolean,
     lift: PhotoLift,
     shift: AreaShift,
@@ -67,7 +67,7 @@ fun SlideView(
             Image(
                 bitmap = backdrop,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
+                modifier = if (layout == null) Modifier.fillMaxSize() else Modifier.place(layout.window),
                 contentScale = ContentScale.Crop,
                 colorFilter = ColorFilter.tint(BackdropShade, BlendMode.Modulate),
             )
@@ -81,7 +81,7 @@ fun SlideView(
             }
         }
         val motion = if (slideshow.kenBurns) slide.motion else KenBurnsMotion.NONE
-        val space = if (photoArea == null) Modifier.fillMaxSize() else Modifier.place(photoArea)
+        val space = if (layout == null) Modifier.fillMaxSize() else Modifier.place(layout.photo)
         Box(Modifier.fillMaxSize().alpha(if (hasPhotos) 1f else 0f).lifted(shift, lift.progress)) {
             Row(space, horizontalArrangement = Arrangement.spacedBy(PairGap)) {
                 slide.pictures.forEach { picture ->
@@ -91,7 +91,7 @@ fun SlideView(
                         progress = { progress.value },
                         calm = lift.progress,
                         isEnhanced = appearance.autoEnhance,
-                        modifier = Modifier.weight(if (photoArea == null) 1f else picture.ratio).fillMaxHeight(),
+                        modifier = Modifier.weight(if (layout == null) 1f else picture.ratio).fillMaxHeight(),
                     )
                 }
             }
