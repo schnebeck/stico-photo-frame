@@ -86,6 +86,7 @@
     <string name="settings_sources">Quellen</string>
     <string name="settings_standby">Ein und Aus</string>
     <string name="settings_device">Gerät</string>
+    <string name="settings_about">Über</string>
 
     <!-- Settings: Nextcloud -->
     <string name="connection_account">Konto</string>
@@ -197,8 +198,9 @@
     <string name="device_system">Android</string>
     <string name="device_settings">Android-Einstellungen öffnen</string>
     <string name="device_settings_hint">Zum Beispiel für das WLAN. Der Rahmen kommt nach zehn Minuten zurück.</string>
-    <string name="device_about">Über diese App</string>
-    <string name="device_about_value">Stico Photo Frame %1$s. Freie Software unter der GNU General Public License 3. Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Microsoft Bing oder, als Ersatz, von Unsplash über Lorem Picsum; die Rechteinhaber stehen am Bild. Schlagzeilen von tagesschau.de und spiegel.de, die Rechte liegen bei den Redaktionen.</string>
+    <string name="about_open">Über diese App</string>
+    <string name="about_contents">Daten und Bilder</string>
+    <string name="about_contents_text">Wetterdaten von Open-Meteo.com, Ortsnamen von GeoNames, Sprüche von zitat-service.de (alle CC BY 4.0). Feiertage von OpenHolidays, Bundesländer von OpenStreetMap (beide ODbL 1.0). Bild des Tages von Microsoft Bing oder, als Ersatz, von Unsplash über Lorem Picsum; die Rechteinhaber stehen am Bild. Schlagzeilen von tagesschau.de und spiegel.de, die Rechte liegen bei den Redaktionen.</string>
 
     <!-- Special days -->
     <string name="day_today">heute</string>

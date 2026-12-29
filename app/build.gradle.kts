@@ -6,6 +6,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.aboutlibraries)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
 }
@@ -63,6 +64,15 @@ android {
 
 // The packages carry the name of the project and the version
 base.archivesName = "stico-photo-frame-${android.defaultConfig.versionName}"
+
+aboutLibraries {
+    // Libraries and licences of the release for the page about the app, and the entry of the app itself
+    collect {
+        configPath = rootProject.file(providers.gradleProperty("photoframe.core").getOrElse("core")).resolve("aboutlibraries")
+        filterVariants.addAll("release")
+        includePlatform = false
+    }
+}
 
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)

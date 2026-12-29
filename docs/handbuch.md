@@ -368,6 +368,10 @@ Android erlaubt keiner gewöhnlichen App, die Home-Taste abzuschalten. Deshalb g
 
 ## Daten auf dem Gerät
 
+Welche Daten beide Apps verarbeiten, erklärt die
+[Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md). In der App steht sie unter
+*Einstellungen → Über*, zusammen mit der Version und den Lizenzen.
+
 Die Zugangsdaten liegen verschlüsselt auf dem Gerät, der Schlüssel im Schlüsselspeicher von Android.
 Von Sicherungen sind sie ausgenommen, ebenso die Fotos. Das App-Passwort geht nur an die
 eingerichtete Nextcloud, nie an andere Adressen für Kalender oder Sprüche.
@@ -380,7 +384,7 @@ Tages, Tagesschau, SPIEGEL und Wikipedia nur für die Nachrichten:
 | --- | --- | --- |
 | [Open-Meteo](https://open-meteo.com/) | Wetter und Ortssuche | gesuchter Ortsname, Position auf etwa einen Kilometer gerundet |
 | [Nominatim](https://nominatim.org/) von OpenStreetMap | Land und Region des Ortes | Position auf etwa einen Kilometer gerundet, Sprache |
-| [OpenHolidays](https://www.openholidaysapi.org/) | Feiertage | Land, Region, Sprache |
+| [OpenHolidays](https://www.openholidaysapi.org/) | Feiertage | Land, Sprache |
 | [zitat-service.de](https://www.zitat-service.de/) | Spruch des Tages | Sprache |
 | [Bing](https://www.bing.com/) | Bild des Tages, einmal am Tag | Sprache |
 | [Lorem Picsum](https://picsum.photos/) | Bild des Tages, wenn Bing keines liefert | nichts |

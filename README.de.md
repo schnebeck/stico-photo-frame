@@ -177,6 +177,8 @@ Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedienkonz
   Wetter noch Feiertage, Nachrichten und Spruch lassen sich einzeln abschalten.
 - Die Handy-App verbindet sich nur mit der Nextcloud des Rahmens.
 
+Ausführlich steht das in der [Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md) für beide Apps.
+
 ## Selbst bauen
 
 Dazu braucht man ein JDK ab Version 17 und das Android-SDK mit der Plattform 37:

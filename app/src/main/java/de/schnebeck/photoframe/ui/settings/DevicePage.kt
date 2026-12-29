@@ -14,7 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import de.schnebeck.photoframe.BuildConfig
 import de.schnebeck.photoframe.PhotoFrameApp
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.domain.model.FrameSettings
@@ -76,10 +75,6 @@ fun DevicePage(settings: FrameSettings, update: SettingsUpdate, onDemo: () -> Un
         title = stringResource(R.string.device_settings),
         hint = stringResource(R.string.device_settings_hint),
     ) { kiosk.openDeviceSettings(activity) }
-    InfoRow(
-        stringResource(R.string.device_about),
-        stringResource(R.string.device_about_value, BuildConfig.VERSION_NAME),
-    )
 }
 
 /** State of the complete lock, which only the owner of the device has. */

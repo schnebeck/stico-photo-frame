@@ -38,6 +38,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.core.R as CoreR
+import de.schnebeck.photoframe.ui.about.AboutButton
 import de.schnebeck.photoframe.ui.common.containerFactory
 
 private val ScreenPadding = 32.dp
@@ -149,7 +150,10 @@ private fun ScanInstructions(
         }
         TextButton(onClick = onManual) { Text(stringResource(R.string.setup_enter_manually)) }
         onClose?.let { TextButton(onClick = it) { Text(stringResource(CoreR.string.action_cancel)) } }
-        onDemo?.let { DemoOffer(it) }
+        onDemo?.let {
+            DemoOffer(it)
+            AboutButton()
+        }
     }
 }
 
@@ -172,7 +176,10 @@ private fun ManualSetup(
             SetupFormFields(state.form, enabled = !state.isChecking, onFormChanged, onSubmit)
             SetupStatus(state)
             SetupFormActions(state.isChecking, onSubmit, onScan.takeIf { hasCamera }, onClose)
-            onDemo?.let { DemoOffer(it) }
+            onDemo?.let {
+                DemoOffer(it)
+                AboutButton()
+            }
         }
     }
 }

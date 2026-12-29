@@ -47,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.schnebeck.photoframe.R
 import de.schnebeck.photoframe.core.R as CoreR
+import de.schnebeck.photoframe.ui.about.FrameAboutRows
 import de.schnebeck.photoframe.ui.common.containerFactory
 import de.schnebeck.photoframe.ui.demo.DemoOccasion
 import de.schnebeck.photoframe.ui.demo.DemoScreen
@@ -69,6 +70,7 @@ private enum class SettingsPage(@StringRes val title: Int) {
     SOURCES(R.string.settings_sources),
     STANDBY(R.string.settings_standby),
     DEVICE(R.string.settings_device),
+    ABOUT(R.string.settings_about),
 }
 
 /** Settings with a menu at the side, or with tabs above on narrow displays. */
@@ -197,6 +199,7 @@ private fun PageContent(
                         StandbyPage(state.settings, viewModel::update, viewModel.hasLightSensor, canSwitchOff, lux)
                     }
                     SettingsPage.DEVICE -> DevicePage(state.settings, viewModel::update, onDemo)
+                    SettingsPage.ABOUT -> FrameAboutRows()
                 }
             }
         }

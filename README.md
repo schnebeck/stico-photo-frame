@@ -181,6 +181,8 @@ the reasons for the design in the [design notes](docs/bedienkonzept.md). These d
   weather and there are no holidays; news and quotes can be switched off.
 - Stico Frame Control talks to the Nextcloud of the frame only.
 
+The [privacy policy](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/en.md) for both apps has the details.
+
 ## Building
 
 You need a JDK from version 17 and the Android SDK with platform 37. This is how to build:
