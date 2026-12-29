@@ -359,6 +359,9 @@ Zeit wieder ein. In der Nacht weckt ihn die Einschalttaste, ein Tipp dagegen nic
   einen laufenden Bildschirm.
 - Ab Android 10 ist die Erlaubnis „Über anderen Apps einblenden“ nötig, damit der Rahmen morgens
   zurückkommt.
+- Pünktlich weckt Android nur mit der Erlaubnis „Wecker und Erinnerungen“. Ab Android 14 muss man sie selbst
+  erteilen. Fehlt sie, steht unter dem Schalter *Pünktlich wecken erlauben*. Ohne sie geht der Rahmen am
+  Ladegerät bis zu zehn Minuten zu spät an, im Akkubetrieb bis zu einer Stunde.
 - Der Bildschirm geht nach der Zeit aus, die in Android als *Ruhezustand* oder *Automatische
   Bildschirmsperre* eingestellt ist.
 - Eine Sperre mit PIN oder Muster gehört nicht auf das Tablet.

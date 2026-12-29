@@ -18,10 +18,10 @@ android {
     defaultConfig {
         applicationId = "de.schnebeck.photoframe"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 36
         // The frame and its companion carry the same version, because they speak the same protocol
-        versionCode = 15
-        versionName = "1.0.3"
+        versionCode = 16
+        versionName = "1.1.0"
     }
 
     buildTypes {
@@ -52,8 +52,7 @@ android {
     }
 
     lint {
-        // The app is installed as an APK; the target SDK rule of the Play Store does not apply
-        disable += "ExpiredTargetSdkVersion"
+        // From the next level on, large displays may show the app in a part of the screen
         disable += "OldTargetApi"
     }
 

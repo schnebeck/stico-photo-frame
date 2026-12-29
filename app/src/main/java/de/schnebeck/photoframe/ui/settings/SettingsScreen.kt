@@ -198,7 +198,9 @@ private fun PageContent(
                     SettingsPage.STANDBY -> {
                         val lux by viewModel.lux.collectAsStateWithLifecycle(initialValue = null)
                         val canSwitchOff = viewModel.canSwitchOff
-                        StandbyPage(state.settings, viewModel::update, viewModel.hasLightSensor, canSwitchOff, lux)
+                        StandbyPage(state.settings, viewModel::update, viewModel.hasLightSensor, canSwitchOff, lux) {
+                            AlarmPermissionRow()
+                        }
                     }
                     SettingsPage.DEVICE -> DevicePage(state.settings, viewModel::update, onDemo)
                     SettingsPage.ABOUT -> FrameAboutRows()

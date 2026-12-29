@@ -98,14 +98,15 @@ fun HideQuestion(style: PageStyle, isVideo: Boolean) {
     ButtonText(stringResource(question), style.tileHint.copy(textAlign = TextAlign.Center))
 }
 
-/** In portrait format there is only room for short words as soon as the video brings a fourth button. */
+/** In portrait format the outer buttons get narrow as soon as the video brings a fourth button. */
 private fun ControlsContent.isTight(style: PageStyle): Boolean = hasSound && !style.isWide
 
 /** On a display in portrait format the neighbours themselves are the buttons that lead to them. */
 @Composable
 private fun WayButtons(content: ControlsContent, style: PageStyle, taps: SteadyTaps, actions: FrameActions) {
     val playText = when {
-        content.isTight(style) -> if (content.isPlaying) R.string.action_pause_short else R.string.action_play_short
+        // The button for the sound takes room from its neighbours in both formats
+        content.hasSound -> if (content.isPlaying) R.string.action_pause_short else R.string.action_play_short
         content.isPlaying -> R.string.action_pause
         else -> R.string.action_play
     }

@@ -68,6 +68,7 @@ Under *Settings → Device*:
   [manual](../handbuch.md#im-vordergrund-bleiben) (in German) describes both.
 
 Under *Settings → On and off*, choose when the frame goes dark in the evening and comes back in the morning.
+If the screen is to be off completely at night, also tap *Allow a punctual morning* there, should it appear.
 
 In Android itself, switch off the screen lock with PIN or pattern. Otherwise, the lock greets you in the morning instead
 of a photo.

@@ -191,6 +191,8 @@
     <string name="device_autostart_hint">Der Rahmen öffnet sich, sobald das Gerät hochgefahren ist.</string>
     <string name="device_permission">Start aus dem Hintergrund erlauben</string>
     <string name="device_permission_hint">Android verlangt dafür die Erlaubnis „Über anderen Apps einblenden“. Ohne sie kann der Rahmen nicht von selbst starten oder zurückkommen.</string>
+    <string name="night_alarm_permission">Pünktlich wecken erlauben</string>
+    <string name="night_alarm_permission_hint">Android verlangt dafür die Erlaubnis „Wecker und Erinnerungen“. Ohne sie geht der Rahmen morgens einige Minuten zu spät an, im Akkubetrieb bis zu einer Stunde.</string>
     <string name="device_home">Als Startbildschirm anbieten</string>
     <string name="device_home_hint">Danach in Android „Stico Photo Frame“ als Standard wählen. Die Home-Taste führt dann immer hierher.</string>
     <string name="device_lock">Vollständige Sperre</string>

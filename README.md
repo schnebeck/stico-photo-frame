@@ -132,7 +132,7 @@ use only. Both can be switched off.
 | Nextcloud | your own or a rented Nextcloud, reachable over `https`, with an app password for the frame | reachable from the internet, with a valid certificate; share links and uploads through links are allowed |
 | Client Push | not needed | recommended: With the Nextcloud app [Client Push](https://github.com/nextcloud/notify_push), the frame reacts within one or two seconds. Without it, photos and notes arrive with the next sync, by default every 30 minutes, and nothing can be shown at once. |
 
-The apps were tested with Nextcloud 35 and with Android 7 and 14 on emulators. Both apps should have the same
+The apps were tested with Nextcloud 35 and with Android 7, 14 and 16 on emulators. Both apps should have the same
 version. They speak German and English, depending on the language of the device.
 
 ## Download
@@ -172,7 +172,7 @@ the reasons for the design in the [design notes](docs/bedienkonzept.md). These d
   weather and there are no holidays; news and quotes can be switched off.
 - Stico Frame Control talks to the Nextcloud of the frame only.
 
-The [privacy policy](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/en.md) for both apps has the
+The [privacy policy](https://schnebeck.github.io/stico-core/privacy/en.html) for both apps has the
 details.
 
 ## Building

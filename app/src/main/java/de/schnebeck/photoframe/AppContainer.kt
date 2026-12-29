@@ -63,6 +63,7 @@ import de.schnebeck.photoframe.system.FrameStarter
 import de.schnebeck.photoframe.system.FrontKeeper
 import de.schnebeck.photoframe.system.KioskController
 import de.schnebeck.photoframe.system.LightSensor
+import de.schnebeck.photoframe.system.MorningAlarm
 import de.schnebeck.photoframe.system.NightRest
 import de.schnebeck.photoframe.ui.slideshow.SlideLoader
 import java.io.File
@@ -150,9 +151,10 @@ class AppContainer(context: Context) {
     val lightSensor by lazy { LightSensor(appContext) }
     val deviceLock by lazy { DeviceLock(appContext) }
     val starter by lazy { FrameStarter(appContext, deviceLock) }
-    val night by lazy { NightRest(appContext, settings, lightSensor, starter) }
+    private val morningAlarm by lazy { MorningAlarm(appContext) }
+    val night by lazy { NightRest(appContext, settings, lightSensor, starter, morningAlarm) }
     val frontKeeper by lazy { FrontKeeper(settings, starter, night) }
-    val kiosk by lazy { KioskController(appContext, frontKeeper, deviceLock, starter) }
+    val kiosk by lazy { KioskController(appContext, frontKeeper, deviceLock, starter, morningAlarm) }
     val photos by lazy { PhotoRepository(database.photos(), photoFiles, marks) }
     val sync by lazy { SyncCoordinator(credentials, settings, syncer, clients) }
     val imageLoader by lazy { ImageLoaders.create(appContext) }

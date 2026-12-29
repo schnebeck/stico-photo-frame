@@ -17,7 +17,7 @@ class MorningReceiver : BroadcastReceiver() {
         switchDisplayOn(context)
         val container = (context.applicationContext as PhotoFrameApp).container
         container.starter.open()
-        container.night.onMorning()
+        container.night.replan()
     }
 
     /** The window of the frame asks for the same, but not every device follows a window in the background. */

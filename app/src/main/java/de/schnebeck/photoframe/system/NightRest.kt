@@ -5,11 +5,7 @@
 
 package de.schnebeck.photoframe.system
 
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
-import android.os.Build
 import android.os.PowerManager
 import de.schnebeck.photoframe.data.settings.SettingsRepository
 import de.schnebeck.photoframe.domain.model.FrameSettings
@@ -35,12 +31,12 @@ import kotlinx.coroutines.launch
  * morning by day as well, so that it is there however the display has gone off.
  */
 class NightRest(
-    private val context: Context,
+    context: Context,
     private val settings: SettingsRepository,
     private val lightSensor: LightSensor,
     private val starter: FrameStarter,
+    private val alarm: MorningAlarm,
 ) {
-    private val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
     private val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val mutableUntil = MutableStateFlow<Instant?>(null)
@@ -59,8 +55,8 @@ class NightRest(
         }
     }
 
-    /** An alarm rings once, so the next one has to be set. */
-    fun onMorning() {
+    /** An alarm rings once, so the next one has to be set; a changed permission asks for another kind. */
+    fun replan() {
         scope.launch { planMorning() }
     }
 
@@ -91,25 +87,13 @@ class NightRest(
         val current = settings.currentSettings()
         val morning = NightPolicy.nextMorning(current.standby, usesLightSensor(current), LocalDateTime.now())
         if (morning == null || !isPossible) {
-            alarms.cancel(morningCall())
+            alarm.cancel()
             return
         }
-        val millis = morning.toInstant().toEpochMilli()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) {
-            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, morningCall())
-        } else {
-            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, morningCall())
-        }
+        alarm.set(morning.toInstant())
     }
 
     private fun usesLightSensor(current: FrameSettings) = current.light.enabled && lightSensor.isAvailable
 
     private fun LocalDateTime.toInstant(): Instant = atZone(ZoneId.systemDefault()).toInstant()
-
-    private fun morningCall(): PendingIntent = PendingIntent.getBroadcast(
-        context,
-        0,
-        Intent(context, MorningReceiver::class.java),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
 }

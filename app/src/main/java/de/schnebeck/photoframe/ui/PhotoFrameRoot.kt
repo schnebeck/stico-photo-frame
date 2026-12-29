@@ -7,6 +7,7 @@ package de.schnebeck.photoframe.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -85,12 +86,15 @@ fun PhotoFrameRoot(windowController: WindowController) {
             delay(FullScreenRenewal)
         }
     }
-    when (credentialState) {
-        CredentialState.Loading -> Box(Modifier.fillMaxSize().background(Color.Black))
-        CredentialState.Missing -> FirstStart()
-        is CredentialState.Present -> {
-            val folders by viewModel.clientFolders.collectAsStateWithLifecycle(initialValue = emptyMap())
-            CompositionLocalProvider(LocalClientFolders provides folders) { FramePages(windowController) }
+    // The window also covers the area around a camera in the display; the content keeps clear of it
+    Box(Modifier.fillMaxSize().background(Color.Black).displayCutoutPadding()) {
+        when (credentialState) {
+            CredentialState.Loading -> Unit
+            CredentialState.Missing -> FirstStart()
+            is CredentialState.Present -> {
+                val folders by viewModel.clientFolders.collectAsStateWithLifecycle(initialValue = emptyMap())
+                CompositionLocalProvider(LocalClientFolders provides folders) { FramePages(windowController) }
+            }
         }
     }
 }

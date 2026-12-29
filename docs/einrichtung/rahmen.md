@@ -67,6 +67,7 @@ Unter *Einstellungen → Gerät*:
   beschreibt das [Handbuch](../handbuch.md#im-vordergrund-bleiben).
 
 Unter *Einstellungen → Ein und Aus* legst du fest, wann der Rahmen abends dunkel wird und morgens wieder angeht.
+Soll der Bildschirm nachts ganz aus sein, tippe dort auch auf *Pünktlich wecken erlauben*, falls es erscheint.
 
 In Android selbst schaltest du die Displaysperre mit PIN oder Muster aus. Sonst steht morgens die Sperre auf dem
 Bildschirm und nicht das Foto.

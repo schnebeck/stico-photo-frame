@@ -145,7 +145,7 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
   Foto nach ein bis zwei Sekunden auf dem Rahmen. Ohne sie sieht der Rahmen nur von Zeit zu Zeit nach, normalerweise
   alle 30 Minuten, und vom Handy aus lässt sich nichts sofort einblenden.
 
-Getestet sind die Apps mit Nextcloud 35 sowie mit Android 7 und 14 im Emulator. Auf Tablet und Handy sollte dieselbe
+Getestet sind die Apps mit Nextcloud 35 sowie mit Android 7, 14 und 16 im Emulator. Auf Tablet und Handy sollte dieselbe
 Version laufen. Die Apps sprechen Deutsch und Englisch, die Schlagzeilen gibt es nur auf Deutsch.
 
 ## Herunterladen
@@ -184,7 +184,7 @@ Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedienkonz
 - Die Handy-App verbindet sich nur mit der Nextcloud des Rahmens.
 
 Ausführlich steht das in der
-[Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md) für beide Apps.
+[Datenschutzerklärung](https://schnebeck.github.io/stico-core/privacy/de.html) für beide Apps.
 
 ## Selbst bauen
 

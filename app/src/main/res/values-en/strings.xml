@@ -191,6 +191,8 @@
     <string name="device_autostart_hint">The frame opens as soon as the device has booted.</string>
     <string name="device_permission">Allow the start from the background</string>
     <string name="device_permission_hint">Android requires the permission “Display over other apps” for this. Without it, the frame cannot start or come back on its own.</string>
+    <string name="night_alarm_permission">Allow a punctual morning</string>
+    <string name="night_alarm_permission_hint">Android requires the permission “Alarms &amp; reminders” for this. Without it, the frame comes on some minutes late in the morning, on battery up to an hour.</string>
     <string name="device_home">Offer as home screen</string>
     <string name="device_home_hint">Then choose “Stico Photo Frame” as the default in Android. The home key always leads here afterwards.</string>
     <string name="device_lock">Complete lock</string>

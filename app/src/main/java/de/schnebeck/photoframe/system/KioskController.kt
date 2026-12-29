@@ -12,8 +12,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.RequiresApi
 
 /** Roles and permissions a device needs to work as a permanent photo frame. */
 class KioskController(
@@ -21,6 +23,7 @@ class KioskController(
     private val frontKeeper: FrontKeeper,
     private val deviceLock: DeviceLock,
     private val starter: FrameStarter,
+    private val alarm: MorningAlarm,
 ) {
     private val homeActivity = ComponentName(context, "${context.packageName}.HomeActivity")
 
@@ -40,6 +43,9 @@ class KioskController(
     val needsStartPermission: Boolean
         get() = !starter.isAllowed
 
+    val needsAlarmPermission: Boolean
+        get() = !alarm.isPunctual
+
     val isDeviceOwner: Boolean
         get() = deviceLock.isOwner
 
@@ -49,10 +55,14 @@ class KioskController(
 
     fun openDeviceSettings(activity: Activity) = open(activity, Intent(Settings.ACTION_SETTINGS))
 
-    fun openStartPermission(activity: Activity) = open(
-        activity,
-        Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", context.packageName, null)),
-    )
+    fun openStartPermission(activity: Activity) =
+        open(activity, Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, ownPackage()))
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    fun openAlarmPermission(activity: Activity) =
+        open(activity, Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, ownPackage()))
+
+    private fun ownPackage(): Uri = Uri.fromParts("package", context.packageName, null)
 
     /** Devices with a reduced system may lack a settings page. */
     private fun open(activity: Activity, intent: Intent) {
