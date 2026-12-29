@@ -9,7 +9,8 @@ ist Stico da: **St**ay-**i**n-**co**ntact, in Kontakt bleiben, auch wenn man nic
 
 **Stico Photo Frame** macht aus einem Tablet einen Fotorahmen. Er holt die Fotos der Familie aus der eigenen Nextcloud
 und zeigt daneben Uhrzeit, Kalender, Wetter und die nächsten Geburtstage. Nachschub kommt vom Handy: Wer eingeladen
-ist, schickt mit **Stico Frame Control** Fotos und kurze Notizen auf den Rahmen, vom Sofa aus oder aus dem Urlaub.
+ist, schickt mit **Stico Frame Control** Fotos, kurze Videos und Notizen auf den Rahmen, vom Sofa aus oder aus dem
+Urlaub.
 
 Beide Apps kommen ohne Google-Dienste, Werbung und Abo aus. Auch ein fremder Fotodienst ist nicht im Spiel: Die Bilder
 bleiben in der eigenen Nextcloud und auf den Geräten der Familie.
@@ -64,8 +65,8 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/de/pair.png" width="410" alt="Zwei Hochkantfotos nebeneinander"><br><sub><b>Fotokalender</b><br>Neben dem Foto stehen Uhrzeit, Wetter, Kalender und der nächste Geburtstag. Hochkantfotos kommen zu zweit.</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/de/touch.png" width="410" alt="Knöpfe um das Foto"><br><sub><b>Bedienung</b><br>Ein Tipp auf das Foto holt die Knöpfe hervor. Das Foto bleibt dabei zu sehen.</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/de/slideshow.gif" width="410" alt="Animation: Zwei Hochkantfotos, ein Video und ein Foto werden ineinander überblendet"><br><sub><b>Diashow</b><br>Neben dem Foto stehen Uhrzeit, Wetter, Kalender und der nächste Geburtstag. Hochkantfotos kommen zu zweit, Videos laufen stumm.</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/de/touch.gif" width="410" alt="Animation: Ein Tipp auf das Foto bringt die Knöpfe, das nächste Foto rückt in die Mitte"><br><sub><b>Bedienung</b><br>Ein Tipp auf das Foto holt die Knöpfe hervor. Das Foto bleibt dabei zu sehen.</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/de/overview.png" width="410" alt="Überblick"><br><sub><b>Überblick</b><br>Wie spät ist es, wie wird das Wetter, wer hat bald Geburtstag?</sub></td>
@@ -87,6 +88,9 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 
 - Welche Ordner der Nextcloud laufen, legt man selbst fest. Gelesen werden JPEG, PNG und WebP. An den Originalen ändert
   der Rahmen nichts.
+- **Videos laufen mit, aber ohne Ton.** So redet im Wohnzimmer niemand unvermittelt dazwischen. Nach 15 Sekunden kommt
+  das nächste Bild. Wer mehr sehen und hören will, tippt auf den durchgestrichenen Lautsprecher: Dann läuft dieses eine
+  Video ganz und mit Ton. Der nächste Tipp macht es wieder still.
 - Fällt das Internet aus, läuft die Diashow einfach weiter, denn verkleinerte Kopien liegen auf dem Tablet.
 - Lieblingsfotos kommen öfter dran. Was man nicht mehr sehen mag, blendet man aus.
 - Die Fotos werden überblendet oder weitergeschoben, wenn man möchte mit langsamem Zoom. Ist im Foto ein Bildtext
@@ -122,11 +126,12 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 
 - Zum Einladen zeigt der Rahmen einen QR-Code, den das Handy scannt. Ein Konto in der Nextcloud braucht dafür niemand,
   ein VPN auch nicht.
-- Es gibt Teilnehmer und Verwalter. Teilnehmer schicken Fotos und Notizen. Verwalter kümmern sich außerdem um den
-  Fotobestand, die Ordner und die Einstellungen und dürfen weitere Teilnehmer einladen.
+- Es gibt Teilnehmer und Verwalter. Teilnehmer schicken Fotos, Videos und Notizen. Verwalter kümmern sich außerdem um
+  den Fotobestand, die Ordner und die Einstellungen und dürfen weitere Teilnehmer einladen.
 - Alle bekommen einen eigenen Zugang. Geht ein Handy verloren, sperrt man es am Rahmen aus. Für die anderen ändert sich
   dadurch nichts.
-- Bevor ein Foto hinausgeht, wird es verkleinert. Aufnahmeort und Kameradaten werden dabei entfernt.
+- Bevor ein Foto hinausgeht, wird es verkleinert. Aufnahmeort und Kameradaten werden dabei entfernt. Bei Videos ist es
+  genauso, von ihnen kommt höchstens die erste Minute an.
 - Ohne Empfang wartet das Foto auf dem Handy und geht später von selbst hinaus.
 - Ein Handy kann auch mehrere Rahmen versorgen, etwa den der Eltern und den der Schwiegereltern.
 
@@ -155,29 +160,31 @@ soll.
 
 ## Erste Schritte
 
-1. Stico Photo Frame auf dem Tablet installieren. Wer sich erst einmal umsehen will, tippt auf *Vorführung ansehen*.
-2. In der Nextcloud unter *Einstellungen → Sicherheit* ein App-Passwort anlegen. Am besten bekommt der Rahmen ein
-   eigenes Benutzerkonto, mit dem nur die Fotoordner geteilt sind.
-3. Adresse, Benutzername, App-Passwort und Ordner eintippen. Bequemer ist ein QR-Code; wie man ihn erzeugt, steht im
-   [Handbuch](docs/handbuch.md#einrichten).
-4. Am Rahmen *Einstellungen → Teilnehmer → Teilnehmer einladen* öffnen und den Code mit
-   Stico Frame Control scannen.
+Wer sich nur umsehen will, installiert Stico Photo Frame auf dem Tablet und tippt auf *Vorführung ansehen*. Für den
+eigenen Rahmen gibt es eine [Anleitung mit Bildern](docs/einrichtung/README.md):
 
-Ausführlich beschreiben das die Handbücher für das [Tablet](docs/handbuch.md) und für das
-[Handy](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md). Warum Knöpfe, Schrift und
+1. [**Nextcloud vorbereiten:**](docs/einrichtung/nextcloud.md) ein Konto für den Rahmen anlegen, die Fotoordner mit ihm
+   teilen und ein App-Passwort erstellen
+2. [**Rahmen einrichten:**](docs/einrichtung/rahmen.md) die Zugangsdaten eintippen oder als QR-Code vor die Kamera
+   halten, dann den Ort für das Wetter wählen
+3. [**Handys einladen:**](docs/einrichtung/handy.md) am Rahmen einen Code anzeigen und mit Stico Frame Control scannen
+
+Zum Nachschlagen sind die Handbücher für das [Tablet](docs/handbuch.md) und für das
+[Handy](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md) da. Warum Knöpfe, Schrift und
 Abläufe so aussehen, wie sie aussehen, steht im [Bedienkonzept](docs/bedienkonzept.md).
 
 ## Datenschutz
 
-- Fotos, Notizen und Einstellungen bleiben in der eigenen Nextcloud und auf den beteiligten Geräten. Registrieren muss
-  sich niemand, und die Apps melden nichts über ihre Nutzung.
+- Fotos, Videos, Notizen und Einstellungen bleiben in der eigenen Nextcloud und auf den beteiligten Geräten.
+  Registrieren muss sich niemand, und die Apps melden nichts über ihre Nutzung.
 - Die Zugangsdaten sind auf dem Gerät verschlüsselt. Das App-Passwort bekommt nur die eigene Nextcloud.
 - Wetter, Feiertage, Sprüche, Tagesbild und Nachrichten holt der Rahmen bei öffentlichen Diensten. Welche das sind und
   was sie dabei erfahren, listet das [Handbuch](docs/handbuch.md#daten-auf-dem-gerät) auf. Ohne Ortsangabe gibt es weder
   Wetter noch Feiertage, Nachrichten und Spruch lassen sich einzeln abschalten.
 - Die Handy-App verbindet sich nur mit der Nextcloud des Rahmens.
 
-Ausführlich steht das in der [Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md) für beide Apps.
+Ausführlich steht das in der
+[Datenschutzerklärung](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/de.md) für beide Apps.
 
 ## Selbst bauen
 

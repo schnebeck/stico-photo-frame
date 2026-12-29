@@ -7,8 +7,8 @@
 Stico is short for **St**ay-**i**n-**co**ntact, even when the family lives far apart. Two Android apps turn a tablet
 into a photo frame that the whole family fills. **Stico Photo Frame** runs on the tablet and shows pictures from your
 own Nextcloud, along with the clock, a calendar, the weather and birthdays. With **Stico Frame Control** on their
-phones, family and friends send photos and notes to it, from home or on the road. Only your own Nextcloud stands in
-between: no foreign photo service, no subscription, no advertising, no Google services.
+phones, family and friends send photos, short videos and notes to it, from home or on the road. Only your own Nextcloud
+stands in between: no foreign photo service, no subscription, no advertising, no Google services.
 
 <p align="center">
   <img src="docs/screenshots/en/title.png" width="900" alt="Tablet with a photo, clock, weather and month calendar, next to it a phone with the matching app">
@@ -61,8 +61,8 @@ use only. Both can be switched off.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/screenshots/en/pair.png" width="410" alt="Two portrait photos side by side"><br><sub><b>Photo calendar</b><br>Photo, clock, weather, month and next event. Two portrait photos stand side by side.</sub></td>
-    <td align="center" width="50%"><img src="docs/screenshots/en/touch.png" width="410" alt="Buttons around the photo"><br><sub><b>One tap is enough</b><br>The photo stays in view; the neighbouring photos and labelled buttons appear around it.</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/en/slideshow.gif" width="410" alt="Animation: two portrait photos, a video and a photo fade into each other"><br><sub><b>Slideshow</b><br>Photo, clock, weather, month and next event. Portrait photos come in pairs, videos play without sound.</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshots/en/touch.gif" width="410" alt="Animation: a tap on the photo brings up the buttons, the next photo moves to the middle"><br><sub><b>One tap is enough</b><br>The photo stays in view; the neighbouring photos and labelled buttons appear around it.</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/en/overview.png" width="410" alt="Overview"><br><sub><b>Overview</b><br>Time, date, weather and the next birthdays and holidays</sub></td>
@@ -82,6 +82,9 @@ use only. Both can be switched off.
 
 - Pictures from any folders of the Nextcloud (JPEG, PNG, WebP). The frame only reads these folders and changes
   nothing in them.
+- **Videos play, but without sound**, so that nobody suddenly starts talking in the living room. After 15 seconds, the
+  next picture follows. If you want to see and hear more, tap the crossed-out loudspeaker: This one video then plays in
+  full and with sound. The next tap makes it silent again.
 - Reduced copies are kept on the device. The slideshow continues without the internet.
 - Crossfade, through black or push, with a slow zoom. Captions come from the XMP data.
 - Favourite photos appear more often, single photos can be left out.
@@ -113,11 +116,12 @@ use only. Both can be switched off.
 </table>
 
 - People are invited with a QR code on the frame. Nobody needs an account in the Nextcloud or a VPN for that.
-- Two roles: **participants** send photos and notes and show them on the frame. **Managers** also look after
+- Two roles: **participants** send photos, videos and notes and show them on the frame. **Managers** also look after
   photos, folders and settings, and invite further participants.
 - Each person has a separate access that leads to their own folder only. If a phone is lost, it is excluded on the
   frame.
-- Photos are reduced before they are sent. Location and camera data stay on the phone.
+- Photos are reduced before they are sent. Location and camera data stay on the phone. The same goes for videos, of
+  which at most the first minute is sent.
 - Without a network, photos wait and leave by themselves later. One phone can serve several frames.
 
 ## Requirements
@@ -142,27 +146,14 @@ Open the package on the device. The first time, Android asks whether apps from t
 
 ## Getting started
 
-1. [Download](#download) Stico Photo Frame and install it on the tablet. If you only want to have a look, tap *Watch the
-   demo*.
-2. Create an app password in the Nextcloud, best for a separate user with whom only the photo folders are shared.
-3. Type in address, user, app password and folders, or hold them in front of the camera as a QR code.
-4. For the phone, open *Settings → Participants → Invite a participant* on the frame and scan the code with the
-   Stico Frame Control.
+If you only want to have a look, install Stico Photo Frame on the tablet and tap *Watch the demo*. For a frame of your
+own, there is an [illustrated guide](docs/setup/README.md):
 
-The QR code for step 3 holds this text. The first four entries are required:
-
-```json
-{
-  "url": "https://cloud.example.com",
-  "user": "photoframe",
-  "appPassword": "xxxxx-xxxxx-xxxxx-xxxxx-xxxxx",
-  "folders": ["/Photos/All", "/Photos/Living room"],
-  "weather": "Berlin"
-}
-```
-
-Create the code on your own computer, for example with `qrencode -r frame.json -o frame.png -s 8 -l L`, because it
-contains the app password. Delete both files afterwards.
+1. [**Prepare the Nextcloud:**](docs/setup/nextcloud.md) create an account for the frame, share the photo folders with
+   it and create an app password
+2. [**Set up the frame:**](docs/setup/frame.md) type in the access data or hold it in front of the camera as a QR code,
+   then choose the place for the weather
+3. [**Invite phones:**](docs/setup/phone.md) show a code on the frame and scan it with Stico Frame Control
 
 The details are described in the [manual of Stico Photo Frame](docs/handbuch.md) and the
 [manual of Stico Frame Control](https://github.com/schnebeck/stico-frame-control/blob/main/docs/handbuch.md),
@@ -170,7 +161,7 @@ the reasons for the design in the [design notes](docs/bedienkonzept.md). These d
 
 ## Privacy
 
-- Photos, notes and settings are kept only in your own Nextcloud and on the devices involved.
+- Photos, videos, notes and settings are kept only in your own Nextcloud and on the devices involved.
 - There is no registration with the developers, no statistics and no advertising.
 - Access data is stored encrypted on the device. The app password goes to your own Nextcloud only.
 - For weather, holidays, quotes, the daily picture and news, the frame asks public services:
@@ -181,7 +172,8 @@ the reasons for the design in the [design notes](docs/bedienkonzept.md). These d
   weather and there are no holidays; news and quotes can be switched off.
 - Stico Frame Control talks to the Nextcloud of the frame only.
 
-The [privacy policy](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/en.md) for both apps has the details.
+The [privacy policy](https://github.com/schnebeck/stico-core/blob/main/docs/privacy/en.md) for both apps has the
+details.
 
 ## Building
 
