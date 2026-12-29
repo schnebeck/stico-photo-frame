@@ -118,10 +118,11 @@ class SettingsViewModel(
         viewModelScope.launch {
             val previous = repository.currentSources()
             repository.saveSources(sources)
-            if (previous.folders != sources.folders) {
+            val withNewFolders = previous.copy(folders = sources.folders, deepFolders = sources.deepFolders)
+            if (withNewFolders != previous) {
                 scheduler.syncNow()
             }
-            if (previous.copy(folders = sources.folders) != sources) {
+            if (withNewFolders != sources) {
                 scheduler.refreshInfoNow()
             }
         }

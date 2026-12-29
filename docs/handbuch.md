@@ -67,13 +67,36 @@ eingestellt.
 | Angabe | Bedeutung |
 | --- | --- |
 | `url` | Adresse der Nextcloud, immer mit `https`. Ein eigenes Zertifikat muss in Android installiert sein. |
-| `folders` | Ordner mit JPEG-, PNG- oder WebP-Bildern und mit Videos. Unterordner zählen nicht mit und werden einzeln angegeben. |
+| `folders` | Ordner mit JPEG-, PNG- oder WebP-Bildern und mit Videos. |
+| `withSubfolders` | Diejenigen dieser Ordner, deren Unterordner mitlaufen, zum Beispiel `["/Fotos"]`. |
 | `weather` | Name des Ortes für Wetter, Feiertage und regionale Nachrichten. Bei gleichnamigen Orten gilt der erste Treffer, in den Einstellungen lässt sich ein anderer wählen. |
 | `birthdayIcsUrl` | Anderer Kalender als ICS-Datei. Ohne diese Angabe gilt der Geburtstagskalender der Nextcloud. |
 | `quotesPath` | Eigene Sprüche: Textdatei mit einem Spruch pro Zeile, als Pfad in der Nextcloud oder als https-Adresse. Ohne diese Angabe kommt der Spruch von zitat-service.de. |
 
 Die Bildunterschrift stammt aus den XMP-Daten des Bildes, zuerst aus `dc:description`, sonst aus
 `dc:title`. Fehlt beides, erscheint auf Wunsch der Monat der Aufnahme.
+
+### Unterordner
+
+Ohne weitere Angabe laufen nur die Fotos und Videos, die direkt in einem gewählten Ordner liegen. Der Schalter
+*Unterordner einbeziehen* nimmt alles darunter dazu. Es gibt ihn für jeden Ordner beim Einrichten, unter
+*Einstellungen → Nextcloud* und für Verwalter in der Handy-App unter *Ordner*.
+
+- **Ein Ordner, ein Name:** Fotos aus Unterordnern zählen zu dem Ordner, der gewählt ist. Wer in der Diashow nur
+  `/Fotos` laufen lässt, sieht also auch `/Fotos/2024/Sommer`.
+- **Ordner in einem Ordner:** Ist `/Fotos/Familie` zusätzlich gewählt, bleiben die Fotos darin ein eigener Ordner.
+- **Wie viele:** So viele, wie auf das Gerät passen. Die neuesten kommen zuerst, gerechnet nach dem Datum der Datei. Ist
+  der Platz verbraucht, weichen für jedes neue Foto die ältesten aus diesem Ordner. In der Nextcloud bleiben sie
+  liegen, und sobald wieder Platz ist, kehren sie zurück. Fotos mit Herz weichen nie.
+- **Was als voll gilt:** 2 GB Speicher bleiben frei, für die anderen Ordner und für das, was Teilnehmer schicken. Auf
+  kleinen Geräten kommen trotzdem die neuesten 1.000 Fotos, solange überhaupt Speicher da ist. Auch der Arbeitsspeicher
+  zählt: Gesteht das Gerät jeder App 192 MB zu, ist bei rund 19.600 Fotos Schluss. Ob ältere Fotos fehlen, steht unter
+  *Einstellungen → Nextcloud*.
+- **Was fehlt:** Versteckte Ordner, deren Name mit einem Punkt beginnt, und der Ordner `Stico-Photoframe` laufen nie
+  mit.
+
+Der Rahmen fragt dafür die Suche der Nextcloud (WebDAV `SEARCH`). Steht davor ein eigener Proxy, muss er diese Methode
+durchlassen.
 
 ## Teilnehmer und Stico Frame Control
 

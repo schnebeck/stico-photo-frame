@@ -20,6 +20,8 @@ data class SyncReport(
     val failed: Int,
     val isStorageFull: Boolean,
     val folderErrors: Map<String, ConnectionError>,
+    /** Folders whose older photos stay in the cloud, because the device has no room for them. */
+    val shortened: Set<String> = emptySet(),
 ) {
     val isSuccess: Boolean
         get() = failed == 0 && !isStorageFull && folderErrors.isEmpty()
@@ -34,8 +36,10 @@ data class SyncReport(
         var failed = 0
         var isStorageFull = false
         val folderErrors = LinkedHashMap<String, ConnectionError>()
+        val shortened = LinkedHashSet<String>()
 
-        fun build() = SyncReport(downloaded, removed, failed, isStorageFull, folderErrors.toMap())
+        fun build() =
+            SyncReport(downloaded, removed, failed, isStorageFull, folderErrors.toMap(), shortened.toSet())
     }
 }
 

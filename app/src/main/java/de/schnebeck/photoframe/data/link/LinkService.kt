@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 
@@ -78,11 +79,11 @@ class LinkService(
         coroutineScope {
             launch { alarm.listen(account) { probe(folder) } }
             launch { watch(folder) }
-            launch { publishing(state.documents) { state.publish(folder, it) } }
+            launch { publishing(state.documents.calmed()) { state.publish(folder, it) } }
             launch {
-                publishing(combine(clients.config, photos.stored, ::Pair)) { (config, list) ->
+                publishing(combine(clients.config, photos.stored, ::Pair).calmed()) { (config, list) ->
                     if (config.active.any { it.role == ClientRole.MANAGER }) {
-                        catalog.publish(folder, list, config)
+                        catalog.publish(folder, list, config, onPart = alarm::ring)
                     }
                 }
             }
@@ -93,6 +94,14 @@ class LinkService(
     private suspend fun probe(folder: DavFolder) {
         folder.writeText(LinkLayout.PROBE_FILE, "{}")
         folder.discard(LinkLayout.PROBE_FILE)
+    }
+
+    /** A sync changes the list of photos again and again. The phones learn about that at intervals. */
+    private fun <T> Flow<T>.calmed(): Flow<T> = transform { value ->
+        emit(value)
+        if (sync.status.value.isRunning) {
+            delay(INTERVAL_DURING_SYNC)
+        }
     }
 
     /** Waits until the changes come to rest, and repeats after a failure. */
@@ -148,6 +157,7 @@ class LinkService(
     private companion object {
         const val TAG = "LinkService"
         val INTERVAL_AFTER_FAILURE = 60.seconds
+        val INTERVAL_DURING_SYNC = 15.seconds
 
         /** A report can get lost on its way. */
         val SAFETY_INTERVAL = 60.minutes

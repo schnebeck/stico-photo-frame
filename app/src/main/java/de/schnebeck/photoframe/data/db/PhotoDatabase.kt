@@ -34,11 +34,18 @@ interface PhotoDao {
     @Upsert
     suspend fun upsert(photo: PhotoEntity)
 
-    @Query("DELETE FROM photos WHERE remote_path = :remotePath")
-    suspend fun delete(remotePath: String)
+    @Query("SELECT COUNT(*) FROM photos")
+    suspend fun count(): Int
 
-    @Query("DELETE FROM photos WHERE folder NOT IN (:folders)")
-    suspend fun deleteOutside(folders: List<String>)
+    @Query("SELECT remote_path, folder FROM photos")
+    suspend fun places(): List<PhotoPlace>
+
+    /** Assigns photos to another chosen folder without loading them again. */
+    @Query("UPDATE photos SET folder = :folder WHERE remote_path IN (:remotePaths)")
+    suspend fun move(remotePaths: List<String>, folder: String)
+
+    @Query("DELETE FROM photos WHERE remote_path IN (:remotePaths)")
+    suspend fun delete(remotePaths: List<String>)
 
     @Query("DELETE FROM photos")
     suspend fun deleteAll()

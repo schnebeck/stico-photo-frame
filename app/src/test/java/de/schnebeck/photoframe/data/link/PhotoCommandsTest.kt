@@ -137,4 +137,14 @@ class PhotoCommandsTest {
         // A photo that has arrived again is no deleted one
         assertTrue(CatalogPublisher.catalogOf(stored, testConfig.withDeleted(entry)).deleted.isEmpty())
     }
+
+    @Test
+    fun `the catalogue holds the latest photos of a large folder and all of the small ones`() {
+        val large = List(10) { testPhoto("/Large/$it", "l$it", isHidden = it == 0) }
+        val small = List(3) { testPhoto("/Small/$it", "s$it") }
+        val sent = List(2) { testPhoto("/Sent/$it", "c$it") }
+        val listed = CatalogPublisher.excerptOf(large + small + sent, setOf("/Sent"), limit = 9)
+        assertEquals("l0 l7 l8 l9 s0 s1 s2 c0 c1", listed.joinToString(" ") { it.file.name })
+        assertEquals(15, CatalogPublisher.excerptOf(large + small + sent, emptySet(), limit = 15).size)
+    }
 }

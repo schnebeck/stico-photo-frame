@@ -97,7 +97,9 @@ class StatePublisher(
 
         private fun foldersOf(config: LinkConfig, sources: FrameSources, photos: List<Photo>): List<FrameFolder> {
             val counts = photos.groupingBy { it.folder }.eachCount()
-            val own = sources.folders.map { FrameFolder(it, counts[it] ?: 0) }
+            val own = sources.folders.map {
+                FrameFolder(it, counts[it] ?: 0, withSubfolders = it in sources.deepFolders)
+            }
             val fromClients = config.photoFolders
                 .filterKeys { it in counts }
                 .map { (path, name) -> FrameFolder(path, counts.getValue(path), name) }

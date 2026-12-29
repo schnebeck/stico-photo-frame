@@ -21,7 +21,7 @@ Bei einer gemieteten Nextcloud ohne Verwaltung nimmst du dein eigenes Konto und 
 Melde dich mit deinem normalen Konto an. Teile in *Dateien* jeden Ordner, der laufen soll, mit dem Konto des Rahmens.
 Das Recht zum Ansehen genügt, denn der Rahmen liest diese Ordner nur.
 
-- Unterordner zählen nicht mit. Teile und nenne sie einzeln.
+- Unterordner sind mit freigegeben. Ob sie mitlaufen, stellst du am Rahmen für jeden Ordner ein.
 - Der Rahmen zeigt JPEG, PNG, WebP und Videos.
 - Merke dir die Namen der Ordner so, wie das Konto des Rahmens sie sieht. Meist liegen sie dort ganz oben, also
   `/Familie` und nicht `/Fotos/Familie`.

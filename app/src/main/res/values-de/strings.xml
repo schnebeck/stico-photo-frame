@@ -32,10 +32,13 @@
     <!-- Choice of folders after a login code -->
     <string name="folders_title">Welche Fotos soll der Rahmen zeigen?</string>
     <string name="folders_account">Angemeldet als %1$s bei %2$s</string>
-    <string name="folders_hint">Tippe jeden Ordner an, dessen Fotos du sehen möchtest. Unterordner zählen nicht mit.</string>
+    <string name="folders_hint">Tippe jeden Ordner an, dessen Fotos du sehen möchtest.</string>
     <string name="folders_empty">In diesem Konto gibt es noch keine Ordner. Teile in der Nextcloud einen Fotoordner mit ihm oder lege dort einen an. Geh dann zurück und verbinde den Rahmen noch einmal.</string>
     <string name="folders_other">Weitere Ordner</string>
-    <string name="folders_other_hint">Für Unterordner, zum Beispiel /Fotos/Familie. Mehrere mit Komma trennen.</string>
+    <string name="folders_other_hint">Für Ordner, die weiter unten liegen, zum Beispiel /Fotos/Familie. Mehrere mit Komma trennen.</string>
+    <string name="subfolders_title">Unterordner einbeziehen</string>
+    <string name="subfolders_on">Mit allen Unterordnern</string>
+    <string name="subfolders_off">Nur Fotos direkt in diesem Ordner</string>
 
     <!-- Problems -->
     <string name="error_code_expired">Dieser Code gilt nicht mehr. Lass dir in der Nextcloud einen neuen anzeigen und scanne ihn innerhalb von zwei Minuten.</string>
@@ -72,6 +75,7 @@
     <string name="sync_progress">Bild %1$d von %2$d aus „%3$s“ wird geladen …</string>
     <string name="sync_done">Alle Fotos sind auf dem aktuellen Stand.</string>
     <string name="sync_storage_full">Der Speicher des Geräts ist voll. Weitere Fotos passen nicht hinein.</string>
+    <string name="sync_shortened">Aus „%1$s“ liegen die neuesten Fotos auf dem Gerät. Für ältere fehlt der Platz.</string>
     <plurals name="sync_failed">
         <item quantity="one">%1$d Bild konnte nicht geladen werden. Der Rahmen versucht es wieder.</item>
         <item quantity="other">%1$d Bilder konnten nicht geladen werden. Der Rahmen versucht es wieder.</item>
@@ -103,7 +107,7 @@
     <!-- Settings: Nextcloud -->
     <string name="connection_account">Konto</string>
     <string name="connection_account_value">%1$s auf %2$s</string>
-    <string name="connection_folders_hint">Ein Ordner pro Zeile. Unterordner zählen nicht mit.</string>
+    <string name="connection_folders_hint">Ein Ordner pro Zeile.</string>
     <string name="connection_sync">Abgleich</string>
     <string name="connection_sync_now">Jetzt abgleichen</string>
     <string name="connection_never_synced">Noch kein vollständiger Abgleich</string>

@@ -59,6 +59,14 @@ class PushAlarmTest {
         return PushAlarm(connection, testTimeSource)
     }
 
+    @Test
+    fun `the frame can end the pause by itself`() = runTest {
+        val alarm = PushAlarm(connection, testTimeSource)
+        alarm.ring()
+        alarm.await(1.hours)
+        assertEquals(0L, testScheduler.currentTime)
+    }
+
     private fun TestScope.listen(alarm: PushAlarm) = backgroundScope.launch {
         alarm.listen(account) {
             changes++

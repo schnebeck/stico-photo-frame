@@ -44,6 +44,13 @@ data class PhotoEntity(
     val hasSound: Boolean = false,
 )
 
+/** Where a photo lies in the cloud, and the chosen folder it belongs to. */
+data class PhotoPlace(
+    @ColumnInfo(name = "remote_path")
+    val remotePath: String,
+    val folder: String,
+)
+
 /** State of a remote folder at the end of its last complete sync. */
 @Entity(tableName = "folders")
 data class FolderEntity(

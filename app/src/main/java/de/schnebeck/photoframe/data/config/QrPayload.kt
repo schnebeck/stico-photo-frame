@@ -21,6 +21,8 @@ internal data class QrPayload(
     val user: String,
     val appPassword: String,
     val folders: List<String> = emptyList(),
+    /** Those of the [folders] whose subfolders count as well. */
+    val withSubfolders: List<String> = emptyList(),
     /** Name of a place; anything else in this field is ignored. */
     val weather: JsonElement? = null,
     val birthdayIcsUrl: String? = null,
@@ -35,6 +37,7 @@ internal data class QrPayload(
         user = user,
         appPassword = appPassword,
         folders = folders,
+        withSubfolders = withSubfolders,
         weatherPlace = (weather as? JsonPrimitive)?.takeIf { it.isString }?.content,
         birthdayIcsUrl = birthdayIcsUrl,
         quotesSource = quotesPath,
@@ -59,6 +62,7 @@ object QrConfigWriter {
                 user = credentials.user,
                 appPassword = credentials.appPassword,
                 folders = sources.folders,
+                withSubfolders = sources.deepFolders.toList(),
                 birthdayIcsUrl = sources.birthdayIcsUrl,
                 quotesPath = sources.quotesSource,
                 place = sources.weatherPlace,

@@ -14,17 +14,25 @@ import de.schnebeck.photoframe.domain.model.PhotoOrientation
 import de.schnebeck.photoframe.domain.model.VideoClip
 import java.time.LocalDateTime
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transform
 
 /** Pictures in the local cache, oldest first. */
 class PhotoRepository(private val dao: PhotoDao, private val files: PhotoFiles, marks: PhotoMarkStore) {
     /** Everything on the device, hidden photos included. */
     val stored: Flow<List<Photo>> = dao.observeShowable()
+        .transform { entities ->
+            emit(entities)
+            // During a sync, every photo changes the list, and reading a long one takes its time
+            delay(PAUSE)
+        }
         .combine(marks.marks) { entities, marks -> entities.mapNotNull { toPhoto(it, marks) } }
         .distinctUntilChanged()
         .flowOn(Dispatchers.Default)
@@ -33,7 +41,7 @@ class PhotoRepository(private val dao: PhotoDao, private val files: PhotoFiles, 
     val photos: Flow<List<Photo>> = stored.map { list -> list.filter { !it.isHidden } }
 
     /** To be called for a photo that has been deleted in the cloud, so that it disappears at once. */
-    suspend fun forget(id: String) = dao.delete(id)
+    suspend fun forget(id: String) = dao.delete(listOf(id))
 
     private fun toPhoto(entity: PhotoEntity, marks: PhotoMarks): Photo? {
         val name = entity.fileName ?: return null
@@ -62,5 +70,9 @@ class PhotoRepository(private val dao: PhotoDao, private val files: PhotoFiles, 
         val high = entity.lumaHigh ?: return null
         val saturation = entity.saturation ?: return null
         return ImageStats(low, high, saturation)
+    }
+
+    private companion object {
+        val PAUSE = 2.seconds
     }
 }

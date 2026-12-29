@@ -6,6 +6,7 @@
 package de.schnebeck.photoframe.data.image
 
 import android.content.Context
+import de.schnebeck.photoframe.data.db.PhotoEntity
 import java.io.File
 import java.io.IOException
 import java.security.MessageDigest
@@ -38,6 +39,22 @@ class PhotoFiles(context: Context) {
         return directory.usableSpace - bytes >= MIN_FREE_BESIDE_VIDEOS
     }
 
+    /**
+     * Bytes that are missing if a folder with subfolders wants to store [bytes] more. It leaves room for the
+     * other folders and for what the participants send.
+     */
+    fun lackingForArchive(bytes: Long): Long {
+        directory.mkdirs()
+        return bytes + MIN_FREE_BESIDE_ARCHIVE - directory.usableSpace
+    }
+
+    /** Storage of a photo, together with its video if it has one. */
+    fun sizeOf(photo: PhotoEntity): Long = filesOf(photo).sumOf { it.length() }
+
+    fun delete(photo: PhotoEntity) = filesOf(photo).forEach { it.delete() }
+
+    private fun filesOf(photo: PhotoEntity): List<File> = listOfNotNull(photo.fileName, photo.videoName).map(::file)
+
     /** Runs [block] with a temporary file that is deleted afterwards. */
     suspend fun <T> withDownloadFile(block: suspend (File) -> T): T {
         downloads.mkdirs()
@@ -66,5 +83,6 @@ class PhotoFiles(context: Context) {
         const val NAME_BYTES = 16
         const val MIN_FREE_BYTES = 200L * 1024L * 1024L
         const val MIN_FREE_BESIDE_VIDEOS = 1024L * 1024L * 1024L
+        const val MIN_FREE_BESIDE_ARCHIVE = 2L * 1024L * 1024L * 1024L
     }
 }

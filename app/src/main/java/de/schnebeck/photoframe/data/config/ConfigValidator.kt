@@ -20,6 +20,7 @@ data class RawConfig(
     val user: String,
     val appPassword: String,
     val folders: List<String>,
+    val withSubfolders: Collection<String> = emptyList(),
     val weatherPlace: String? = null,
     val birthdayIcsUrl: String? = null,
     val quotesSource: String? = null,
@@ -33,8 +34,10 @@ object ConfigValidator {
 
     fun validate(raw: RawConfig): ConfigResult {
         val url = parseServerUrl(raw.url)
+        val folders = raw.folders.filter { it.isNotBlank() }.map { normalizeFolder(it) ?: "" }.distinct()
         val sources = FrameSources(
-            folders = raw.folders.filter { it.isNotBlank() }.map { normalizeFolder(it) ?: "" }.distinct(),
+            folders = folders,
+            deepFolders = raw.withSubfolders.mapNotNull { normalizeFolder(it) }.filter { it in folders }.toSet(),
             weatherPlace = raw.weatherPlace.trimToNull()?.let { WeatherPlace(it) },
             birthdayIcsUrl = raw.birthdayIcsUrl.trimToNull(),
             quotesSource = raw.quotesSource.trimToNull()?.let { normalizeSource(it) ?: "" },

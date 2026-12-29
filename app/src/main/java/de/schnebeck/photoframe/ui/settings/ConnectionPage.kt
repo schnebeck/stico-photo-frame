@@ -52,7 +52,10 @@ fun ConnectionPage(state: SettingsState, viewModel: SettingsViewModel, onSetup: 
         val folders = text.lines().filter { it.isNotBlank() }
             .map { ConfigValidator.normalizeFolder(it).orEmpty() }
             .distinct()
-        viewModel.saveSources(state.sources.copy(folders = folders))?.let { resources.getString(it.textId()) }
+        viewModel.saveSources(state.sources.choosing(folders))?.let { resources.getString(it.textId()) }
+    }
+    SubfolderRows(state.sources.folders, state.sources.deepFolders) { folder, isDeep ->
+        viewModel.saveSources(state.sources.reaching(folder, isDeep))
     }
 
     GroupTitle(stringResource(R.string.connection_sync))

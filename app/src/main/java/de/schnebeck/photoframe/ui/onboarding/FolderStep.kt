@@ -27,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.schnebeck.photoframe.R
+import de.schnebeck.photoframe.ui.settings.SubfolderRows
 
 private val StepMaxWidth = 560.dp
 private val StepSpacing = 20.dp
@@ -59,6 +60,11 @@ fun FolderStep(
                 style = MaterialTheme.typography.bodyLarge,
             )
             FolderChips(folders, form.chosenFolders, isEnabled) { onFormChanged(form.toggled(it)) }
+            Column {
+                SubfolderRows(form.chosenFolders, form.deepFolders, isEnabled) { folder, isDeep ->
+                    onFormChanged(form.reaching(folder, isDeep))
+                }
+            }
             SetupField(
                 value = form.folders,
                 label = stringResource(R.string.folders_other),

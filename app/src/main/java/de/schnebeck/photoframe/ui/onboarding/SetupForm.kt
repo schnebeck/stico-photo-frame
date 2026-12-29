@@ -19,6 +19,8 @@ data class SetupForm(
     val folders: String = "",
     /** Folders picked from the list of the account, in addition to the typed ones. */
     val chosenFolders: List<String> = emptyList(),
+    /** Folders whose subfolders count as well. */
+    val deepFolders: Set<String> = emptySet(),
     /** Optional sources of a scanned code; the form does not show them. */
     val optionalSources: FrameSources = FrameSources(),
 ) {
@@ -28,12 +30,17 @@ data class SetupForm(
     fun toggled(folder: String): SetupForm =
         copy(chosenFolders = if (folder in chosenFolders) chosenFolders - folder else chosenFolders + folder)
 
+    /** Takes the subfolders of a chosen [folder] in or leaves them out. */
+    fun reaching(folder: String, isDeep: Boolean): SetupForm =
+        copy(deepFolders = if (isDeep) deepFolders + folder else deepFolders - folder)
+
     fun toConfig(): ConfigResult = ConfigValidator.validate(
         RawConfig(
             url = url,
             user = user,
             appPassword = appPassword,
             folders = chosenFolders + folders.split(*folderSeparators),
+            withSubfolders = deepFolders,
             weatherPlace = optionalSources.weatherPlace?.name,
             birthdayIcsUrl = optionalSources.birthdayIcsUrl,
             quotesSource = optionalSources.quotesSource,
@@ -50,6 +57,7 @@ data class SetupForm(
             appPassword = config.credentials.appPassword,
             folders = config.sources.folders.filterNot { it in offered }.joinToString(", "),
             chosenFolders = config.sources.folders.filter { it in offered },
+            deepFolders = config.sources.deepFolders,
             optionalSources = config.sources,
         )
     }

@@ -20,31 +20,43 @@ import kotlinx.coroutines.runInterruptible
 class CatalogPublisher(private val files: PhotoFiles) {
     private val scaler = ImageScaler(THUMB_QUALITY) { THUMB_EDGE }
     private var writtenIndex: String? = null
-    private var writtenThumbs: Set<String>? = null
+
+    /** Names of the small pictures in the cloud, kept up to date even if the work is interrupted. */
+    private var writtenThumbs: MutableSet<String>? = null
 
     /**
      * [photos] are all photos on the device, the hidden ones too. The list comes first, because it is
-     * useful before the last small picture has arrived.
+     * useful before the last small picture has arrived. [onPart] is called again and again while
+     * many of them come or go.
      */
-    suspend fun publish(folder: DavFolder, photos: List<Photo>, config: LinkConfig) {
-        val catalog = catalogOf(photos, config)
+    suspend fun publish(folder: DavFolder, photos: List<Photo>, config: LinkConfig, onPart: () -> Unit = {}) {
+        val listed = excerptOf(photos, config.photoFolders.keys)
+        val catalog = catalogOf(listed, config).copy(isExcerpt = listed.size < photos.size)
         val index = LinkJson.encode(Catalog.serializer(), catalog)
         if (index != writtenIndex) {
             folder.writeText("${LinkLayout.CATALOG}/${LinkLayout.INDEX_FILE}", index)
             writtenIndex = index
         }
-        val wanted = photos.associateBy { it.file.name }
-        val present = writtenThumbs ?: folder.list(THUMBS_PATH).items.map { it.name }.toSet()
-        writtenThumbs = null
-        for ((name, photo) in wanted - present) {
+        val wanted = listed.associateBy { it.file.name }
+        val present = writtenThumbs ?: folder.list(THUMBS_PATH).items.map { it.name }.toMutableSet()
+        writtenThumbs = present
+        inParts((wanted - present).entries, onPart) { (name, photo) ->
             upload(folder, name, photo)
+            present += name
         }
         // The small picture of a deleted photo helps to find it in the trash bin
         val kept = wanted.keys + present.intersect(catalog.deleted.map { it.id }.toSet())
-        for (name in present - kept) {
+        inParts(present - kept, onPart) { name ->
             folder.discard("$THUMBS_PATH/$name")
+            present -= name
         }
-        writtenThumbs = kept
+    }
+
+    private inline fun <T> inParts(items: Collection<T>, onPart: () -> Unit, action: (T) -> Unit) {
+        for (part in items.chunked(PART)) {
+            part.forEach(action)
+            onPart()
+        }
     }
 
     private suspend fun upload(folder: DavFolder, name: String, photo: Photo) = files.withDownloadFile { small ->
@@ -62,7 +74,29 @@ class CatalogPublisher(private val files: PhotoFiles) {
     companion object {
         private const val THUMB_EDGE = 360
         private const val THUMB_QUALITY = 78
+
+        /** Small pictures that arrive within a few seconds. */
+        private const val PART = 10
         private const val THUMBS_PATH = "${LinkLayout.CATALOG}/${LinkLayout.THUMBS}"
+
+        /** Every photo has a small picture in the cloud, and they shall arrive within an hour. */
+        const val MAX_PHOTOS = 5_000
+
+        /**
+         * Marked photos and those from [senders] are all listed. Small folders follow completely, large ones with
+         * their latest photos as far as there is room. [photos] begin with the oldest one.
+         */
+        fun excerptOf(photos: List<Photo>, senders: Set<String>, limit: Int = MAX_PHOTOS): List<Photo> {
+            if (photos.size <= limit) {
+                return photos
+            }
+            val (always, others) = photos.partition { it.isFavorite || it.isHidden || it.folder in senders }
+            val chosen = always.map { it.id }.toMutableSet()
+            others.groupBy { it.folder }.values.sortedBy { it.size }.forEach { folder ->
+                chosen += folder.takeLast((limit - chosen.size).coerceAtLeast(0)).map { it.id }
+            }
+            return photos.filter { it.id in chosen }
+        }
 
         fun catalogOf(photos: List<Photo>, config: LinkConfig): Catalog {
             val senders = config.photoFolders

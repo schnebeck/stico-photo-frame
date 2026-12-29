@@ -53,6 +53,11 @@ class PushAlarm(
     var isReporting = false
         private set
 
+    /** Ends the pause at once. While the frame itself writes many files, the server reports changes a minute late. */
+    fun ring() {
+        alarms.trySend(Unit)
+    }
+
     /** Holds the connection until the caller is cancelled. The test calls [change] to cause a report. */
     suspend fun listen(credentials: FrameCredentials, change: suspend () -> Unit) {
         failures = 0

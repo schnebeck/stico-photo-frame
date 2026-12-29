@@ -80,8 +80,8 @@ use only. Both can be switched off.
 
 **Photos**
 
-- Pictures from any folders of the Nextcloud (JPEG, PNG, WebP). The frame only reads these folders and changes
-  nothing in them.
+- Pictures from any folders of the Nextcloud (JPEG, PNG, WebP), with all their subfolders if you like. The frame only
+  reads these folders and changes nothing in them.
 - **Videos play, but without sound**, so that nobody suddenly starts talking in the living room. After 15 seconds, the
   next picture follows. If you want to see and hear more, tap the crossed-out loudspeaker: This one video then plays in
   full and with sound. The next tap makes it silent again.

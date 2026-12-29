@@ -109,7 +109,24 @@ class CommandHandlerTest {
         assertEquals(Outcome.DONE, handle(manager, FrameCommand.UseFolder("/Photos", false)).outcome)
         assertEquals(listOf("/Summer"), sources.folders)
         assertEquals(Outcome.NOT_ALLOWED, handle(manager, FrameCommand.UseFolder("/../x", true)).outcome)
+        assertEquals(Outcome.NOT_ALLOWED, handle(manager, FrameCommand.UseFolder("/Stico-Photoframe", true)).outcome)
         coVerify(exactly = 2) { scheduler.syncNow() }
+    }
+
+    @Test
+    fun `a folder takes its subfolders along and keeps that choice`() = runTest {
+        var sources = FrameSources(folders = listOf("/Photos", "/Sea"))
+        val change = slot<(FrameSources) -> FrameSources>()
+        coEvery { settings.updateSources(capture(change)) } answers { sources = change.captured(sources) }
+        handle(manager, FrameCommand.UseFolder("/Photos", isUsed = true, withSubfolders = true))
+        assertEquals(setOf("/Photos"), sources.deepFolders)
+        handle(manager, FrameCommand.UseFolder("/Photos", isUsed = true))
+        assertEquals(setOf("/Photos"), sources.deepFolders)
+        handle(manager, FrameCommand.UseFolder("/Photos", isUsed = true, withSubfolders = false))
+        assertEquals(emptySet<String>(), sources.deepFolders)
+        handle(manager, FrameCommand.UseFolder("/New", isUsed = true, withSubfolders = true))
+        handle(manager, FrameCommand.UseFolder("/New", isUsed = false))
+        assertEquals(FrameSources(folders = listOf("/Photos", "/Sea")), sources)
     }
 
     @Test
@@ -159,6 +176,7 @@ class CommandHandlerTest {
         val silent = current.copy(slideshow = current.slideshow.copy(videos = VideoMode.OFF))
         assertFalse(StatePublisher.stateFor(participant, config, silent, sources, stored, facts).showsVideos)
         val forManager = StatePublisher.stateFor(manager, config, current, sources, stored, facts)
+        assertEquals(false, forManager.control?.folders?.first()?.withSubfolders)
         val counts = forManager.control?.folders?.map { it.path to it.photoCount }
         assertEquals(listOf("/Photos" to 1, "favorites" to 0), counts)
         assertTrue(forManager.control!!.canSwitchOff)

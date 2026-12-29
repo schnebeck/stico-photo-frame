@@ -26,8 +26,10 @@ die Ordner des Kontos. Tippe alle an, deren Fotos du sehen möchtest, und dann a
   <img src="../screenshots/de/setup_folders.png" width="760" alt="Welche Fotos soll der Rahmen zeigen? Die Ordner Familie und Urlaub sind angehakt">
 </p>
 
-Unterordner zählen nicht mit. Liegen deine Fotos in einem, trage ihn unter *Weitere Ordner* ein, zum Beispiel
-`/Fotos/Familie`.
+Unter *Unterordner einbeziehen* erscheint für jeden angetippten Ordner ein Schalter. Er lohnt sich, wenn deine Fotos
+nach Jahren oder Anlässen sortiert sind: Dann laufen auch alle Bilder darunter, und neue Unterordner kommen von selbst
+dazu. Passt nicht alles auf das Gerät, nimmt der Rahmen die neuesten. Willst du nur einen bestimmten Unterordner, trage
+ihn unter *Weitere Ordner* ein, zum Beispiel `/Fotos/Familie`.
 
 **Von Hand:** Tippe auf *Von Hand eingeben* und trage ein, was du in der Nextcloud angelegt hast. Hat das Tablet keine
 Kamera, steht das Formular gleich da. Mehrere Ordner trennst du mit Kommas. Lässt du das Feld leer, kannst du sie danach

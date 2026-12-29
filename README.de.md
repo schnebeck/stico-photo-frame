@@ -86,8 +86,8 @@ für den privaten Gebrauch frei. Beides lässt sich abschalten.
 
 **Fotos**
 
-- Welche Ordner der Nextcloud laufen, legt man selbst fest. Gelesen werden JPEG, PNG und WebP. An den Originalen ändert
-  der Rahmen nichts.
+- Welche Ordner der Nextcloud laufen, legt man selbst fest, auf Wunsch mit allen Unterordnern. Gelesen werden JPEG, PNG
+  und WebP. An den Originalen ändert der Rahmen nichts.
 - **Videos laufen mit, aber ohne Ton.** So redet im Wohnzimmer niemand unvermittelt dazwischen. Nach 15 Sekunden kommt
   das nächste Bild. Wer mehr sehen und hören will, tippt auf den durchgestrichenen Lautsprecher: Dann läuft dieses eine
   Video ganz und mit Ton. Der nächste Tipp macht es wieder still.

@@ -39,4 +39,12 @@ class SetupFormTest {
         assertEquals(listOf("/Family"), form.chosenFolders)
         assertEquals("/Photos/Garden", form.folders)
     }
+
+    @Test
+    fun `subfolders count for chosen folders only`() {
+        val form = empty.toggled("/Family").reaching("/Family", true).toggled("/Sea").reaching("/Sea", true)
+        val sources = (form.toggled("/Sea").toConfig() as ConfigResult.Valid).config.sources
+        assertEquals(FrameSources(folders = listOf("/Family"), deepFolders = setOf("/Family")), sources)
+        assertEquals(setOf("/Family"), SetupForm.from(FrameConfig(credentials, sources)).deepFolders)
+    }
 }

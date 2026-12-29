@@ -32,10 +32,13 @@
     <!-- Choice of folders after a login code -->
     <string name="folders_title">Which photos should the frame show?</string>
     <string name="folders_account">Signed in as %1$s at %2$s</string>
-    <string name="folders_hint">Tap every folder whose photos you want to see. Subfolders are not included.</string>
+    <string name="folders_hint">Tap every folder whose photos you want to see.</string>
     <string name="folders_empty">This account has no folders yet. Share a photo folder with it in the Nextcloud or create one there, then go back and connect once more.</string>
     <string name="folders_other">Other folders</string>
-    <string name="folders_other_hint">For subfolders, for example /Photos/Family. Separate several with a comma.</string>
+    <string name="folders_other_hint">For folders further down, for example /Photos/Family. Separate several with a comma.</string>
+    <string name="subfolders_title">Include subfolders</string>
+    <string name="subfolders_on">With all subfolders</string>
+    <string name="subfolders_off">Only photos directly in this folder</string>
 
     <!-- Problems -->
     <string name="error_code_expired">This code is no longer valid. Show a new one in the Nextcloud and scan it within two minutes.</string>
@@ -72,6 +75,7 @@
     <string name="sync_progress">Loading picture %1$d of %2$d from “%3$s” …</string>
     <string name="sync_done">All photos are up to date.</string>
     <string name="sync_storage_full">The storage of the device is full. There is no room for more photos.</string>
+    <string name="sync_shortened">The latest photos from “%1$s” are on the device. There is no room for older ones.</string>
     <plurals name="sync_failed">
         <item quantity="one">%1$d picture could not be loaded. The frame will try again.</item>
         <item quantity="other">%1$d pictures could not be loaded. The frame will try again.</item>
@@ -103,7 +107,7 @@
     <!-- Settings: Nextcloud -->
     <string name="connection_account">Account</string>
     <string name="connection_account_value">%1$s on %2$s</string>
-    <string name="connection_folders_hint">One folder per line. Subfolders are not included.</string>
+    <string name="connection_folders_hint">One folder per line.</string>
     <string name="connection_sync">Sync</string>
     <string name="connection_sync_now">Sync now</string>
     <string name="connection_never_synced">No complete sync yet</string>

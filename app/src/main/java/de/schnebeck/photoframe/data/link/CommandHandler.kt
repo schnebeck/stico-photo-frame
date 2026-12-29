@@ -80,14 +80,19 @@ class CommandHandler(
     /** The slideshow keeps at least one folder of the account. */
     private suspend fun useFolder(command: FrameCommand.UseFolder): Reply {
         val folder = ConfigValidator.normalizeFolder(command.path)
-        if (folder == null || folder.startsWith("/${LinkLayout.ROOT}/")) {
+        if (folder == null || "$folder/".startsWith("/${LinkLayout.ROOT}/")) {
             return Reply(Outcome.NOT_ALLOWED)
         }
         var isDone = true
         settings.updateSources { sources ->
             val folders = if (command.isUsed) (sources.folders + folder).distinct() else sources.folders - folder
             isDone = folders.isNotEmpty() && folders.size <= MAX_FOLDERS
-            if (isDone) sources.copy(folders = folders) else sources
+            if (isDone) {
+                val isDeep = command.withSubfolders ?: (folder in sources.deepFolders)
+                sources.choosing(folders).reaching(folder, isDeep)
+            } else {
+                sources
+            }
         }
         if (isDone) {
             scheduler.syncNow()

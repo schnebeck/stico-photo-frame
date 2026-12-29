@@ -26,7 +26,10 @@ account. Tap all those whose photos you want to see, then *Connect*.
   <img src="../screenshots/en/setup_folders.png" width="760" alt="Which photos should the frame show? The folders Family and Holidays are ticked">
 </p>
 
-Subfolders are not included. If your photos are in one, enter it under *Other folders*, for example `/Photos/Family`.
+Under *Include subfolders*, a switch appears for every folder you have tapped. It is useful if your photos are sorted by
+year or by occasion: everything below the folder is shown as well, and new subfolders join by themselves. If there is
+not enough room on the device, the frame takes the latest photos. If you want one particular subfolder only, enter it
+under *Other folders*, for example `/Photos/Family`.
 
 **By hand:** Tap *Enter by hand* and type in what you have created in the Nextcloud. On a tablet without a camera, the
 form is there from the start. Separate several folders with commas. If you leave the field empty, you can tap them
@@ -55,9 +58,10 @@ Turn it into a picture with the program `qrencode` and hold it in front of the c
 qrencode -r frame.json -o frame.png -s 8 -l L
 ```
 
-Do not use an online service for this, because the code contains the app password. Delete both files afterwards. Two
-more entries are possible: `birthdayIcsUrl` for another calendar as an ICS file, and `quotesPath` for a text file with
-your own quotes, one per line.
+Do not use an online service for this, because the code contains the app password. Delete both files afterwards. Three
+more entries are possible: `withSubfolders` for those of the folders that are shown with everything below them,
+`birthdayIcsUrl` for another calendar as an ICS file, and `quotesPath` for a text file with your own quotes, one per
+line.
 
 **From another frame:** If you already have one running, *Settings → Nextcloud → Transfer to another device* shows a
 code with all its settings.

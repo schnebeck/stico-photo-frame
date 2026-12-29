@@ -50,6 +50,7 @@ import de.schnebeck.photoframe.data.net.SourceFetcher
 import de.schnebeck.photoframe.data.notes.NoteRepository
 import de.schnebeck.photoframe.data.settings.PhotoMarkStore
 import de.schnebeck.photoframe.data.settings.SettingsRepository
+import de.schnebeck.photoframe.data.sync.ArchiveRoom
 import de.schnebeck.photoframe.data.sync.PhotoImporter
 import de.schnebeck.photoframe.data.sync.PhotoSyncer
 import de.schnebeck.photoframe.data.sync.SyncCoordinator
@@ -97,7 +98,8 @@ class AppContainer(context: Context) {
         )
     }
     private val syncer by lazy {
-        PhotoSyncer(webDav, importer, database.photos(), database.folders(), photoFiles)
+        val room = ArchiveRoom(photoFiles, database.photos())
+        PhotoSyncer(webDav, importer, database.photos(), database.folders(), photoFiles, room)
     }
 
     val texts = TextLanguage(appContext)
@@ -162,7 +164,7 @@ class AppContainer(context: Context) {
     val frontKeeper by lazy { FrontKeeper(settings, starter, night) }
     val kiosk by lazy { KioskController(appContext, frontKeeper, deviceLock, starter, morningAlarm) }
     val photos by lazy { PhotoRepository(database.photos(), photoFiles, marks) }
-    val sync by lazy { SyncCoordinator(credentials, settings, syncer, clients) }
+    val sync by lazy { SyncCoordinator(credentials, settings, syncer, clients, marks) }
     val imageLoader by lazy { ImageLoaders.create(appContext) }
     val slideLoader by lazy { SlideLoader(appContext, imageLoader) }
     val scheduler by lazy { WorkScheduler(appContext) }

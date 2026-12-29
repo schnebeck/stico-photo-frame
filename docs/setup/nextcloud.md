@@ -21,7 +21,7 @@ If you rent a Nextcloud and cannot create accounts, use your own account and ski
 Log in with your normal account. In *Files*, share each folder you want to see with the account of the frame. Permission
 to view is enough, because the frame only reads these folders.
 
-- Subfolders are not included. Share and name them one by one.
+- Subfolders are shared along with the folder. On the frame, you decide for each folder whether they are shown.
 - The frame shows JPEG, PNG, WebP and videos.
 - Note the names of the folders as the account of the frame sees them. They usually appear at the top level there:
   `/Family`, not `/Photos/Family`.

@@ -35,6 +35,7 @@ class SettingsTransferTest {
     private val credentials = FrameCredentials("https://cloud.example.com", "frame", "aaaaa-bbbbb-ccccc-ddddd-eeeee")
     private val sources = FrameSources(
         folders = listOf("/All_Frames", "/Living Room"),
+        deepFolders = setOf("/Living Room"),
         weatherPlace = WeatherPlace("K\u00f6ln", "Nordrhein-Westfalen", GeoPoint(50.94, 6.96)),
         quotesSource = "/All_Frames/quotes.txt",
     )

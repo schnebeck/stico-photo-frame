@@ -32,6 +32,7 @@ fun syncSummary(status: SyncStatus): String? {
             stringResource(error.textId(), folder)
         }
         report.failed > 0 -> pluralStringResource(R.plurals.sync_failed, report.failed, report.failed)
+        report.shortened.isNotEmpty() -> stringResource(R.string.sync_shortened, folderName(report.shortened.first()))
         else -> stringResource(R.string.sync_done)
     }
 }
