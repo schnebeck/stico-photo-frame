@@ -19,6 +19,26 @@ bleiben in der eigenen Nextcloud und auf den Geräten der Familie.
   <br><sub>Links Stico Photo Frame auf dem Tablet, rechts Stico Frame Control auf dem Handy. Bilder, Namen und Meldungen auf dieser Seite sind erfunden.</sub>
 </p>
 
+## 20 Tester gesucht
+
+Stico soll in den Google Play Store. Google verlangt vorher einen geschlossenen Test, bei dem mindestens zwölf Personen
+14 Tage am Stück dabeibleiben. Damit es nicht an einem Ausfall scheitert, werden **20 Tester** gesucht.
+
+1. **Melden:** Schick eine Mail an [playstore@schnebeck.de](mailto:playstore@schnebeck.de), und zwar mit der Adresse,
+   mit der du im Play Store angemeldet bist. Nur für sie lässt sich der Test freischalten.
+2. **Installieren:** Du bekommst einen Zugang und installierst die Testversion von Stico aus dem Play Store.
+3. **Dabeibleiben:** Sobald die 14 Tage beginnen, kommt eine zweite Mail. Bleib in dieser Zeit bitte durchgehend beim
+   Test angemeldet, lass Stico installiert und benutze es immer wieder.
+
+Getestet werden beide Apps, der Fotorahmen für das Tablet und die App für das Handy. Nötig ist Android 7.0 oder neuer.
+Am besten passt es, wenn du ein Tablet, ein Handy und eine eigene Nextcloud hast. Ohne Nextcloud zeigt der Rahmen in
+der eingebauten Vorführung, was er kann.
+
+Deine Adresse kommt in die Testerliste bei Google Play und wird nur für diesen Test benutzt. Danach wird sie gelöscht.
+Schreib sie bitte nicht in einen Kommentar auf GitHub, dort kann sie jeder lesen.
+
+## Die Projekte
+
 | Projekt | Inhalt |
 | --- | --- |
 | [`stico-photo-frame`](https://github.com/schnebeck/stico-photo-frame) | Stico Photo Frame, der Fotorahmen für das Tablet (dieses Projekt) |

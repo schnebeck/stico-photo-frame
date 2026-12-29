@@ -15,6 +15,26 @@ between: no foreign photo service, no subscription, no advertising, no Google se
   <br><sub>Stico Photo Frame on the left, Stico Frame Control on the right. All pictures, names and headlines on this page are invented.</sub>
 </p>
 
+## 20 testers wanted
+
+Stico is on its way to the Google Play Store. Before that, Google asks for a closed test in which at least twelve people
+take part for 14 days without a break. To have some in reserve, we are looking for **20 testers**.
+
+1. **Sign up:** Send a mail to [playstore@schnebeck.de](mailto:playstore@schnebeck.de) with the address you use in the
+   Play Store. The test can only be opened for that address.
+2. **Install:** You receive access and install the test version of Stico from the Play Store.
+3. **Stay with it:** A second mail tells you when the 14 days begin. Please stay in the test for the whole time, keep
+   Stico installed and use it now and then.
+
+Both apps are tested, the photo frame for the tablet and the app for the phone. They need Android 7.0 or later. A
+tablet, a phone and your own Nextcloud make the best setup. Without a Nextcloud, the built-in demo shows what the frame
+can do.
+
+Your address goes into the list of testers at Google Play and is used for this test only. It is deleted afterwards.
+Please do not post it in a comment on GitHub, where everybody can read it.
+
+## The projects
+
 | App | Device | Project |
 | --- | --- | --- |
 | Stico Photo Frame | the tablet in the living room | [`stico-photo-frame`](https://github.com/schnebeck/stico-photo-frame) (this one) |
