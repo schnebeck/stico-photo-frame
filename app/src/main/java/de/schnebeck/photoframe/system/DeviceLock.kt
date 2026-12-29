@@ -14,6 +14,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.util.Log
+import de.schnebeck.photoframe.MainActivity
+
+/** Entry of the manifest that offers the frame as a home screen. Its name follows the code, not the id of the app. */
+internal fun homeActivity(context: Context) =
+    ComponentName(context, MainActivity::class.java.name.replaceAfterLast('.', "HomeActivity"))
 
 /** Entry point the system needs to register the app as the owner of the device. */
 class FrameAdminReceiver : DeviceAdminReceiver()
@@ -25,7 +30,7 @@ class FrameAdminReceiver : DeviceAdminReceiver()
 class DeviceLock(private val context: Context) {
     private val policy = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
     private val admin = ComponentName(context, FrameAdminReceiver::class.java)
-    private val homeActivity = ComponentName(context, "${context.packageName}.HomeActivity")
+    private val homeActivity = homeActivity(context)
 
     val isOwner: Boolean
         get() = policy.isDeviceOwnerApp(context.packageName)

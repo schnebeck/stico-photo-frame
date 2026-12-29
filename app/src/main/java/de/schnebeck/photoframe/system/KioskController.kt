@@ -25,7 +25,7 @@ class KioskController(
     private val starter: FrameStarter,
     private val alarm: MorningAlarm,
 ) {
-    private val homeActivity = ComponentName(context, "${context.packageName}.HomeActivity")
+    private val homeActivity = homeActivity(context)
 
     /** Whether the app offers itself to the system as a home screen. */
     var isHomeOffered: Boolean

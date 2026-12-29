@@ -116,7 +116,7 @@ class CommandHandlerTest {
     fun `the list of folders leaves out the folder of the frame itself`() = runTest {
         val folder = mockk<DavFolder>()
         coEvery { access.accountFolder() } returns folder
-        val names = listOf("b" to true, "PhotoFrame" to true, "A" to true, "x.jpg" to false, ".trash" to true)
+        val names = listOf("b" to true, "Stico-Photoframe" to true, "A" to true, "x.jpg" to false, ".trash" to true)
         coEvery { folder.list("/") } returns
             DavListing(names.map { (name, isFolder) -> DavItem(name, null, isFolder, null) }, Instant.now())
         assertEquals(listOf("A", "b"), handle(manager, FrameCommand.ListFolders("")).folders)

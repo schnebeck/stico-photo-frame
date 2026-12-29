@@ -16,7 +16,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "de.schnebeck.photoframe"
+        applicationId = "de.schnebeck.stico.frame"
         minSdk = 24
         targetSdk = 36
         // The frame and its companion carry the same version, because they speak the same protocol

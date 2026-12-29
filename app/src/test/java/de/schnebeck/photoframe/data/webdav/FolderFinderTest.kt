@@ -50,7 +50,7 @@ class FolderFinderTest {
 
     @Test
     fun `offers the folders by name without the one of the frame`() {
-        enqueueFolders("", "sea/", "PhotoFrame/", "Family/")
+        enqueueFolders("", "sea/", "Stico-Photoframe/", "Family/")
         val found = find() as FolderLookup.Found
         assertEquals(listOf("/Family", "/sea"), found.folders)
         assertEquals("scanned", found.credentials.appPassword)

@@ -77,8 +77,8 @@ class ClientAccessTest {
         val client = store.current().active.single()
         assertEquals("Anna" to "7", client.name to client.shareId)
         val frameId = store.current().frameId
-        assertTrue(calls.first().endsWith("/files/frame/PhotoFrame"))
-        val folder = "/remote.php/dav/files/frame/PhotoFrame/$frameId/clients/${client.id}"
+        assertTrue(calls.first().endsWith("/files/frame/Stico-Photoframe"))
+        val folder = "/remote.php/dav/files/frame/Stico-Photoframe/$frameId/clients/${client.id}"
         assertTrue(calls.contains("PUT $folder/state.json"))
         assertTrue(calls.last().startsWith("POST /ocs/"))
         assertFalse(invitation.password in client.toString())

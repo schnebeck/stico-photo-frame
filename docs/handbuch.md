@@ -171,14 +171,14 @@ dann auf dem Bildschirm.
 
 ### Was in der Nextcloud liegt
 
-Der Rahmen legt im Konto den Ordner `PhotoFrame` an und schreibt nur dort:
+Der Rahmen legt im Konto den Ordner `Stico-Photoframe` an und schreibt nur dort:
 
 | Ordner | Inhalt |
 | --- | --- |
-| `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos und Videos |
-| `PhotoFrame/<Rahmen>/clients/<Teilnehmer>/commands` und `replies` | Aufträge und Antworten, nur für kurze Zeit |
-| `PhotoFrame/<Rahmen>/catalog` | Liste und kleine Vorschaubilder aller Fotos, lesbar nur für Verwalter |
-| `PhotoFrame/<Rahmen>/probe.json` | Testdatei für Client Push, nur für einen Augenblick |
+| `Stico-Photoframe/<Rahmen>/clients/<Teilnehmer>/photos` | geschickte Fotos und Videos |
+| `Stico-Photoframe/<Rahmen>/clients/<Teilnehmer>/commands` und `replies` | Aufträge und Antworten, nur für kurze Zeit |
+| `Stico-Photoframe/<Rahmen>/catalog` | Liste und kleine Vorschaubilder aller Fotos, lesbar nur für Verwalter |
+| `Stico-Photoframe/<Rahmen>/probe.json` | Testdatei für Client Push, nur für einen Augenblick |
 
 Ohne Teilnehmer schreibt der Rahmen nichts in die Nextcloud.
 
@@ -409,7 +409,7 @@ Android erlaubt keiner gewöhnlichen App, die Home-Taste abzuschalten. Deshalb g
    angemeldet sein, notfalls hilft das Zurücksetzen auf Werkseinstellungen:
 
    ```sh
-   adb shell dpm set-device-owner de.schnebeck.photoframe/.system.FrameAdminReceiver
+   adb shell dpm set-device-owner de.schnebeck.stico.frame/de.schnebeck.photoframe.system.FrameAdminReceiver
    ```
 
    Aufgehoben wird die Sperre in den Einstellungen des Rahmens unter *Gerät*. Das muss vor dem
@@ -472,7 +472,7 @@ Android spielt ein Update nur ein, wenn es mit demselben Schlüssel signiert ist
 
 - Die [Pakete zum Herunterladen](https://github.com/schnebeck/stico-photo-frame/releases) sind mit dem Schlüssel des
   Projekts signiert. Der SHA-256-Fingerabdruck seines Zertifikats lautet
-  `82:00:CC:C3:15:EF:4D:AC:55:A9:73:D6:C8:CB:9A:77:99:38:90:DF:A7:6D:A9:73:3C:2A:A9:82:2F:78:E9:18`. Prüfen lässt er
+  `B1:DE:51:CF:2B:3F:B4:C0:0D:76:E9:CA:9E:E0:E4:2D:5C:C2:79:29:C7:6B:F9:96:B3:8C:A3:39:18:5D:EC:CC`. Prüfen lässt er
   sich mit `apksigner verify --print-certs <Paket>`.
 - Selbst gebaute Pakete sind mit dem Debug-Schlüssel des Rechners signiert, auf dem sie entstanden sind.
 
@@ -485,8 +485,8 @@ Einstellungen, Herzen und ausgeblendete Fotos verloren, in der Nextcloud bleibt 
 3. *Einstellungen → Nextcloud → Auf ein anderes Gerät übertragen* öffnen und den QR-Code mit dem Handy abfotografieren.
 4. Die App deinstallieren, das andere Paket installieren und das Foto vor die Kamera des Tablets halten.
 5. Das Foto löschen, denn der Code enthält das App-Passwort.
-6. Die Teilnehmer neu einladen. Fotos, die sie geschickt haben, liegen in der Nextcloud im Ordner `PhotoFrame`. Sollen
-   sie weiter laufen, verschiebt man sie in einen der Fotoordner.
+6. Die Teilnehmer neu einladen. Fotos, die sie geschickt haben, liegen in der Nextcloud im Ordner `Stico-Photoframe`.
+   Sollen sie weiter laufen, verschiebt man sie in einen der Fotoordner.
 
 ## Aufbau
 
